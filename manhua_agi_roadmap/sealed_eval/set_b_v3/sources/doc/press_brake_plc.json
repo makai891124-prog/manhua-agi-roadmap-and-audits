@@ -1,0 +1,7 @@
+{
+  "controller": "PLC-PB2",
+  "limits": {
+    "clamping_force_kn": 465,
+    "stroke_mm": 180
+  }
+}

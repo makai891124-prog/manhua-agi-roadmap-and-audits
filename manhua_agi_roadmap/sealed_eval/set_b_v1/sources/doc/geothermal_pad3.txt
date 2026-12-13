@@ -1,0 +1,2 @@
+brine_pressure_bar: 52.1
+wellhead_temp_c: 192

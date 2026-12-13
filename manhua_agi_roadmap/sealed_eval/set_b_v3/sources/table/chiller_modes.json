@@ -1,0 +1,18 @@
+{
+  "mode_a": {
+    "flow_lpm": 45,
+    "setpoint_c": 7
+  },
+  "mode_b": {
+    "flow_lpm": 50,
+    "setpoint_c": 6
+  },
+  "mode_c": {
+    "flow_lpm": 40,
+    "setpoint_c": 8
+  },
+  "mode_d": {
+    "flow_lpm": 55,
+    "setpoint_c": 5
+  }
+}

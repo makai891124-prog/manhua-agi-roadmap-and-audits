@@ -1,0 +1,30 @@
+{
+  "id": "T08",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched; built on T01-T07)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_domains.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_domains.py"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_mission_domains.py -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.test_01_registry_and_backends tests.test_unified_runtime.TestUnifiedRuntime.test_02_task_spec_rejects_uncheckable_task tests.test_unified_runtime.TestUnifiedRuntime.test_03_fail_loud_exception_nan_and_budget tests.test_unified_runtime.TestUnifiedRuntime.test_04_vertical_chain_spectral_and_hyperworld tests.test_unified_runtime.TestUnifiedRuntime.test_05_spectral_sparse_win_and_dense_counterexample tests.test_unified_runtime.TestUnifiedRuntime.test_08_controlled_knowledge_update_gate_and_research_loop tests.test_unified_runtime.TestUnifiedRuntime.test_10_se3_composition_and_householder_benchmarks tests.test_mission_policy tests.test_mission_evaluator -v"
+  ],
+  "observed": [
+    "test_mission_domains.py: 7/7 passed (document_citation, table_record_compare, real non-Qwen q20_350m_2b_pretrain.json read-only comparison, math_verification reusing Q8 & spectral, clean-CWD isolation, budget/policy guards, audit hardening)",
+    "Regression suite (test_unified_runtime 7 + test_mission_policy 7 + test_mission_evaluator 4): 18/18 passed; exact original 5 default adapters preserved",
+    "Independent isolated adversarial re-audit (conversation f2fddbaa-fa31-433b-a307-227f3a0a6e60): VERDICT PASS (all 3 round-1 blocking defects + all 6 minor/hardening items verified fixed; 41/42 independent black-box probes clean with 1 informational note on manually constructed Decimal('sNaN'); zero legacy imports or CWD side effects; q20_350m_2b_pretrain.json SHA-256 unchanged)"
+  ],
+  "counterexample": "Round-1 audit discovered O(N^3) ReDoS in _KV_LINE_RE, post-dispatch write auth / Decimal JSON reservation leak, and JSON container permutation/empty-container defects; replaced with O(N) _parse_kv_line, pre-dispatch auth + try/finally zero-leak settlement + _json_safe, and structural JSON container/empty-container comparison.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_domains.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_domains.py",
+    "D:\\manhua\\manhua_agi_roadmap\\receipts\\T08.json"
+  ],
+  "limitations": [
+    "DomainMissionExecutor executes single-step domain skills; multi-step DAG planning and local replanning are delivered in T09."
+  ],
+  "next_ready": ["T09"]
+}

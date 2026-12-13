@@ -1,0 +1,3 @@
+zone: beta
+particle_count_iso5: 210
+humidity_pct: 44.2

@@ -1,0 +1,8 @@
+{
+  "env": "prod",
+  "limits": {
+    "max_workers": 8,
+    "retry_limit": 3,
+    "timeout_s": 45
+  }
+}

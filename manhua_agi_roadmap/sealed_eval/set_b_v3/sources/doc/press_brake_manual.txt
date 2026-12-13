@@ -1,0 +1,3 @@
+折弯机安全手册
+clamping_force_kn: 420
+stroke_mm: 180

@@ -1,0 +1,23 @@
+{
+  "fleet": "OPENPIT-9",
+  "profiles": {
+    "day_shift": {
+      "max_speed_kph": 45,
+      "lidar_hz": 20,
+      "brake_margin_m": 12.5,
+      "headlight_mode": "auto"
+    },
+    "night_shift": {
+      "max_speed_kph": 32,
+      "lidar_hz": 20,
+      "brake_margin_m": 16.0,
+      "headlight_mode": "high"
+    },
+    "maintenance": {
+      "max_speed_kph": 10,
+      "lidar_hz": 10,
+      "brake_margin_m": 5.0,
+      "headlight_mode": "off"
+    }
+  }
+}

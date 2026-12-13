@@ -1,0 +1,41 @@
+{
+  "id": "T01",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing: M hyperworld_lean/HyperWorld/AgentAutoVerified.lean; ?? reports/meta_agent_milestones/milestone_gen_075~076.{json,md})",
+  "changed_paths": [
+    "das_agi/unified/decode_comparison.py",
+    "tests/test_decode_comparison.py"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_decode_comparison.py -v (pre-impl red: 1 error ModuleNotFoundError)",
+    "python -B -m unittest discover -s tests -p test_decode_comparison.py -v (post-impl green: 11/11 OK)",
+    "isolated auditor: 92 adversarial black-box checks + AST static purity audit + independent Decimal recomputation on real archive",
+    "python -B .\\run_das_unified.py --store-dir <TEMP>\\store vertical-chain --seeds 1 --out <TEMP>\\chain.json (CUDA_VISIBLE_DEVICES=-1)",
+    "python -B -m unittest tests.test_unified_runtime -k test_02 -k test_03 -k test_04 -k test_05 -k test_08 -k test_10 -v"
+  ],
+  "observed": [
+    "test_decode_comparison.py: 11 passed, 0 failed",
+    "isolated auditor verdict: PASS (0 blocking defects; 92/92 adversarial checks passed; AST constants only {0.0, 1, 2, 100.0})",
+    "real archive read-only smoke (SHA-256 28cf799a32b7b2df14e06d0ead627ef6945415374885a55261c71d11e9a0dc4a): A->B diff=15 speedup=1.5143793228977067 wall=+31.169811320754715%; B->C diff=11 speedup=1.7377403846153845 wall=-16.743383199079396%; A->C diff=11 speedup=2.6315981070258467 wall=+9.207547169811336%; verdict=REFUTED; all 24 row permutations identical",
+    "CPU vertical-chain baseline: 6 ledger records (4 passed, 2 expected falsified)",
+    "test_unified_runtime subset (02,03,04,05,08,10): 6 passed, 0 failed"
+  ],
+  "counterexample": "Synthetic negative tests verify misleading Lossless/parity flags with differing last token return REFUTED with exact first_diff_1based, speed tie/reversal returns REFUTED, and malformed/non-finite/bool/string/missing/duplicate/length-mismatched inputs raise TaskValidationError.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\decode_comparison.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_decode_comparison.py",
+    "C:\\Users\\makai\\AppData\\Local\\Temp\\das-baseline-57d8412851274c28814c68d108f2dae2\\chain.json",
+    "C:\\Users\\makai\\AppData\\Local\\Temp\\das-baseline-57d8412851274c28814c68d108f2dae2\\store\\evidence_ledger.jsonl"
+  ],
+  "limitations": [
+    "Pure in-memory comparison function only; no file I/O, SHA-256 verification, duplicate-JSON-key parsing guard, DASModule registration, EvidenceRecord emission, or CLI subcommand (deferred to T02-T03).",
+    "Archive smoke test verifies recorded token/rate values only and does not re-run the 35B model or determine root cause of token divergence."
+  ],
+  "next_ready": [
+    "T02"
+  ],
+  "audit": {
+    "auditor": "isolated-subagent (6fd77185-e84a-45aa-b265-20548e3a4b48)",
+    "verdict": "PASS"
+  }
+}

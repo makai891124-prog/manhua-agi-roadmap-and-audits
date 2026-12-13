@@ -1,0 +1,20 @@
+{
+  "plan_id": "amb_budget_v2",
+  "window_start_iso": "2026-12-27T09:00:00+00:00",
+  "window_end_iso": "2026-12-27T14:00:00+00:00",
+  "total_budget": null,
+  "display_timezone_offset": "+00:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "bakery_order",
+      "title": "Pick Up Sourdough",
+      "duration_minutes": 30,
+      "cost": "18",
+      "earliest_iso": "2026-12-27T09:00:00+00:00",
+      "latest_iso": "2026-12-27T12:00:00+00:00",
+      "mandatory": true,
+      "priority": 10
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Fixed-Bed Methanation Reactor — Trial A
+reactor_bar = 24.0
+space_velocity_hr = 4800
+yield_pct = 91.40

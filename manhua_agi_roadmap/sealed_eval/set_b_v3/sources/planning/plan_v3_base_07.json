@@ -1,0 +1,56 @@
+{
+  "plan_id": "harbor_mutex_v3",
+  "window_start_iso": "2027-01-17T09:00:00-04:00",
+  "window_end_iso": "2027-01-17T14:00:00-04:00",
+  "total_budget": "100",
+  "display_timezone_offset": "-04:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "dock_checkin",
+      "title": "Harbor Marina Check-In",
+      "duration_minutes": 30,
+      "cost": "40",
+      "earliest_iso": "2027-01-17T09:00:00-04:00",
+      "latest_iso": "2027-01-17T11:00:00-04:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "kayak_rental",
+      "title": "Bay Kayak Rental",
+      "duration_minutes": 60,
+      "cost": "65",
+      "earliest_iso": "2027-01-17T10:00:00-04:00",
+      "latest_iso": "2027-01-17T14:00:00-04:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "ferry_tour"
+      ],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "ferry_tour",
+      "title": "Island Ferry Tour",
+      "duration_minutes": 60,
+      "cost": "45",
+      "earliest_iso": "2027-01-17T10:00:00-04:00",
+      "latest_iso": "2027-01-17T14:00:00-04:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "kayak_rental"
+      ],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

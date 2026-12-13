@@ -1,0 +1,9 @@
+{
+  "version": "base-4.1",
+  "thermal_limits": {
+    "coolant_delta_c": 4.2,
+    "alarm_trip_c": 315.0,
+    "valve_slew_rate": 1.5,
+    "mode_label": "auto"
+  }
+}

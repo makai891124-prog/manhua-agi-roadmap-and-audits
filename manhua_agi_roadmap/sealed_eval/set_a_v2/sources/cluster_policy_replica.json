@@ -1,0 +1,9 @@
+{
+  "cluster_role": "replica",
+  "scheduler": {
+    "strict_mode": true,
+    "queue_limit": 512,
+    "retry_backoff_ms": 250,
+    "max_workers": 16
+  }
+}

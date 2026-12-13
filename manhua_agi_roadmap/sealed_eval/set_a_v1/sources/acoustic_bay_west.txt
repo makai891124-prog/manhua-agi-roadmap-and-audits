@@ -1,0 +1,3 @@
+Acoustic Chamber West Bay
+noise_floor_db: -91.3
+mic_id: M-03

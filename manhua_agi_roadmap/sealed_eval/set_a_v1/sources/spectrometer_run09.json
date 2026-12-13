@@ -1,0 +1,6 @@
+{
+  "run_tag": "SPEC-09",
+  "peak_wavelength_nm": 532.4,
+  "fwhm_nm": 1.85,
+  "laser_source": "NdYAG-2nd"
+}

@@ -1,0 +1,52 @@
+{
+  "plan_id": "mixed_tz_summit_v3",
+  "window_start_iso": "2027-01-15T09:00:00+02:00",
+  "window_end_iso": "2027-01-15T17:00:00+02:00",
+  "total_budget": "120",
+  "display_timezone_offset": "+02:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "zurich_brief",
+      "title": "Zurich Design Brief",
+      "duration_minutes": 45,
+      "cost": "20",
+      "earliest_iso": "2027-01-15T09:30:00+02:00",
+      "latest_iso": "2027-01-15T12:00:00+02:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "london_sync",
+      "title": "London Partner Sync",
+      "duration_minutes": 45,
+      "cost": "25",
+      "earliest_iso": "2027-01-15T09:00:00Z",
+      "latest_iso": "2027-01-15T12:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "boston_demo",
+      "title": "Boston Prototype Demo",
+      "duration_minutes": 45,
+      "cost": "30",
+      "earliest_iso": "2027-01-15T08:00:00-05:00",
+      "latest_iso": "2027-01-15T10:00:00-05:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": true,
+      "concurrent_ok": false
+    }
+  ]
+}

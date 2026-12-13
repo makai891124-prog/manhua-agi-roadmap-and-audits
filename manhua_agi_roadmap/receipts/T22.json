@@ -1,0 +1,37 @@
+{
+  "id": "T22",
+  "phase": "M5",
+  "title": "季度开放任务挑战与下一轮能力缺口审查",
+  "status": "BLOCKED_EXTERNAL_QUARTERLY_HUMAN_BASELINE",
+  "completed_utc": "2026-12-13T05:38:00Z",
+  "base_revision": "1b3e4e2-dirty (preserving 4 pre-existing dirty files untouched)",
+  "changed_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/evaluator.py",
+    "D:/manhua/DAS-AGI/das_agi/unified/__init__.py",
+    "D:/manhua/DAS-AGI/tests/test_quarterly_challenge.py"
+  ],
+  "commands": [
+    "python -B -m unittest tests.test_quarterly_challenge tests.test_bottleneck_experiment tests.test_longitudinal_eval tests.test_mission_evaluator -v"
+  ],
+  "observed": [
+    "tests.test_quarterly_challenge: 4/4 passed; combined with T21, T20, T07 suites: 17/17 passed (0.048s).",
+    "Implemented evaluate_quarterly_open_challenge enforcing external independent curation/custody (tokenized anti-automation check; falls back to eval_label='dev_eval_only' otherwise), >= 2 distinct frozen novel batches sorted chronologically by UTC freeze_utc with disjoint task IDs and distinct UTC freeze instants, <= 1 new modality per quarter, human-completion-time stratification with time-bound validation, Wilson 95% CIs, cross-batch distribution shift, version-increment & prior-quarter delta audit, mandatory single next-quarter bottleneck & non-empty stop-investing list, unconditional is_agi_certificate=False, and refusal of any human-level AGI claim without verified real human baseline data.",
+    "Honest external boundary: external independent quarterly curation across 2 future frozen novel batches and real recorded human completion-time baselines cannot be fabricated locally; status remains honestly BLOCKED_EXTERNAL_QUARTERLY_HUMAN_BASELINE."
+  ],
+  "counterexample": "70/70 Round-2 independent black-box adversarial probes passed: synthetic/estimated/LLM human baseline sources, automated or implementer-overlapping curators, unsupported human_level_agi claims under coverage/red-line/modality/version failures, unsorted batches, timezone-equivalent duplicate freeze_utc, zero-novel second batches, partial invalid human fields, stratum time-bound contradictions, unchanged eval_version, whitespace-padded duplicate IDs, and multi-bottleneck or contradictory stop-list smuggling are all rejected.",
+  "evidence_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/evaluator.py",
+    "D:/manhua/DAS-AGI/tests/test_quarterly_challenge.py"
+  ],
+  "independent_audit": {
+    "auditor_role": "T22 Independent Auditor",
+    "conversation_id": "3cbd86eb-9989-4200-965d-498abb3ec259",
+    "rounds": 2,
+    "verdict": "PASS",
+    "summary": "All Round-1 blocking defects (B1-B5) and hardening defects (H1-H3) independently verified closed; 17/17 tests and 70/70 Round-2 black-box adversarial probes passed with 0 failures. Framework audited PASS; quarterly evaluation execution remains honestly BLOCKED_EXTERNAL_QUARTERLY_HUMAN_BASELINE."
+  },
+  "limitations": [
+    "EXTERNAL CURATION & HUMAN BASELINE BOUNDARY (BLOCKED_EXTERNAL_QUARTERLY_HUMAN_BASELINE): Real independent third-party/isolated future task curation across 2 novel quarterly batches and real recorded human completion-time baselines have not yet been collected and are NOT simulated or fabricated. is_agi_certificate is unconditionally False."
+  ],
+  "next_ready": []
+}

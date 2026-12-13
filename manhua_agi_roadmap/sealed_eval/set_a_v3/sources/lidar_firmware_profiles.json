@@ -1,0 +1,26 @@
+{
+  "urban_day": {
+    "pulse_rate_khz": 300,
+    "gain_mode": "linear",
+    "fov_deg": 120,
+    "range_m": 180
+  },
+  "urban_night": {
+    "pulse_rate_khz": 250,
+    "gain_mode": "high",
+    "fov_deg": 120,
+    "range_m": 200
+  },
+  "highway_rain": {
+    "pulse_rate_khz": 200,
+    "gain_mode": "adaptive",
+    "fov_deg": 120,
+    "range_m": 180
+  },
+  "tunnel_lowlight": {
+    "pulse_rate_khz": 220,
+    "gain_mode": "high",
+    "fov_deg": 100,
+    "range_m": 150
+  }
+}

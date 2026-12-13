@@ -1,0 +1,9 @@
+{
+  "version": "patch-4.2",
+  "thermal_limits": {
+    "coolant_delta_c": 4.23,
+    "alarm_trip_c": 315.0,
+    "valve_slew_rate": 1.85,
+    "mode_label": "auto"
+  }
+}

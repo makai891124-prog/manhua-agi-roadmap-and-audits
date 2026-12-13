@@ -1,0 +1,68 @@
+{
+  "plan_id": "sb1_plan_02_clinic",
+  "window_start_iso": "2027-01-12T08:00:00Z",
+  "window_end_iso": "2027-01-12T17:00:00Z",
+  "total_budget": "90",
+  "display_timezone_offset": "Z",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "clinic_lab",
+      "title": "Clinic Blood Lab",
+      "duration_minutes": 45,
+      "cost": "25",
+      "earliest_iso": "2027-01-12T09:00:00Z",
+      "latest_iso": "2027-01-12T12:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "pharmacy_fill",
+      "title": "Pharmacy Fill",
+      "duration_minutes": 30,
+      "cost": "20",
+      "earliest_iso": "2027-01-12T09:30:00Z",
+      "latest_iso": "2027-01-12T13:30:00Z",
+      "depends_on": [
+        "clinic_lab"
+      ],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "design_review",
+      "title": "Design Review",
+      "duration_minutes": 60,
+      "cost": "0",
+      "earliest_iso": "2027-01-12T14:00:00Z",
+      "latest_iso": "2027-01-12T15:30:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 12,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "parcel_dropoff",
+      "title": "Parcel Dropoff",
+      "duration_minutes": 30,
+      "cost": "10",
+      "earliest_iso": "2027-01-12T15:30:00Z",
+      "latest_iso": "2027-01-12T17:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": true,
+      "concurrent_ok": false
+    }
+  ]
+}

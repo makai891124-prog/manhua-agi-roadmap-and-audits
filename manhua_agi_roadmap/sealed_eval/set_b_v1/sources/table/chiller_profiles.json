@@ -1,0 +1,17 @@
+{
+  "winter_profile": {
+    "supply_temp_c": 9.5,
+    "pump_rpm": 1450,
+    "bypass_open": false
+  },
+  "summer_profile": {
+    "supply_temp_c": 6.0,
+    "pump_rpm": 2100,
+    "bypass_open": false
+  },
+  "standby_profile": {
+    "supply_temp_c": 14.0,
+    "pump_rpm": 600,
+    "bypass_open": true
+  }
+}

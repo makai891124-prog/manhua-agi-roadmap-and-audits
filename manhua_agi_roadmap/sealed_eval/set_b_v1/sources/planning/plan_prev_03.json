@@ -1,0 +1,77 @@
+{
+  "plan_id": "sb1_plan_03_budget_cut",
+  "status": "FEASIBLE",
+  "draft_only": true,
+  "display_timezone_offset": "+08:00",
+  "missing_constraints": [],
+  "scheduled_tasks": [
+    {
+      "task_id": "car_inspect",
+      "title": "Car Inspection",
+      "start_utc_min": 29996700,
+      "end_utc_min": 29996760,
+      "start_utc_iso": "2027-01-13T01:00:00Z",
+      "end_utc_iso": "2027-01-13T02:00:00Z",
+      "start_local_iso": "2027-01-13T09:00:00+08:00",
+      "end_local_iso": "2027-01-13T10:00:00+08:00",
+      "duration_minutes": 60,
+      "cost": "50",
+      "priority": 10,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "bank_wire",
+      "title": "Bank Wire",
+      "start_utc_min": 29996850,
+      "end_utc_min": 29996880,
+      "start_utc_iso": "2027-01-13T03:30:00Z",
+      "end_utc_iso": "2027-01-13T04:00:00Z",
+      "start_local_iso": "2027-01-13T11:30:00+08:00",
+      "end_local_iso": "2027-01-13T12:00:00+08:00",
+      "duration_minutes": 30,
+      "cost": "20",
+      "priority": 10,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "opt_spa",
+      "title": "Spa Session",
+      "start_utc_min": 29996940,
+      "end_utc_min": 29997030,
+      "start_utc_iso": "2027-01-13T05:00:00Z",
+      "end_utc_iso": "2027-01-13T06:30:00Z",
+      "start_local_iso": "2027-01-13T13:00:00+08:00",
+      "end_local_iso": "2027-01-13T14:30:00+08:00",
+      "duration_minutes": 90,
+      "cost": "85",
+      "priority": 9,
+      "mandatory": false,
+      "required_resource": null
+    },
+    {
+      "task_id": "opt_print",
+      "title": "Photo Printing",
+      "start_utc_min": 29997030,
+      "end_utc_min": 29997075,
+      "start_utc_iso": "2027-01-13T06:30:00Z",
+      "end_utc_iso": "2027-01-13T07:15:00Z",
+      "start_local_iso": "2027-01-13T14:30:00+08:00",
+      "end_local_iso": "2027-01-13T15:15:00+08:00",
+      "duration_minutes": 45,
+      "cost": "35",
+      "priority": 7,
+      "mandatory": false,
+      "required_resource": null
+    }
+  ],
+  "unscheduled_optional_tasks": [
+    "opt_tea"
+  ],
+  "total_cost": "190",
+  "total_budget": "200",
+  "remaining_budget": "10",
+  "total_priority": 36,
+  "conflict_subset": null
+}

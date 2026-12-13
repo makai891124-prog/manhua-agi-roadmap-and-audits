@@ -1,0 +1,54 @@
+{
+  "plan_id": "wednesday_gallery_v2",
+  "window_start_iso": "2026-12-23T10:00:00Z",
+  "window_end_iso": "2026-12-23T14:00:00Z",
+  "total_budget": "100",
+  "display_timezone_offset": "Z",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "frame_pickup",
+      "title": "Pick Up Custom Frame",
+      "duration_minutes": 60,
+      "cost": "45",
+      "earliest_iso": "2026-12-23T10:00:00Z",
+      "latest_iso": "2026-12-23T12:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "hang_gallery",
+      "title": "Hang Studio Wall Prints",
+      "duration_minutes": 60,
+      "cost": "20",
+      "earliest_iso": "2026-12-23T10:00:00Z",
+      "latest_iso": "2026-12-23T14:00:00Z",
+      "depends_on": [
+        "frame_pickup"
+      ],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "bookshop_visit",
+      "title": "Browse Architecture Bookshop",
+      "duration_minutes": 45,
+      "cost": "50",
+      "earliest_iso": "2026-12-23T10:00:00Z",
+      "latest_iso": "2026-12-23T14:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 7,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

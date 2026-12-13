@@ -1,0 +1,8 @@
+{
+  "run_tag": "PR-63",
+  "qc": {
+    "peptide_fdr_pct": 0.85,
+    "quantified_proteins": 6420,
+    "missed_cleavage_pct": 6.4
+  }
+}

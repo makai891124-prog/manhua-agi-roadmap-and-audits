@@ -1,0 +1,18 @@
+{
+  "preset_a": {
+    "gain": 1.2,
+    "cutoff_hz": 50
+  },
+  "preset_b": {
+    "gain": 1.5,
+    "cutoff_hz": 50
+  },
+  "preset_c": {
+    "gain": 1.2,
+    "cutoff_hz": 80
+  },
+  "preset_d": {
+    "gain": 2.0,
+    "cutoff_hz": 100
+  }
+}

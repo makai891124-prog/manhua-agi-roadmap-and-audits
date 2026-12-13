@@ -1,0 +1,52 @@
+{
+  "id": "T05",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty + T01..T04",
+  "changed_paths": [
+    "das_agi/unified/mission_store.py",
+    "das_agi/unified/mission_runner.py",
+    "das_agi/unified/mission_verifier.py",
+    "das_agi/unified/store.py",
+    "das_agi/unified/cli.py",
+    "das_agi/unified/__init__.py",
+    "tests/test_mission_recovery.py",
+    "tests/test_personal_mission.py",
+    "INTEGRATION_CONTRACT.md"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_mission_recovery.py -v",
+    "python -B -m unittest discover -s tests -p test_personal_mission.py -v",
+    "python -B -m unittest discover -s tests -p test_decode_comparison.py -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.{test_01,test_02,test_03,test_04,test_05,test_08,test_10} -v",
+    "python -B .\\run_das_unified.py --store-dir <TEMP>\\store vertical-chain --seeds 1 --out <TEMP>\\chain.json",
+    "isolated final auditor: 8 adversarial probe groups covering EDGE1-EDGE4, 5 fault points, contention, conflicts, reconciliation, CLI restarts, and EvidenceStore dedup"
+  ],
+  "observed": [
+    "test_mission_recovery.py: 13/13 OK",
+    "test_personal_mission.py: 17/17 OK (all 12 M0 scenarios intact)",
+    "test_decode_comparison.py: 16/16 OK",
+    "test_unified_runtime subset: 7/7 OK",
+    "CPU vertical-chain baseline: 6/6 ledger records (4 passed, 2 expected falsified)",
+    "Isolated audit progression: 1st audit caught B1-B4 -> fixed; 2nd audit caught EDGE1-EDGE4 -> fixed; 3rd isolated final audit -> VERDICT: PASS (0 blocking defects, 8/8 adversarial probe groups passed)"
+  ],
+  "counterexample": "Five fault points (before_dispatch, after_tool_return, after_write_files, after_commit, cancel) recover with zero duplicate artifacts, zero double-billing, and zero budget reset; same mission_id with different fingerprint conflicts without overwrite; active lease rejects dual-start contention; external_uncertain crash halts in NEEDS_RECONCILIATION; cancelled missions persist across restarts and refuse resume; tight max_output_bytes fails BUDGET_EXHAUSTED before writing SUCCEEDED files; stale workers are lease-fenced.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_store.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_runner.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_recovery.py",
+    "D:\\manhua\\DAS-AGI\\INTEGRATION_CONTRACT.md"
+  ],
+  "limitations": [
+    "SQLite WAL/DELETE durability and filesystem rename are separate primitives; reconciliation uses SHA-256 artifact verification rather than claiming cross-system atomic transactions.",
+    "Non-blocking pre-dispatch lease check hardening noted by final auditor folded into T06."
+  ],
+  "next_ready": [
+    "T06",
+    "T07"
+  ],
+  "audit": {
+    "audit_1": "isolated-subagent (b946e666-1a4d-42d8-888b-8f04dd962a41) -> FAIL (B1-B4)",
+    "audit_2": "isolated-subagent (52728335-ec7e-4f70-9e70-aeacd4d4e667) -> FAIL (EDGE1-EDGE4)",
+    "audit_3": "isolated-subagent (2862db76-3cb2-44ed-868b-d9939d47d265) -> PASS (0 blocking defects)"
+  }
+}

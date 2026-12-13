@@ -1,0 +1,66 @@
+{
+  "plan_id": "sb1_plan_06_lab_bench",
+  "window_start_iso": "2027-01-16T09:00:00+08:00",
+  "window_end_iso": "2027-01-16T11:00:00+08:00",
+  "total_budget": "60",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "bench_run_1",
+      "title": "Bench Run 1",
+      "duration_minutes": 60,
+      "cost": "15",
+      "earliest_iso": "2027-01-16T09:00:00+08:00",
+      "latest_iso": "2027-01-16T11:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "lab_bench_1",
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "bench_run_2",
+      "title": "Bench Run 2",
+      "duration_minutes": 60,
+      "cost": "15",
+      "earliest_iso": "2027-01-16T09:00:00+08:00",
+      "latest_iso": "2027-01-16T11:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "lab_bench_1",
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "bg_backup",
+      "title": "Background Backup",
+      "duration_minutes": 90,
+      "cost": "5",
+      "earliest_iso": "2027-01-16T09:00:00+08:00",
+      "latest_iso": "2027-01-16T11:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "opt_log_sync",
+      "title": "Log Sync",
+      "duration_minutes": 45,
+      "cost": "10",
+      "earliest_iso": "2027-01-16T09:30:00+08:00",
+      "latest_iso": "2027-01-16T11:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": true
+    }
+  ]
+}

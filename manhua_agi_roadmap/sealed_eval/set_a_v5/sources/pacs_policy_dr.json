@@ -1,0 +1,9 @@
+{
+  "cluster": "PACS-DR",
+  "retention": {
+    "dicom_days": 3650,
+    "audit_days": 1825,
+    "compression": "raw_uncompressed",
+    "encrypt_aes256": true
+  }
+}

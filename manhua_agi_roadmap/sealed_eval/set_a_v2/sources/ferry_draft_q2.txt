@@ -1,0 +1,2 @@
+fuel_burn_lph: 425
+hull_vibration_mm_s: 2.1

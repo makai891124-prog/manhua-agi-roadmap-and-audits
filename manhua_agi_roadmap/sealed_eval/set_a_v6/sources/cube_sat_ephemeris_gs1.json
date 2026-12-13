@@ -1,0 +1,9 @@
+{
+  "station_id": "GS-1",
+  "epoch_utc": "2026-11-04T06:00:00Z",
+  "orbit": {
+    "inclination_deg": 97.62,
+    "apogee_km": 548.4,
+    "perigee_km": 531.0
+  }
+}

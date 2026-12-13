@@ -1,0 +1,4 @@
+Municipal Water Ozone Basin — Alpha Channel
+residual_ozone_mg_l: 0.44
+contact_minutes: 12
+ph_level: 7.1

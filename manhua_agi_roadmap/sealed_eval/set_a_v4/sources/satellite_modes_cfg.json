@@ -1,0 +1,26 @@
+{
+  "nominal_sun": {
+    "attitude_ctrl_hz": 20,
+    "telemetry_band": "X",
+    "heater_duty_pct": 15,
+    "transponder_w": 42
+  },
+  "eclipse_lowpower": {
+    "attitude_ctrl_hz": 20,
+    "telemetry_band": "X",
+    "heater_duty_pct": 65,
+    "transponder_w": 18
+  },
+  "safe_hold": {
+    "attitude_ctrl_hz": 5,
+    "telemetry_band": "S",
+    "heater_duty_pct": 40,
+    "transponder_w": 10
+  },
+  "downlink_burst": {
+    "attitude_ctrl_hz": 20,
+    "telemetry_band": "Ka",
+    "heater_duty_pct": 15,
+    "transponder_w": 85
+  }
+}

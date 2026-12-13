@@ -1,0 +1,4 @@
+Wind Tunnel Foil Test V2
+reynolds_num: 450000
+lift_coeff: 1.12
+drag_coeff: 0.058

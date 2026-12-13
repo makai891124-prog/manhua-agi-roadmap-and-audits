@@ -1,0 +1,10 @@
+{
+  "station": "Coastal-Radar-7",
+  "filters": {
+    "doppler": {
+      "fft_points": 1024,
+      "window_fn": "hann",
+      "clutter_floor_db": -72.5
+    }
+  }
+}

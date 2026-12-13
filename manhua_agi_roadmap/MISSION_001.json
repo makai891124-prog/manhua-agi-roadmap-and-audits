@@ -1,0 +1,35 @@
+{
+  "schema": "das.mission.v1",
+  "mission_id": "M001",
+  "objective": "根据指定的本地归档，判断在同样预热条件下增加 MTP，能否在这条提示上既提高解码速度又保持贪心输出逐 token 一致。另列冷启动到最终配置的差异，分开报告解码速率和进程总耗时。不要启动模型。",
+  "kind": "compare_decode_runs",
+  "inputs": [
+    {
+      "id": "upgrade_archive",
+      "format": "json",
+      "sha256": "28cf799a32b7b2df14e06d0ead627ef6945415374885a55261c71d11e9a0dc4a"
+    }
+  ],
+  "parameters": {
+    "series": "natural_prompt_efficiency_ladder",
+    "variants": {
+      "A": "A_v0.2_FusedPCIe_AVX2_ColdStart",
+      "B": "B_v0.2_Plus_156Q_QuantumCoalition_PreWarm",
+      "C": "C_v0.2_Plus_QuantumCoalition_Plus_Native_MTP_Lossless"
+    },
+    "pairs": [["A", "B"], ["B", "C"], ["A", "C"]],
+    "primary_pair": ["B", "C"]
+  },
+  "acceptance_id": "decode_comparison.v1",
+  "deliverables": ["result.json", "answer.md"],
+  "limits": {
+    "max_seconds": 120,
+    "max_steps": 6,
+    "max_tool_calls": 3,
+    "max_model_calls": 0,
+    "max_replans": 0,
+    "max_input_bytes": 65536,
+    "max_output_bytes": 131072,
+    "max_external_cost": 0
+  }
+}

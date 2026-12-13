@@ -1,0 +1,22 @@
+[
+  {
+    "sortie_id": "SRT-01",
+    "duration_min": 28,
+    "battery_pct": 42
+  },
+  {
+    "sortie_id": "SRT-02",
+    "duration_min": 34,
+    "battery_pct": 31
+  },
+  {
+    "sortie_id": "SRT-03",
+    "duration_min": 22,
+    "battery_pct": 58
+  },
+  {
+    "sortie_id": "SRT-04",
+    "duration_min": 30,
+    "battery_pct": 39
+  }
+]

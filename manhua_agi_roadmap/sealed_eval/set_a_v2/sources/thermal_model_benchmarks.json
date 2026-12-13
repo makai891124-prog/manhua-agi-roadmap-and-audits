@@ -1,0 +1,20 @@
+{
+  "baseline_v1": {
+    "rmse_k": 1.85,
+    "max_err_k": 4.4,
+    "runtime_ms": 42,
+    "converged": true
+  },
+  "tuned_v2": {
+    "rmse_k": 1.12,
+    "max_err_k": 2.9,
+    "runtime_ms": 42,
+    "converged": true
+  },
+  "draft_v3": {
+    "rmse_k": 1.5,
+    "max_err_k": 3.7,
+    "runtime_ms": 55,
+    "converged": false
+  }
+}

@@ -1,0 +1,3 @@
+Subsea HVDC Cable Megger Log — V1
+insulation_mohm: 1420
+test_kv: 5.0

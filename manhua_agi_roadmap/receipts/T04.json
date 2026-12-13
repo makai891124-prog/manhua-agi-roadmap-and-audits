@@ -1,0 +1,41 @@
+{
+  "id": "T04",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty + T01 + T02 + T03",
+  "changed_paths": [
+    "das_agi/unified/mission_verifier.py",
+    "tests/test_personal_mission.py"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_personal_mission.py -v (2 fresh process runs)",
+    "python -B -m unittest discover -s tests -p test_decode_comparison.py -v (2 fresh process runs)",
+    "python -B -m unittest tests.test_unified_runtime -k test_01 -k test_02 -k test_03 -k test_04 -k test_05 -k test_08 -k test_10 -v",
+    "python -B .\\run_das_unified.py --store-dir <TEMP>\\store vertical-chain --seeds 1 --out <TEMP>\\chain.json",
+    "isolated auditor: 142 black-box & AST checks + poisoned verifier isolation test"
+  ],
+  "observed": [
+    "test_personal_mission.py: 17/17 OK across 2 fresh processes (12/12 ROADMAP §03A public scenarios + 5/5 T03 tests)",
+    "test_decode_comparison.py: 16/16 OK across 2 fresh processes",
+    "test_unified_runtime subset: 7/7 OK",
+    "CPU vertical-chain baseline: 6/6 ledger records (4 passed, 2 expected falsified, 0 other)",
+    "isolated auditor verdict: PASS (142/142 checks passed; M0 exit gate satisfied; real archive untouched)"
+  ],
+  "counterexample": "Scenarios 01-12 verify expected refutation (01, 02, 04, 05, 06), sample support (03), explicit input/schema/non-finite rejection without zero-coercion (07-10), post-read halt on SHA-256 drift (11), and rejection of tampered outputs/citations including Primary Pair header & coordinated variant pointer swaps (12).",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\tests\\test_personal_mission.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_decode_comparison.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_verifier.py"
+  ],
+  "limitations": [
+    "Passing the 12 public M0 scenarios proves end-to-end deterministic auditability for M001-class tasks only, not general intelligence.",
+    "Two minor answer.md verifier tightenings (exact single Primary Pair line and label-bound per-field pointer check) folded into T05."
+  ],
+  "next_ready": [
+    "T05",
+    "T07"
+  ],
+  "audit": {
+    "auditor": "isolated-subagent (8dfc0d3c-9528-4c98-b385-d3d438932dd0)",
+    "verdict": "PASS"
+  }
+}

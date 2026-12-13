@@ -1,0 +1,52 @@
+{
+  "plan_id": "van_logistics_v2",
+  "window_start_iso": "2026-12-25T09:00:00+08:00",
+  "window_end_iso": "2026-12-25T14:00:00+08:00",
+  "total_budget": "160",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "airport_dropoff",
+      "title": "机场送机",
+      "duration_minutes": 60,
+      "cost": "40",
+      "earliest_iso": "2026-12-25T09:00:00+08:00",
+      "latest_iso": "2026-12-25T12:30:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "cargo_van",
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "furniture_haul",
+      "title": "搬运书架",
+      "duration_minutes": 60,
+      "cost": "30",
+      "earliest_iso": "2026-12-25T10:00:00+08:00",
+      "latest_iso": "2026-12-25T13:30:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "cargo_van",
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "online_backup",
+      "title": "家庭NAS本地备份",
+      "duration_minutes": 45,
+      "cost": "0",
+      "earliest_iso": "2026-12-25T10:00:00+08:00",
+      "latest_iso": "2026-12-25T12:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "T03",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty + T01 + T02",
+  "changed_paths": [
+    "das_agi/unified/mission_verifier.py",
+    "das_agi/unified/mission_runner.py",
+    "das_agi/unified/cli.py",
+    "das_agi/unified/contracts.py",
+    "das_agi/unified/orchestrator.py",
+    "das_agi/unified/__init__.py",
+    "das_agi/unified/adapters/artifact_comparison_adapter.py",
+    "tests/test_personal_mission.py",
+    "README.md",
+    "INTEGRATION_CONTRACT.md"
+  ],
+  "commands": [
+    "python -B .\\run_das_unified.py --store-dir <TEMP1> agent run --mission ..\\manhua_agi_roadmap\\MISSION_001.json --source upgrade_archive=..\\qwen4-hyperstream\\verification_artifacts\\qwen4_35b_quantum_v2_upgrade_report.json --profile audit_readonly_v1",
+    "python -B -m unittest discover -s tests -p test_personal_mission.py -v",
+    "python -B -m unittest discover -s tests -p test_decode_comparison.py -v",
+    "python -B -m unittest tests.test_unified_runtime -k test_01 -k test_02 -k test_03 -k test_04 -k test_05 -k test_08 -k test_10 -v",
+    "isolated re-auditor: 104 adversarial tamper & CLI edge-case assertions + sys.meta_path isolation + dual-store semantic equality"
+  ],
+  "observed": [
+    "ROADMAP §03A exact CLI runs into 2 independent temp stores: exit 0, status=SUCCEEDED, claim_verdict=REFUTED, A->B diff=15, B->C diff=11, A->C diff=11, semantically identical after stripping run_id/clock/output_bytes",
+    "Zero torch/GPU/network/model initialized during agent run; files written strictly inside --store-dir",
+    "mission_verifier.py verified statically and dynamically (under sys.meta_path import blocker) to never import or call T01 decode_comparison",
+    "Initial isolated audit caught 5 blocking bypasses (canonical field pointers/row_index, row-anchored answer.md verification, status check, bool/negative usage checks, null primary_pair crash); all 5 fixed and verified by fresh isolated re-auditor (104/104 adversarial checks PASS)",
+    "test_personal_mission.py: 5/5 OK; test_decode_comparison.py: 16/16 OK; test_unified_runtime subset: 7/7 OK"
+  ],
+  "counterexample": "Tampering speedup_x, wall_delta_pct, pair before/after, first_diff_1based (including bool True for 1), status, row_index, same-value cross-row field pointers, evidence_run_ids, or row-swapped/corrupted answer.md citations are all rejected by mission_verifier; invalid profiles, missing --store-dir, hash mismatches, unbound sources, junctions, and null primary_pair return non-zero with structured error output.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_verifier.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_runner.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\cli.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_personal_mission.py"
+  ],
+  "limitations": [
+    "Supports compare_decode_runs missions under audit_readonly_v1 profile only; no SQLite pause/resume/dedup or multi-domain planning yet (deferred to T05-T09).",
+    "Two minor answer.md hardening items (per-variant line pointer binding and Primary Pair header line check) folded into T04."
+  ],
+  "next_ready": [
+    "T04"
+  ],
+  "audit": {
+    "initial_auditor": "isolated-subagent (3a76b186-1a8c-4b86-89ec-21f335951843) -> FAIL (5 defects caught)",
+    "re_auditor": "isolated-subagent (b2281e05-13c3-47b2-8dce-f806ed98e7c2) -> PASS (104/104 adversarial checks)"
+  }
+}

@@ -1,0 +1,4 @@
+ph_final: 4.40
+ethanol_pct: 12.4
+biomass_gl: 5.5
+temp_peak_c: 31.0

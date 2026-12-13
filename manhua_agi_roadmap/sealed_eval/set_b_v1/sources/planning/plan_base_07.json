@@ -1,0 +1,74 @@
+{
+  "plan_id": "sb1_plan_07_mutex_opt",
+  "window_start_iso": "2027-01-17T09:00:00+09:00",
+  "window_end_iso": "2027-01-17T17:00:00+09:00",
+  "total_budget": "90",
+  "display_timezone_offset": "+09:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "keynote_check",
+      "title": "Keynote Check",
+      "duration_minutes": 60,
+      "cost": "30",
+      "earliest_iso": "2027-01-17T09:00:00+09:00",
+      "latest_iso": "2027-01-17T11:00:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "panel_host",
+      "title": "Panel Host",
+      "duration_minutes": 60,
+      "cost": "20",
+      "earliest_iso": "2027-01-17T14:00:00+09:00",
+      "latest_iso": "2027-01-17T16:30:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "workshop_a",
+      "title": "Workshop A",
+      "duration_minutes": 90,
+      "cost": "35",
+      "earliest_iso": "2027-01-17T11:00:00+09:00",
+      "latest_iso": "2027-01-17T14:00:00+09:00",
+      "depends_on": [
+        "keynote_check"
+      ],
+      "mutually_exclusive_with": [
+        "workshop_b"
+      ],
+      "required_resource": null,
+      "priority": 12,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "workshop_b",
+      "title": "Workshop B",
+      "duration_minutes": 90,
+      "cost": "60",
+      "earliest_iso": "2027-01-17T11:00:00+09:00",
+      "latest_iso": "2027-01-17T14:00:00+09:00",
+      "depends_on": [
+        "keynote_check"
+      ],
+      "mutually_exclusive_with": [
+        "workshop_a"
+      ],
+      "required_resource": null,
+      "priority": 15,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

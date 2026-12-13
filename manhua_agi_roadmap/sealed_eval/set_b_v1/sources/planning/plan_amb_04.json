@@ -1,0 +1,38 @@
+{
+  "plan_id": "sb1_plan_amb_04_target",
+  "window_start_iso": "2027-01-26T09:00:00+08:00",
+  "window_end_iso": "2027-01-26T18:00:00+08:00",
+  "total_budget": "50",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "review_alpha",
+      "title": "Review Alpha",
+      "duration_minutes": 60,
+      "cost": "0",
+      "earliest_iso": "2027-01-26T10:00:00+08:00",
+      "latest_iso": "2027-01-26T13:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "review_beta",
+      "title": "Review Beta",
+      "duration_minutes": 60,
+      "cost": "0",
+      "earliest_iso": "2027-01-26T14:00:00+08:00",
+      "latest_iso": "2027-01-26T17:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    }
+  ]
+}

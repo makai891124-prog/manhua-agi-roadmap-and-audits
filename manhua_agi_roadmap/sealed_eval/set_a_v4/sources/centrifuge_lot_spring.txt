@@ -1,0 +1,5 @@
+Centrifuge Rotor Inspection — Spring Batch
+rotor_balance_mg: 1.42
+max_rpm: 18500
+chamber_temp_c: 4.1
+inspector_code: QA-SPR-14

@@ -1,0 +1,25 @@
+{
+  "facility": "Superconducting-Dipole-Test-Hall",
+  "profiles": {
+    "ramp_up": {
+      "current_a": 4200,
+      "bath_temp_k": 1.9,
+      "quench_thresh_mv": 120
+    },
+    "quench_guard": {
+      "current_a": 4800,
+      "bath_temp_k": 1.9,
+      "quench_thresh_mv": 95
+    },
+    "steady_hold": {
+      "current_a": 5000,
+      "bath_temp_k": 1.85,
+      "quench_thresh_mv": 100
+    },
+    "standby_cool": {
+      "current_a": 0,
+      "bath_temp_k": 4.2,
+      "quench_thresh_mv": 250
+    }
+  }
+}

@@ -1,0 +1,4 @@
+pulse_id,echo_delay,unit
+P-03,0.5,s
+P-01,0.15,s
+P-02,0.29,s

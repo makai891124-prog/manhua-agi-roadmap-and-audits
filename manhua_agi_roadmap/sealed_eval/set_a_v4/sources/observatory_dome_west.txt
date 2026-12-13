@@ -1,0 +1,4 @@
+Observatory Night Log — West Dome
+seeing_arcsec: 0.94
+sky_mag_arcsec2: 21.6
+humidity_pct: 34

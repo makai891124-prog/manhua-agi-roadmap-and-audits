@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "batch_size": 32,
+    "warmup_steps": 100,
+    "val_loss": 0.412
+  },
+  "candidate": {
+    "batch_size": 32,
+    "warmup_steps": 100,
+    "val_loss": 0.389
+  }
+}

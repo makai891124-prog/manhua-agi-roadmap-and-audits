@@ -1,0 +1,4 @@
+batch: SSE-2026-10
+material: LLZO-garnet
+conductivity_ms_cm: 4.82
+density_pct: 97.4

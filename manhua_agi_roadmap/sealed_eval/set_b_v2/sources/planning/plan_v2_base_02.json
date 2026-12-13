@@ -1,0 +1,52 @@
+{
+  "plan_id": "monday_errands_v2",
+  "window_start_iso": "2026-12-21T09:00:00-05:00",
+  "window_end_iso": "2026-12-21T15:00:00-05:00",
+  "total_budget": "150",
+  "display_timezone_offset": "-05:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "vet_checkup",
+      "title": "Dog Annual Checkup",
+      "duration_minutes": 45,
+      "cost": "60",
+      "earliest_iso": "2026-12-21T09:30:00-05:00",
+      "latest_iso": "2026-12-21T13:00:00-05:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "notary_visit",
+      "title": "Notarize Lease Copy",
+      "duration_minutes": 30,
+      "cost": "25",
+      "earliest_iso": "2026-12-21T09:00:00-05:00",
+      "latest_iso": "2026-12-21T12:00:00-05:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "shoe_repair",
+      "title": "Pick Up Resoled Boots",
+      "duration_minutes": 30,
+      "cost": "35",
+      "earliest_iso": "2026-12-21T12:30:00-05:00",
+      "latest_iso": "2026-12-21T15:00:00-05:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Spillway Radial Gate Inspection — Revision 3
+gate_bay: B2
+seal_grade: FKM-80
+hoist_load_kn: 312

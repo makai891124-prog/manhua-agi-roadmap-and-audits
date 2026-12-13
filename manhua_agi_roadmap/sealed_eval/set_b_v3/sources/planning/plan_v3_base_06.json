@@ -1,0 +1,52 @@
+{
+  "plan_id": "shared_printer_v3",
+  "window_start_iso": "2027-01-16T09:00:00+08:00",
+  "window_end_iso": "2027-01-16T14:00:00+08:00",
+  "total_budget": "100",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "print_housing",
+      "title": "Print Sensor Housing",
+      "duration_minutes": 60,
+      "cost": "25",
+      "earliest_iso": "2027-01-16T09:00:00+08:00",
+      "latest_iso": "2027-01-16T13:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "resin_printer",
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "print_gears",
+      "title": "Print Planetary Gears",
+      "duration_minutes": 45,
+      "cost": "20",
+      "earliest_iso": "2027-01-16T09:00:00+08:00",
+      "latest_iso": "2027-01-16T13:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "resin_printer",
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": true
+    },
+    {
+      "task_id": "print_bracket",
+      "title": "Print Mounting Bracket",
+      "duration_minutes": 45,
+      "cost": "15",
+      "earliest_iso": "2027-01-16T09:30:00+08:00",
+      "latest_iso": "2027-01-16T14:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": "resin_printer",
+      "priority": 8,
+      "mandatory": true,
+      "concurrent_ok": true
+    }
+  ]
+}

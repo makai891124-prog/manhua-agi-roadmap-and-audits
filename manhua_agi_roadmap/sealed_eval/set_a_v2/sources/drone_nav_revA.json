@@ -1,0 +1,10 @@
+{
+  "revision": "revA",
+  "flight": {
+    "hover_drift_cm": 3.4,
+    "imu_rate_hz": 400
+  },
+  "safety": {
+    "geofence_mode": "strict"
+  }
+}

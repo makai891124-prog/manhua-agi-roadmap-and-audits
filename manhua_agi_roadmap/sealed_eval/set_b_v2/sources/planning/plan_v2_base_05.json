@@ -1,0 +1,54 @@
+{
+  "plan_id": "global_sync_v2",
+  "window_start_iso": "2026-12-24T17:00:00+09:00",
+  "window_end_iso": "2026-12-24T22:00:00+09:00",
+  "total_budget": "60",
+  "display_timezone_offset": "+09:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "london_standup",
+      "title": "London Design Call",
+      "duration_minutes": 45,
+      "cost": "0",
+      "earliest_iso": "2026-12-24T08:30:00Z",
+      "latest_iso": "2026-12-24T10:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "nyc_handoff",
+      "title": "New York QA Handoff",
+      "duration_minutes": 60,
+      "cost": "10",
+      "earliest_iso": "2026-12-24T06:00:00-05:00",
+      "latest_iso": "2026-12-24T08:00:00-05:00",
+      "depends_on": [
+        "london_standup"
+      ],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "tokyo_dinner",
+      "title": "Quick Ramen Break",
+      "duration_minutes": 45,
+      "cost": "20",
+      "earliest_iso": "2026-12-24T18:30:00+09:00",
+      "latest_iso": "2026-12-24T20:15:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 5,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

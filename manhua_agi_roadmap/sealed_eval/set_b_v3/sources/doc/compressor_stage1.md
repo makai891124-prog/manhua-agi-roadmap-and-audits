@@ -1,0 +1,2 @@
+- discharge_bar: 8.4
+- oil_temp_c: 62.1

@@ -1,0 +1,4 @@
+probe_id,reading,unit
+PR-1,22.5,C
+PR-2,101.3,kPa
+PR-3,68.0,dB

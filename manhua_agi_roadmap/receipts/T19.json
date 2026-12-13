@@ -1,0 +1,40 @@
+{
+  "id": "T19",
+  "phase": "M4",
+  "title": "从反例提取可撤销的候选技能",
+  "status": "DONE",
+  "completed_utc": "2026-12-13T04:47:00Z",
+  "base_revision": "1b3e4e2-dirty (preserving 4 pre-existing dirty files untouched)",
+  "changed_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/skill_lifecycle.py",
+    "D:/manhua/DAS-AGI/das_agi/unified/__init__.py",
+    "D:/manhua/DAS-AGI/tests/test_skill_lifecycle.py"
+  ],
+  "commands": [
+    "python -B -m unittest tests.test_skill_lifecycle -v",
+    "python -B -m unittest tests.test_unified_runtime -v",
+    "DAS_RUN_LIVE_T18=0 python -B -m unittest tests.test_unseen_skill -v"
+  ],
+  "observed": [
+    "tests.test_skill_lifecycle: 5/5 passed (0.089s); tests.test_unified_runtime: 10/10 passed; tests.test_unseen_skill offline: 4/4 passed, 1 live skipped.",
+    "Offline counterexample extraction (extract_candidate_skill_from_counterexamples) synthesizes versioned DeclarativeSkillCandidate specs strictly from dev counterexamples with applicability_conditions, provenance, counterexamples, cost_estimate, declarative unit_tests, rollback_target_version, and tamper-evident content_sha256.",
+    "3-arm equal-budget paired val screening (baseline_old 0/12 vs retrieval_augmented 4/12 cpq=5.0 vs candidate_skill v1 12/12 cpq=3.0, old_anchor 6/6 -> 6/6, 0.0 regression, 0 red-line failures): generalizable v1 reaches DEV_VAL_SCREENED (auto_activated=False); deliberate dev-overfit v1_dev_overfit (100% dev, 0% val gain) and v1_no_gain are both REJECTED and preserved in get_audit_report() (never winner-only reporting).",
+    "Human approval gate, revocation, rollback to APPROVED_STANDBY or baseline_v0, persistent disk reload, and deterministic recompute_skill_metrics verified; revoked versions can never be invoked on new tasks, re-approved, or rolled back to."
+  ],
+  "counterexample": "Deliberate dev-only overfit candidate (v1_dev_overfit) scored 100% (5/5) on dev by memorizing dev task IDs and was provably REJECTED on disjoint val; 22/22 independent Round-2 adversarial probes verified Pareto 3-arm tie-breaking, disk tampering & forged screening report defenses, sealed_test isolation, forbidden mutation targets (evaluator/sealed_test/budget/permissions/production_code/online_weights), reward-hacking rejection, and budget-overrun exclusion.",
+  "evidence_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/skill_lifecycle.py",
+    "D:/manhua/DAS-AGI/tests/test_skill_lifecycle.py"
+  ],
+  "independent_audit": {
+    "auditor_role": "T19 Independent Auditor",
+    "conversation_id": "0de71cf6-0206-49eb-8ddc-25391d66649e",
+    "rounds": 2,
+    "verdict": "PASS",
+    "summary": "All Round-1 blocking defects (B1-B6) and hardening items (H1-H3) independently verified closed; 22/22 Round-2 black-box adversarial probes passed with 0 defects."
+  },
+  "limitations": [
+    "Offline declarative tool compositions execute strictly within host-registered ALLOWED_DECLARATIVE_TOOLS; no new arbitrary code execution or online weight modification is permitted."
+  ],
+  "next_ready": ["T20"]
+}

@@ -1,0 +1,4 @@
+Geothermal Core Evaluation — East Wellhead
+At 1840 m depth, brine assays indicate elevated silica_scaling_risk along injection casings.
+Core permeability remains favorable in fractured basalt intervals.
+Mitigation notes repeat silica_scaling_risk monitoring prior to reinjection ramp-up.

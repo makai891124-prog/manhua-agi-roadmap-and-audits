@@ -1,0 +1,3 @@
+kiln_id = K-09
+soak_temp_c = 1260
+hold_minutes = 90

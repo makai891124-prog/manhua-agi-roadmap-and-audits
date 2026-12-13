@@ -1,0 +1,60 @@
+{
+  "plan_id": "tuesday_clinics_v3",
+  "status": "FEASIBLE",
+  "draft_only": true,
+  "display_timezone_offset": "-08:00",
+  "missing_constraints": [],
+  "scheduled_tasks": [
+    {
+      "task_id": "tax_dropbox",
+      "title": "Deliver Tax Forms",
+      "start_utc_min": 29996220,
+      "end_utc_min": 29996250,
+      "start_utc_iso": "2027-01-12T17:00:00Z",
+      "end_utc_iso": "2027-01-12T17:30:00Z",
+      "start_local_iso": "2027-01-12T09:00:00-08:00",
+      "end_local_iso": "2027-01-12T09:30:00-08:00",
+      "duration_minutes": 30,
+      "cost": "15",
+      "priority": 8,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "optometrist",
+      "title": "Eye Exam Appointment",
+      "start_utc_min": 29996250,
+      "end_utc_min": 29996310,
+      "start_utc_iso": "2027-01-12T17:30:00Z",
+      "end_utc_iso": "2027-01-12T18:30:00Z",
+      "start_local_iso": "2027-01-12T09:30:00-08:00",
+      "end_local_iso": "2027-01-12T10:30:00-08:00",
+      "duration_minutes": 60,
+      "cost": "85",
+      "priority": 10,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "bookshop_stop",
+      "title": "Pick Up Reserved Books",
+      "start_utc_min": 29996430,
+      "end_utc_min": 29996460,
+      "start_utc_iso": "2027-01-12T20:30:00Z",
+      "end_utc_iso": "2027-01-12T21:00:00Z",
+      "start_local_iso": "2027-01-12T12:30:00-08:00",
+      "end_local_iso": "2027-01-12T13:00:00-08:00",
+      "duration_minutes": 30,
+      "cost": "30",
+      "priority": 6,
+      "mandatory": false,
+      "required_resource": null
+    }
+  ],
+  "unscheduled_optional_tasks": [],
+  "total_cost": "130",
+  "total_budget": "170",
+  "remaining_budget": "40",
+  "total_priority": 24,
+  "conflict_subset": null
+}

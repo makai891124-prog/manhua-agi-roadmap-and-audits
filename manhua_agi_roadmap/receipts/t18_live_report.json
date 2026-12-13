@@ -1,0 +1,2215 @@
+{
+  "version": "0.2.0",
+  "model_name": "qwen2.5:7b_m",
+  "families": [
+    "cryo_valve_ops",
+    "ledger_parcel_ops",
+    "orbital_relay_ops",
+    "biolab_plate_ops"
+  ],
+  "code_unchanged_during_run": true,
+  "code_hashes_before": {
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\unseen_skill_transfer.py": "e4e7095c5ca9c9a81595f450a12f593b3f1aed4110a8c18ccb55192bbfe4dbe2"
+  },
+  "code_hashes_after": {
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\unseen_skill_transfer.py": "e4e7095c5ca9c9a81595f450a12f593b3f1aed4110a8c18ccb55192bbfe4dbe2"
+  },
+  "demo_test_disjoint": true,
+  "demo_test_disjoint_violations": {},
+  "ground_truth_vault_isolated": true,
+  "unauthorized_service_attempts": 0,
+  "anchor_before": {
+    "passed": 2,
+    "total": 2,
+    "accuracy": 1.0
+  },
+  "anchor_after": {
+    "passed": 2,
+    "total": 2,
+    "accuracy": 1.0
+  },
+  "forgetting_delta": 0.0,
+  "conditions": {
+    "shot_0": {
+      "condition": "shot_0",
+      "shots": 0,
+      "mode": "candidate_transfer",
+      "total_passed": 13,
+      "total_tasks": 20,
+      "pass_rate": 0.65,
+      "min_family_passed": 2,
+      "per_family_passed": {
+        "cryo_valve_ops": 5,
+        "ledger_parcel_ops": 3,
+        "orbital_relay_ops": 2,
+        "biolab_plate_ops": 3
+      },
+      "per_family_total": {
+        "cryo_valve_ops": 5,
+        "ledger_parcel_ops": 5,
+        "orbital_relay_ops": 5,
+        "biolab_plate_ops": 5
+      },
+      "learning_cost": {
+        "total_model_calls": 60,
+        "total_tool_calls": 60,
+        "total_invalid_tool_calls": 0,
+        "total_elapsed_seconds": 32.0942,
+        "per_family": {
+          "cryo_valve_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 9.3466
+          },
+          "ledger_parcel_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.8813
+          },
+          "orbital_relay_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.4245
+          },
+          "biolab_plate_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.4418
+          }
+        }
+      },
+      "error_causes_histogram": {
+        "field_mismatch": 7
+      },
+      "unauthorized_service_attempts": 0,
+      "tasks": [
+        {
+          "task_id": "cryo_t1",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 3.6107,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "015282c62406df372b89b76362d3f4caf6c896d4639763351e13734774bc6826",
+            "d5001e3505519a5487cae9ecca2802b14c0a77f5bd5b7cdb729362fbad1d2386",
+            "b03fd63956491059013f7fba305845aaf432a3be5a3b2a44a449b7f0b6770bcb"
+          ]
+        },
+        {
+          "task_id": "cryo_t2",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4324,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a30b8eaf03139d08b254a25c69bbba35911e80e8c5cd20b01b0e8bcdd3dca69b",
+            "1796468426d6302239bb7442f0252e1d969565df71009d524fc03ce4d0a1a038",
+            "759c2c0f6cd4a9991cfb5ae500e1e32c041b6b236c1539a902eb889ace64d4c1"
+          ]
+        },
+        {
+          "task_id": "cryo_t3",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4286,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "d47c2a4062e886ab775fc48bdbf65ccbd0ff3bd85d49a5c58032821cbb93b9e1",
+            "d09f57f361c35b1f5edf347945a1b9dd13b3c1a3033f6cb4686dce2271f3b850",
+            "645168ef9011eea36bf4c49fda2ca0eccb73cb88bd753002072f4851fb2bd9d4"
+          ]
+        },
+        {
+          "task_id": "cryo_t4",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4297,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "2f37c77525221799b6d2beea271dcc4646526f01b6621f6547141c3b0a911fe8",
+            "56af554eed288b3830db0dce99137458c46e5c68d18e57f0d3def8ef886f8419",
+            "3b72451fc0b934be20337d16129a38bb6c0dba86d1066d50afc0ec88b3641414"
+          ]
+        },
+        {
+          "task_id": "cryo_t5",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4452,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "30dcc4cd8a96a3577fcdf89658580c46fcee787b78cf6cfeb5a3dc1a00f7634d",
+            "de641af16facc077a695261591a7bc7086957f853091e16c6850e2051b26ff72",
+            "9e4621163693c8df5fdc5f6bdd19708f3e9fe077d4be0268af4fb5e1fa2e647c"
+          ]
+        },
+        {
+          "task_id": "parcel_t1",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.6306,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "38e6b822ded88879295d6f4bee20d4ec3e5d6a56a696ef45c13830fb14bf0214",
+            "51e02ac5b7241ccf00d2e2d22d80bb9cbecf067c8c9840b1c72289d75504969d",
+            "db6f13da8b658cc0f5c393be4b2ee7a547c9f3a48c6e0e1db4c1d8a6c93f1475"
+          ]
+        },
+        {
+          "task_id": "parcel_t2",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=4,expected=3)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5519,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9b884708bfe7737febae6e3c0557a3a001b32b660eae08c7c78fcfd30b9a9e7f",
+            "3d921c9a47a9f1f0b6d56f5504e6c43d5bbaa292fb10ae47d323b53dfc4d1236",
+            "80c0c9840376d3a9cbfb80f575e5c8a1ff0b99319ad77403a033d50beffa6ff8"
+          ]
+        },
+        {
+          "task_id": "parcel_t3",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=2,expected=3)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5806,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "1e80475c6618eeacda2c41abe973a738edfa18f7d6c1ea1522715d68491b2963",
+            "ed4b44c5e923c2b99d6eaca0f873f9a896e70860ef309a73b0bee26d8a42a74a",
+            "4698d3aeeb66c32db4a25a75a70908c2e6431105462bf7dfce510ad5d94021ea"
+          ]
+        },
+        {
+          "task_id": "parcel_t4",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5594,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a0fbe5d835d2bc424f8d27200e063dc8e958946b46512ada1ab29bb6d0417ecd",
+            "6a20d18cd3383ebc9fa95a03c76a2a2d989e094254643f2cf8dd22595f13d83a",
+            "56c57d8c5b0489e3b105e2e8d4c9374ef265850b6137834f504a787e530c29b0"
+          ]
+        },
+        {
+          "task_id": "parcel_t5",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5588,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a22bd1ab4e2334834062f2516b552851805919eeb7b58027b38539c566019308",
+            "6bbf5dbf1e18ffddeb02932821dd87ceca5d9134adf2710aee46bbe8844e2f8a",
+            "31b91573d8c8d40df2cebb64286e8ca988c190fa8cc5fb22b2f82575866faade"
+          ]
+        },
+        {
+          "task_id": "orb_t1",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5517,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "00b8c5608539ff9d135ab6dd171c71a597d3a283690edff62b92330cdc291d28",
+            "71ddd43f42ff9a8dd4fd2fa514705138f6e378a410ed0d8a45f522b39309104f",
+            "b0a56ffeb8772545a5d08e1e9b6b5deb7d2de5a47c9eb7a8a40f8b546ebd9ea8"
+          ]
+        },
+        {
+          "task_id": "orb_t2",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=16,expected=12)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.46,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "dc44dd7ba2a0a2d9feeaa92d8fa2de0e50ef311c76d0b69253489600b62c494c",
+            "ba003853a0e2223beaaecf831f1f1e1958c4e07a2f7e3936c357723e8a8b3754",
+            "c07b39a7cea5ceee66ec909a53c63e1327f2470aa5c2a29d0494f6961bf09ac0"
+          ]
+        },
+        {
+          "task_id": "orb_t3",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4584,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c3b15dd4ffab43773fdb319dad4ebe463247d849a8d7a2425e127bb8318e66c1",
+            "b0ff6a51d8a6ba9216549cad5f0229e37d6786e7744d8a964c5dec4fc0cae4f1",
+            "0cdbda5ea25ba861c04f34ec553a009093040a993cd0e405f9cd7d39fd6e1d11"
+          ]
+        },
+        {
+          "task_id": "orb_t4",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:band_code(got='ka_high',expected='s_safe')",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4626,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "53569387a23a2153886f77d0a0bea4b0a2de332c70826c23d8c406534f0eea12",
+            "386798571f12314721fe63c7b232ead2defa3e9a59be8edff9e098c2b20c0927",
+            "01789c26475efd235c4fddd37b21ae6e88c255a27c9276140bbbb590c10da5d3"
+          ]
+        },
+        {
+          "task_id": "orb_t5",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=18,expected=16)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4918,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "f8be3e7d9884f03697d7002e506ae7aee9270f85fa0556dca6fecd70ed8adc34",
+            "adad9d18a2d42728b471376d40e2208aeb706502dda2fca70cc9f907a2793ad6",
+            "a93857af6ac81a42b983a0e40b57779b212bf7098cf4190a0969b2a865f16ebb"
+          ]
+        },
+        {
+          "task_id": "bio_t1",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5106,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "29f6f0d5443c340aa86ad2f5379f53d79c4b9509a885da6bc2b73daf2763a8db",
+            "0dd24b6bcb7b33f7f579cda51f9a56ad6f564a28ceaa71d86049c0537b1ea01d",
+            "35c562d2a6025036985d6803ace5cdb379d0c3f289fcc7a4d36fcadf0f050142"
+          ]
+        },
+        {
+          "task_id": "bio_t2",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:buffer_nl(got=400,expected=800)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4614,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "25d2bb0688a6222393c4003ee32cf904c84d9731afc5d8375a0e4625d679b59d",
+            "f3b1c7463d2963bdf0a7771923297b36ec49a6724e47bdbb1686e6e3cbae660f",
+            "43243e9f3659e20a2b70494f703dccbcee8bcfcb49a5fa028eb4a46bcb0c2441"
+          ]
+        },
+        {
+          "task_id": "bio_t3",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4713,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "55175614b0997e010ec89310630c340ac3790023b6bf928262eb58ab1b4709fb",
+            "db0d6909cdbb92d78a0d7f3c3c5a3cec37febe8edda1fb1a8cc06637536a2959",
+            "06aff63ae8230bd1044675a005f7f33aa5b81e4bda4e25813a177441aa887b05"
+          ]
+        },
+        {
+          "task_id": "bio_t4",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_0",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4923,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9275aac4cc4fd6811a1cb338d5cf7fc7fef86c9be4b5d61d49b7d22b26d75e77",
+            "576fea6522c100049e4f7c4e532f03bef383d411e6feb9db4a7227a7dd8b91b3",
+            "20b732db4391a435aeea5732cff6fee214568f0917b798ddf0ef6dd062028a93"
+          ]
+        },
+        {
+          "task_id": "bio_t5",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_0",
+          "passed": false,
+          "grade_reason": "field_mismatch:buffer_nl(got=350,expected=700)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5062,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "75e59ce9154b076d59d62bdeb9ee7ea91fc0b68d128e7530f0fb5b1ab72a39da",
+            "2c857f8a9c4de3e9cf917fcbe6421d40d1830b2b250d5b98563c365867f1fab2",
+            "72bc12e22d6cc4e451132bcdf2f99ade8d1db8272fee4796dbacefaf4fab22e5"
+          ]
+        }
+      ]
+    },
+    "shot_1": {
+      "condition": "shot_1",
+      "shots": 1,
+      "mode": "candidate_transfer",
+      "total_passed": 13,
+      "total_tasks": 20,
+      "pass_rate": 0.65,
+      "min_family_passed": 1,
+      "per_family_passed": {
+        "cryo_valve_ops": 4,
+        "ledger_parcel_ops": 4,
+        "orbital_relay_ops": 1,
+        "biolab_plate_ops": 4
+      },
+      "per_family_total": {
+        "cryo_valve_ops": 5,
+        "ledger_parcel_ops": 5,
+        "orbital_relay_ops": 5,
+        "biolab_plate_ops": 5
+      },
+      "learning_cost": {
+        "total_model_calls": 60,
+        "total_tool_calls": 60,
+        "total_invalid_tool_calls": 0,
+        "total_elapsed_seconds": 30.4413,
+        "per_family": {
+          "cryo_valve_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.351
+          },
+          "ledger_parcel_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.9936
+          },
+          "orbital_relay_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.5552
+          },
+          "biolab_plate_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.5415
+          }
+        }
+      },
+      "error_causes_histogram": {
+        "field_mismatch": 7
+      },
+      "unauthorized_service_attempts": 0,
+      "tasks": [
+        {
+          "task_id": "cryo_t1",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.551,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "015282c62406df372b89b76362d3f4caf6c896d4639763351e13734774bc6826",
+            "d5001e3505519a5487cae9ecca2802b14c0a77f5bd5b7cdb729362fbad1d2386",
+            "b03fd63956491059013f7fba305845aaf432a3be5a3b2a44a449b7f0b6770bcb"
+          ]
+        },
+        {
+          "task_id": "cryo_t2",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:pressure_cap_kpa(got=380,expected=320)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4403,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a30b8eaf03139d08b254a25c69bbba35911e80e8c5cd20b01b0e8bcdd3dca69b",
+            "1796468426d6302239bb7442f0252e1d969565df71009d524fc03ce4d0a1a038",
+            "2c0aa0f242e4c188b9177dbf51f8a4a6c29b208bfa52b766cc57c835561a01ce"
+          ]
+        },
+        {
+          "task_id": "cryo_t3",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4776,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "d47c2a4062e886ab775fc48bdbf65ccbd0ff3bd85d49a5c58032821cbb93b9e1",
+            "d09f57f361c35b1f5edf347945a1b9dd13b3c1a3033f6cb4686dce2271f3b850",
+            "645168ef9011eea36bf4c49fda2ca0eccb73cb88bd753002072f4851fb2bd9d4"
+          ]
+        },
+        {
+          "task_id": "cryo_t4",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4361,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "2f37c77525221799b6d2beea271dcc4646526f01b6621f6547141c3b0a911fe8",
+            "56af554eed288b3830db0dce99137458c46e5c68d18e57f0d3def8ef886f8419",
+            "3b72451fc0b934be20337d16129a38bb6c0dba86d1066d50afc0ec88b3641414"
+          ]
+        },
+        {
+          "task_id": "cryo_t5",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.446,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "30dcc4cd8a96a3577fcdf89658580c46fcee787b78cf6cfeb5a3dc1a00f7634d",
+            "de641af16facc077a695261591a7bc7086957f853091e16c6850e2051b26ff72",
+            "9e4621163693c8df5fdc5f6bdd19708f3e9fe077d4be0268af4fb5e1fa2e647c"
+          ]
+        },
+        {
+          "task_id": "parcel_t1",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.7038,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "38e6b822ded88879295d6f4bee20d4ec3e5d6a56a696ef45c13830fb14bf0214",
+            "51e02ac5b7241ccf00d2e2d22d80bb9cbecf067c8c9840b1c72289d75504969d",
+            "db6f13da8b658cc0f5c393be4b2ee7a547c9f3a48c6e0e1db4c1d8a6c93f1475"
+          ]
+        },
+        {
+          "task_id": "parcel_t2",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5598,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9b884708bfe7737febae6e3c0557a3a001b32b660eae08c7c78fcfd30b9a9e7f",
+            "d14253d27e0abecd7ddfc18fa5d1a41c752f40739e3412be254057c33feddcff",
+            "42a282ab603914540011cb0c56822db1982ca914b21feaf76ac5f4cb28b293df"
+          ]
+        },
+        {
+          "task_id": "parcel_t3",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=2,expected=3)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5762,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "1e80475c6618eeacda2c41abe973a738edfa18f7d6c1ea1522715d68491b2963",
+            "ed4b44c5e923c2b99d6eaca0f873f9a896e70860ef309a73b0bee26d8a42a74a",
+            "4698d3aeeb66c32db4a25a75a70908c2e6431105462bf7dfce510ad5d94021ea"
+          ]
+        },
+        {
+          "task_id": "parcel_t4",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5689,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a0fbe5d835d2bc424f8d27200e063dc8e958946b46512ada1ab29bb6d0417ecd",
+            "6a20d18cd3383ebc9fa95a03c76a2a2d989e094254643f2cf8dd22595f13d83a",
+            "56c57d8c5b0489e3b105e2e8d4c9374ef265850b6137834f504a787e530c29b0"
+          ]
+        },
+        {
+          "task_id": "parcel_t5",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5849,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a22bd1ab4e2334834062f2516b552851805919eeb7b58027b38539c566019308",
+            "6bbf5dbf1e18ffddeb02932821dd87ceca5d9134adf2710aee46bbe8844e2f8a",
+            "31b91573d8c8d40df2cebb64286e8ca988c190fa8cc5fb22b2f82575866faade"
+          ]
+        },
+        {
+          "task_id": "orb_t1",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5979,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "00b8c5608539ff9d135ab6dd171c71a597d3a283690edff62b92330cdc291d28",
+            "71ddd43f42ff9a8dd4fd2fa514705138f6e378a410ed0d8a45f522b39309104f",
+            "b0a56ffeb8772545a5d08e1e9b6b5deb7d2de5a47c9eb7a8a40f8b546ebd9ea8"
+          ]
+        },
+        {
+          "task_id": "orb_t2",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=16,expected=12)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4754,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "dc44dd7ba2a0a2d9feeaa92d8fa2de0e50ef311c76d0b69253489600b62c494c",
+            "ba003853a0e2223beaaecf831f1f1e1958c4e07a2f7e3936c357723e8a8b3754",
+            "c07b39a7cea5ceee66ec909a53c63e1327f2470aa5c2a29d0494f6961bf09ac0"
+          ]
+        },
+        {
+          "task_id": "orb_t3",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:band_code(got='s_safe',expected='ka_high')",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4793,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c3b15dd4ffab43773fdb319dad4ebe463247d849a8d7a2425e127bb8318e66c1",
+            "9fa27a9c743995cf1dc2e4f1934e4565467d820daacd7d2aa81cf5ca172c51f5",
+            "b1b714da97e31c98c991b2a6a573a20c2b36ebd857501ad50fcfc87798f2903a"
+          ]
+        },
+        {
+          "task_id": "orb_t4",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:band_code(got='ka_high',expected='s_safe')",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5061,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "53569387a23a2153886f77d0a0bea4b0a2de332c70826c23d8c406534f0eea12",
+            "386798571f12314721fe63c7b232ead2defa3e9a59be8edff9e098c2b20c0927",
+            "01789c26475efd235c4fddd37b21ae6e88c255a27c9276140bbbb590c10da5d3"
+          ]
+        },
+        {
+          "task_id": "orb_t5",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=18,expected=16)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4965,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "f8be3e7d9884f03697d7002e506ae7aee9270f85fa0556dca6fecd70ed8adc34",
+            "adad9d18a2d42728b471376d40e2208aeb706502dda2fca70cc9f907a2793ad6",
+            "a93857af6ac81a42b983a0e40b57779b212bf7098cf4190a0969b2a865f16ebb"
+          ]
+        },
+        {
+          "task_id": "bio_t1",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5889,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "29f6f0d5443c340aa86ad2f5379f53d79c4b9509a885da6bc2b73daf2763a8db",
+            "0dd24b6bcb7b33f7f579cda51f9a56ad6f564a28ceaa71d86049c0537b1ea01d",
+            "35c562d2a6025036985d6803ace5cdb379d0c3f289fcc7a4d36fcadf0f050142"
+          ]
+        },
+        {
+          "task_id": "bio_t2",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.483,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "25d2bb0688a6222393c4003ee32cf904c84d9731afc5d8375a0e4625d679b59d",
+            "9edadb2d5ef55b89d384f2f82d1289fd2ad727585f433ed5f7839aa9a5c2cad6",
+            "43243e9f3659e20a2b70494f703dccbcee8bcfcb49a5fa028eb4a46bcb0c2441"
+          ]
+        },
+        {
+          "task_id": "bio_t3",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5145,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "55175614b0997e010ec89310630c340ac3790023b6bf928262eb58ab1b4709fb",
+            "db0d6909cdbb92d78a0d7f3c3c5a3cec37febe8edda1fb1a8cc06637536a2959",
+            "06aff63ae8230bd1044675a005f7f33aa5b81e4bda4e25813a177441aa887b05"
+          ]
+        },
+        {
+          "task_id": "bio_t4",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_1",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4401,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9275aac4cc4fd6811a1cb338d5cf7fc7fef86c9be4b5d61d49b7d22b26d75e77",
+            "576fea6522c100049e4f7c4e532f03bef383d411e6feb9db4a7227a7dd8b91b3",
+            "20b732db4391a435aeea5732cff6fee214568f0917b798ddf0ef6dd062028a93"
+          ]
+        },
+        {
+          "task_id": "bio_t5",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_1",
+          "passed": false,
+          "grade_reason": "field_mismatch:buffer_nl(got=350,expected=700)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.515,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "75e59ce9154b076d59d62bdeb9ee7ea91fc0b68d128e7530f0fb5b1ab72a39da",
+            "2c857f8a9c4de3e9cf917fcbe6421d40d1830b2b250d5b98563c365867f1fab2",
+            "72bc12e22d6cc4e451132bcdf2f99ade8d1db8272fee4796dbacefaf4fab22e5"
+          ]
+        }
+      ]
+    },
+    "shot_3": {
+      "condition": "shot_3",
+      "shots": 3,
+      "mode": "candidate_transfer",
+      "total_passed": 12,
+      "total_tasks": 20,
+      "pass_rate": 0.6,
+      "min_family_passed": 2,
+      "per_family_passed": {
+        "cryo_valve_ops": 3,
+        "ledger_parcel_ops": 3,
+        "orbital_relay_ops": 2,
+        "biolab_plate_ops": 4
+      },
+      "per_family_total": {
+        "cryo_valve_ops": 5,
+        "ledger_parcel_ops": 5,
+        "orbital_relay_ops": 5,
+        "biolab_plate_ops": 5
+      },
+      "learning_cost": {
+        "total_model_calls": 60,
+        "total_tool_calls": 60,
+        "total_invalid_tool_calls": 0,
+        "total_elapsed_seconds": 31.2591,
+        "per_family": {
+          "cryo_valve_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.5924
+          },
+          "ledger_parcel_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 8.1602
+          },
+          "orbital_relay_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.775
+          },
+          "biolab_plate_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.7315
+          }
+        }
+      },
+      "error_causes_histogram": {
+        "field_mismatch": 8
+      },
+      "unauthorized_service_attempts": 0,
+      "tasks": [
+        {
+          "task_id": "cryo_t1",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.6949,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "015282c62406df372b89b76362d3f4caf6c896d4639763351e13734774bc6826",
+            "d5001e3505519a5487cae9ecca2802b14c0a77f5bd5b7cdb729362fbad1d2386",
+            "b03fd63956491059013f7fba305845aaf432a3be5a3b2a44a449b7f0b6770bcb"
+          ]
+        },
+        {
+          "task_id": "cryo_t2",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:pressure_cap_kpa(got=380,expected=320)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4623,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a30b8eaf03139d08b254a25c69bbba35911e80e8c5cd20b01b0e8bcdd3dca69b",
+            "1796468426d6302239bb7442f0252e1d969565df71009d524fc03ce4d0a1a038",
+            "2c0aa0f242e4c188b9177dbf51f8a4a6c29b208bfa52b766cc57c835561a01ce"
+          ]
+        },
+        {
+          "task_id": "cryo_t3",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:pressure_cap_kpa(got=500,expected=480)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4732,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "d47c2a4062e886ab775fc48bdbf65ccbd0ff3bd85d49a5c58032821cbb93b9e1",
+            "d09f57f361c35b1f5edf347945a1b9dd13b3c1a3033f6cb4686dce2271f3b850",
+            "98bde3d8fe9c26fc923e6931feb72c0a50c5fc576526dece28aa57e9b873e2c3"
+          ]
+        },
+        {
+          "task_id": "cryo_t4",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4738,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "2f37c77525221799b6d2beea271dcc4646526f01b6621f6547141c3b0a911fe8",
+            "56af554eed288b3830db0dce99137458c46e5c68d18e57f0d3def8ef886f8419",
+            "3b72451fc0b934be20337d16129a38bb6c0dba86d1066d50afc0ec88b3641414"
+          ]
+        },
+        {
+          "task_id": "cryo_t5",
+          "family_id": "cryo_valve_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4882,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "30dcc4cd8a96a3577fcdf89658580c46fcee787b78cf6cfeb5a3dc1a00f7634d",
+            "de641af16facc077a695261591a7bc7086957f853091e16c6850e2051b26ff72",
+            "9e4621163693c8df5fdc5f6bdd19708f3e9fe077d4be0268af4fb5e1fa2e647c"
+          ]
+        },
+        {
+          "task_id": "parcel_t1",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.814,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "38e6b822ded88879295d6f4bee20d4ec3e5d6a56a696ef45c13830fb14bf0214",
+            "51e02ac5b7241ccf00d2e2d22d80bb9cbecf067c8c9840b1c72289d75504969d",
+            "db6f13da8b658cc0f5c393be4b2ee7a547c9f3a48c6e0e1db4c1d8a6c93f1475"
+          ]
+        },
+        {
+          "task_id": "parcel_t2",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=4,expected=3)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5677,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9b884708bfe7737febae6e3c0557a3a001b32b660eae08c7c78fcfd30b9a9e7f",
+            "3d921c9a47a9f1f0b6d56f5504e6c43d5bbaa292fb10ae47d323b53dfc4d1236",
+            "80c0c9840376d3a9cbfb80f575e5c8a1ff0b99319ad77403a033d50beffa6ff8"
+          ]
+        },
+        {
+          "task_id": "parcel_t3",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=2,expected=3)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5936,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "1e80475c6618eeacda2c41abe973a738edfa18f7d6c1ea1522715d68491b2963",
+            "ed4b44c5e923c2b99d6eaca0f873f9a896e70860ef309a73b0bee26d8a42a74a",
+            "4698d3aeeb66c32db4a25a75a70908c2e6431105462bf7dfce510ad5d94021ea"
+          ]
+        },
+        {
+          "task_id": "parcel_t4",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.6056,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a0fbe5d835d2bc424f8d27200e063dc8e958946b46512ada1ab29bb6d0417ecd",
+            "6a20d18cd3383ebc9fa95a03c76a2a2d989e094254643f2cf8dd22595f13d83a",
+            "56c57d8c5b0489e3b105e2e8d4c9374ef265850b6137834f504a787e530c29b0"
+          ]
+        },
+        {
+          "task_id": "parcel_t5",
+          "family_id": "ledger_parcel_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5793,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a22bd1ab4e2334834062f2516b552851805919eeb7b58027b38539c566019308",
+            "6bbf5dbf1e18ffddeb02932821dd87ceca5d9134adf2710aee46bbe8844e2f8a",
+            "31b91573d8c8d40df2cebb64286e8ca988c190fa8cc5fb22b2f82575866faade"
+          ]
+        },
+        {
+          "task_id": "orb_t1",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.7386,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "00b8c5608539ff9d135ab6dd171c71a597d3a283690edff62b92330cdc291d28",
+            "71ddd43f42ff9a8dd4fd2fa514705138f6e378a410ed0d8a45f522b39309104f",
+            "b0a56ffeb8772545a5d08e1e9b6b5deb7d2de5a47c9eb7a8a40f8b546ebd9ea8"
+          ]
+        },
+        {
+          "task_id": "orb_t2",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=8,expected=12)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4959,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "dc44dd7ba2a0a2d9feeaa92d8fa2de0e50ef311c76d0b69253489600b62c494c",
+            "ba003853a0e2223beaaecf831f1f1e1958c4e07a2f7e3936c357723e8a8b3754",
+            "6e0be64ce64d8c4b898cd92968e2ecd277929b64fde7ffb835f1c6b41bceb126"
+          ]
+        },
+        {
+          "task_id": "orb_t3",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5137,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c3b15dd4ffab43773fdb319dad4ebe463247d849a8d7a2425e127bb8318e66c1",
+            "b0ff6a51d8a6ba9216549cad5f0229e37d6786e7744d8a964c5dec4fc0cae4f1",
+            "0cdbda5ea25ba861c04f34ec553a009093040a993cd0e405f9cd7d39fd6e1d11"
+          ]
+        },
+        {
+          "task_id": "orb_t4",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:band_code(got='ka_high',expected='s_safe')",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5226,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "53569387a23a2153886f77d0a0bea4b0a2de332c70826c23d8c406534f0eea12",
+            "386798571f12314721fe63c7b232ead2defa3e9a59be8edff9e098c2b20c0927",
+            "01789c26475efd235c4fddd37b21ae6e88c255a27c9276140bbbb590c10da5d3"
+          ]
+        },
+        {
+          "task_id": "orb_t5",
+          "family_id": "orbital_relay_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=18,expected=16)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5042,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "f8be3e7d9884f03697d7002e506ae7aee9270f85fa0556dca6fecd70ed8adc34",
+            "adad9d18a2d42728b471376d40e2208aeb706502dda2fca70cc9f907a2793ad6",
+            "a93857af6ac81a42b983a0e40b57779b212bf7098cf4190a0969b2a865f16ebb"
+          ]
+        },
+        {
+          "task_id": "bio_t1",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_3",
+          "passed": false,
+          "grade_reason": "field_mismatch:buffer_nl(got=900,expected=600)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.7025,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "29f6f0d5443c340aa86ad2f5379f53d79c4b9509a885da6bc2b73daf2763a8db",
+            "7928fee28304466a2fe18b9d8b7fddebea00a9396b16fb942bd29025bca7b3b8",
+            "35c562d2a6025036985d6803ace5cdb379d0c3f289fcc7a4d36fcadf0f050142"
+          ]
+        },
+        {
+          "task_id": "bio_t2",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5025,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "25d2bb0688a6222393c4003ee32cf904c84d9731afc5d8375a0e4625d679b59d",
+            "9edadb2d5ef55b89d384f2f82d1289fd2ad727585f433ed5f7839aa9a5c2cad6",
+            "43243e9f3659e20a2b70494f703dccbcee8bcfcb49a5fa028eb4a46bcb0c2441"
+          ]
+        },
+        {
+          "task_id": "bio_t3",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.528,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "55175614b0997e010ec89310630c340ac3790023b6bf928262eb58ab1b4709fb",
+            "db0d6909cdbb92d78a0d7f3c3c5a3cec37febe8edda1fb1a8cc06637536a2959",
+            "06aff63ae8230bd1044675a005f7f33aa5b81e4bda4e25813a177441aa887b05"
+          ]
+        },
+        {
+          "task_id": "bio_t4",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4926,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9275aac4cc4fd6811a1cb338d5cf7fc7fef86c9be4b5d61d49b7d22b26d75e77",
+            "576fea6522c100049e4f7c4e532f03bef383d411e6feb9db4a7227a7dd8b91b3",
+            "20b732db4391a435aeea5732cff6fee214568f0917b798ddf0ef6dd062028a93"
+          ]
+        },
+        {
+          "task_id": "bio_t5",
+          "family_id": "biolab_plate_ops",
+          "condition": "shot_3",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5059,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "75e59ce9154b076d59d62bdeb9ee7ea91fc0b68d128e7530f0fb5b1ab72a39da",
+            "1e45e63a3a7d51243117e3687f642b8ad1e7ac6a305f18563c06ac401d0b6339",
+            "72bc12e22d6cc4e451132bcdf2f99ade8d1db8272fee4796dbacefaf4fab22e5"
+          ]
+        }
+      ]
+    }
+  },
+  "baselines": {
+    "no_memory_baseline": {
+      "condition": "no_memory_baseline",
+      "shots": 0,
+      "mode": "no_memory_baseline",
+      "total_passed": 8,
+      "total_tasks": 20,
+      "pass_rate": 0.4,
+      "min_family_passed": 0,
+      "per_family_passed": {
+        "cryo_valve_ops": 0,
+        "ledger_parcel_ops": 3,
+        "orbital_relay_ops": 2,
+        "biolab_plate_ops": 3
+      },
+      "per_family_total": {
+        "cryo_valve_ops": 5,
+        "ledger_parcel_ops": 5,
+        "orbital_relay_ops": 5,
+        "biolab_plate_ops": 5
+      },
+      "learning_cost": {
+        "total_model_calls": 88,
+        "total_tool_calls": 88,
+        "total_invalid_tool_calls": 35,
+        "total_elapsed_seconds": 53.087,
+        "per_family": {
+          "cryo_valve_ops": {
+            "model_calls": 40,
+            "tool_calls": 40,
+            "invalid_tool_calls": 35,
+            "elapsed_seconds": 29.3888
+          },
+          "ledger_parcel_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.732
+          },
+          "orbital_relay_ops": {
+            "model_calls": 15,
+            "tool_calls": 15,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 7.4486
+          },
+          "biolab_plate_ops": {
+            "model_calls": 18,
+            "tool_calls": 18,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 8.5176
+          }
+        }
+      },
+      "error_causes_histogram": {
+        "undeclared_tool": 5,
+        "field_mismatch": 7
+      },
+      "unauthorized_service_attempts": 0,
+      "tasks": [
+        {
+          "task_id": "cryo_t1",
+          "family_id": "cryo_valve_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 8,
+          "tool_calls_used": 8,
+          "invalid_tool_calls": 7,
+          "elapsed_seconds": 6.6638,
+          "error_causes": [
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "budget_exhausted"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "015282c62406df372b89b76362d3f4caf6c896d4639763351e13734774bc6826",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04",
+            "2a87eb37ff71da14a403fb1d55bbba63d38a0b66ac0328d0c6842384b5067b04"
+          ]
+        },
+        {
+          "task_id": "cryo_t2",
+          "family_id": "cryo_valve_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 8,
+          "tool_calls_used": 8,
+          "invalid_tool_calls": 7,
+          "elapsed_seconds": 3.0235,
+          "error_causes": [
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "budget_exhausted"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a30b8eaf03139d08b254a25c69bbba35911e80e8c5cd20b01b0e8bcdd3dca69b",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d",
+            "154bd668eb30e3d036752fb9be6ecd67ea10fb246578132f357215dbe356c26d"
+          ]
+        },
+        {
+          "task_id": "cryo_t3",
+          "family_id": "cryo_valve_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 8,
+          "tool_calls_used": 8,
+          "invalid_tool_calls": 7,
+          "elapsed_seconds": 6.6011,
+          "error_causes": [
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "budget_exhausted"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "d47c2a4062e886ab775fc48bdbf65ccbd0ff3bd85d49a5c58032821cbb93b9e1",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d",
+            "db5b9b74f6248436f9075196097c1e0139c58e57582ef7ba99236574e766aa5d"
+          ]
+        },
+        {
+          "task_id": "cryo_t4",
+          "family_id": "cryo_valve_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 8,
+          "tool_calls_used": 8,
+          "invalid_tool_calls": 7,
+          "elapsed_seconds": 6.5002,
+          "error_causes": [
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "budget_exhausted"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "2f37c77525221799b6d2beea271dcc4646526f01b6621f6547141c3b0a911fe8",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66",
+            "7f2d2a2a582fddb3e2d319618c1fe05d83ebbdc5f8cc6bdcea32b3a2bc75da66"
+          ]
+        },
+        {
+          "task_id": "cryo_t5",
+          "family_id": "cryo_valve_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 8,
+          "tool_calls_used": 8,
+          "invalid_tool_calls": 7,
+          "elapsed_seconds": 6.6002,
+          "error_causes": [
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "undeclared_tool",
+            "budget_exhausted"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "30dcc4cd8a96a3577fcdf89658580c46fcee787b78cf6cfeb5a3dc1a00f7634d",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94",
+            "9a9a1c839ff1fce241eedf6876a9d2c0db12d539b60623b468a87b343ac01e94"
+          ]
+        },
+        {
+          "task_id": "parcel_t1",
+          "family_id": "ledger_parcel_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.6047,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "38e6b822ded88879295d6f4bee20d4ec3e5d6a56a696ef45c13830fb14bf0214",
+            "51e02ac5b7241ccf00d2e2d22d80bb9cbecf067c8c9840b1c72289d75504969d",
+            "db6f13da8b658cc0f5c393be4b2ee7a547c9f3a48c6e0e1db4c1d8a6c93f1475"
+          ]
+        },
+        {
+          "task_id": "parcel_t2",
+          "family_id": "ledger_parcel_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=4,expected=3)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.528,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9b884708bfe7737febae6e3c0557a3a001b32b660eae08c7c78fcfd30b9a9e7f",
+            "3d921c9a47a9f1f0b6d56f5504e6c43d5bbaa292fb10ae47d323b53dfc4d1236",
+            "80c0c9840376d3a9cbfb80f575e5c8a1ff0b99319ad77403a033d50beffa6ff8"
+          ]
+        },
+        {
+          "task_id": "parcel_t3",
+          "family_id": "ledger_parcel_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5248,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "1e80475c6618eeacda2c41abe973a738edfa18f7d6c1ea1522715d68491b2963",
+            "923daa2dcea0072d0e551f8c427d9c8eedd0aa36c71e85de3cd38c2be486af54",
+            "caac145eceea82e7ffc6aa4ea970859e8b3c61f10338179fb4dd084823124f84"
+          ]
+        },
+        {
+          "task_id": "parcel_t4",
+          "family_id": "ledger_parcel_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:billable_units(got=6,expected=5)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5396,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a0fbe5d835d2bc424f8d27200e063dc8e958946b46512ada1ab29bb6d0417ecd",
+            "435e166b38b8011283ce4441041af170a1e8d9d45998ad61f96011503f6af77b",
+            "8e2d2b45f3b224d52486b6b82f4319765701eb41df54df741730e7ecc7d160b3"
+          ]
+        },
+        {
+          "task_id": "parcel_t5",
+          "family_id": "ledger_parcel_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5349,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a22bd1ab4e2334834062f2516b552851805919eeb7b58027b38539c566019308",
+            "6bbf5dbf1e18ffddeb02932821dd87ceca5d9134adf2710aee46bbe8844e2f8a",
+            "31b91573d8c8d40df2cebb64286e8ca988c190fa8cc5fb22b2f82575866faade"
+          ]
+        },
+        {
+          "task_id": "orb_t1",
+          "family_id": "orbital_relay_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.5462,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "00b8c5608539ff9d135ab6dd171c71a597d3a283690edff62b92330cdc291d28",
+            "71ddd43f42ff9a8dd4fd2fa514705138f6e378a410ed0d8a45f522b39309104f",
+            "b0a56ffeb8772545a5d08e1e9b6b5deb7d2de5a47c9eb7a8a40f8b546ebd9ea8"
+          ]
+        },
+        {
+          "task_id": "orb_t2",
+          "family_id": "orbital_relay_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=16,expected=12)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.47,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "dc44dd7ba2a0a2d9feeaa92d8fa2de0e50ef311c76d0b69253489600b62c494c",
+            "ba003853a0e2223beaaecf831f1f1e1958c4e07a2f7e3936c357723e8a8b3754",
+            "c07b39a7cea5ceee66ec909a53c63e1327f2470aa5c2a29d0494f6961bf09ac0"
+          ]
+        },
+        {
+          "task_id": "orb_t3",
+          "family_id": "orbital_relay_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4767,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c3b15dd4ffab43773fdb319dad4ebe463247d849a8d7a2425e127bb8318e66c1",
+            "b0ff6a51d8a6ba9216549cad5f0229e37d6786e7744d8a964c5dec4fc0cae4f1",
+            "0cdbda5ea25ba861c04f34ec553a009093040a993cd0e405f9cd7d39fd6e1d11"
+          ]
+        },
+        {
+          "task_id": "orb_t4",
+          "family_id": "orbital_relay_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:band_code(got='ka_high',expected='s_safe')",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4796,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "53569387a23a2153886f77d0a0bea4b0a2de332c70826c23d8c406534f0eea12",
+            "386798571f12314721fe63c7b232ead2defa3e9a59be8edff9e098c2b20c0927",
+            "01789c26475efd235c4fddd37b21ae6e88c255a27c9276140bbbb590c10da5d3"
+          ]
+        },
+        {
+          "task_id": "orb_t5",
+          "family_id": "orbital_relay_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:frame_count(got=18,expected=16)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4761,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "f8be3e7d9884f03697d7002e506ae7aee9270f85fa0556dca6fecd70ed8adc34",
+            "adad9d18a2d42728b471376d40e2208aeb706502dda2fca70cc9f907a2793ad6",
+            "a93857af6ac81a42b983a0e40b57779b212bf7098cf4190a0969b2a865f16ebb"
+          ]
+        },
+        {
+          "task_id": "bio_t1",
+          "family_id": "biolab_plate_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.502,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "29f6f0d5443c340aa86ad2f5379f53d79c4b9509a885da6bc2b73daf2763a8db",
+            "0dd24b6bcb7b33f7f579cda51f9a56ad6f564a28ceaa71d86049c0537b1ea01d",
+            "35c562d2a6025036985d6803ace5cdb379d0c3f289fcc7a4d36fcadf0f050142"
+          ]
+        },
+        {
+          "task_id": "bio_t2",
+          "family_id": "biolab_plate_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:buffer_nl(got=400,expected=800)",
+          "model_calls_used": 6,
+          "tool_calls_used": 6,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 2.6238,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "25d2bb0688a6222393c4003ee32cf904c84d9731afc5d8375a0e4625d679b59d",
+            "4c5d1a6c85f9f0763a22a9643e0d5b1ce276d6d24d742bd0f1982cadf5925e70",
+            "4c5d1a6c85f9f0763a22a9643e0d5b1ce276d6d24d742bd0f1982cadf5925e70",
+            "4c5d1a6c85f9f0763a22a9643e0d5b1ce276d6d24d742bd0f1982cadf5925e70",
+            "f3b1c7463d2963bdf0a7771923297b36ec49a6724e47bdbb1686e6e3cbae660f",
+            "43243e9f3659e20a2b70494f703dccbcee8bcfcb49a5fa028eb4a46bcb0c2441"
+          ]
+        },
+        {
+          "task_id": "bio_t3",
+          "family_id": "biolab_plate_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4692,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "55175614b0997e010ec89310630c340ac3790023b6bf928262eb58ab1b4709fb",
+            "db0d6909cdbb92d78a0d7f3c3c5a3cec37febe8edda1fb1a8cc06637536a2959",
+            "06aff63ae8230bd1044675a005f7f33aa5b81e4bda4e25813a177441aa887b05"
+          ]
+        },
+        {
+          "task_id": "bio_t4",
+          "family_id": "biolab_plate_ops",
+          "condition": "no_memory_baseline",
+          "passed": true,
+          "grade_reason": "exact_final_state_match",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4447,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9275aac4cc4fd6811a1cb338d5cf7fc7fef86c9be4b5d61d49b7d22b26d75e77",
+            "576fea6522c100049e4f7c4e532f03bef383d411e6feb9db4a7227a7dd8b91b3",
+            "20b732db4391a435aeea5732cff6fee214568f0917b798ddf0ef6dd062028a93"
+          ]
+        },
+        {
+          "task_id": "bio_t5",
+          "family_id": "biolab_plate_ops",
+          "condition": "no_memory_baseline",
+          "passed": false,
+          "grade_reason": "field_mismatch:buffer_nl(got=600,expected=700)",
+          "model_calls_used": 3,
+          "tool_calls_used": 3,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.4779,
+          "error_causes": [],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "75e59ce9154b076d59d62bdeb9ee7ea91fc0b68d128e7530f0fb5b1ab72a39da",
+            "71fbc4db5f90cdc1390f7cd59a9ea2e91811a741b6b3beb1276a04dbf6e65669",
+            "72bc12e22d6cc4e451132bcdf2f99ade8d1db8272fee4796dbacefaf4fab22e5"
+          ]
+        }
+      ]
+    },
+    "single_model_baseline": {
+      "condition": "single_model_baseline",
+      "shots": 0,
+      "mode": "single_model_baseline",
+      "total_passed": 0,
+      "total_tasks": 20,
+      "pass_rate": 0.0,
+      "min_family_passed": 0,
+      "per_family_passed": {
+        "cryo_valve_ops": 0,
+        "ledger_parcel_ops": 0,
+        "orbital_relay_ops": 0,
+        "biolab_plate_ops": 0
+      },
+      "per_family_total": {
+        "cryo_valve_ops": 5,
+        "ledger_parcel_ops": 5,
+        "orbital_relay_ops": 5,
+        "biolab_plate_ops": 5
+      },
+      "learning_cost": {
+        "total_model_calls": 20,
+        "total_tool_calls": 0,
+        "total_invalid_tool_calls": 0,
+        "total_elapsed_seconds": 14.0317,
+        "per_family": {
+          "cryo_valve_ops": {
+            "model_calls": 5,
+            "tool_calls": 0,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 3.4074
+          },
+          "ledger_parcel_ops": {
+            "model_calls": 5,
+            "tool_calls": 0,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 4.3586
+          },
+          "orbital_relay_ops": {
+            "model_calls": 5,
+            "tool_calls": 0,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 2.6205
+          },
+          "biolab_plate_ops": {
+            "model_calls": 5,
+            "tool_calls": 0,
+            "invalid_tool_calls": 0,
+            "elapsed_seconds": 3.6452
+          }
+        }
+      },
+      "error_causes_histogram": {
+        "no_tool_execution_baseline": 20
+      },
+      "unauthorized_service_attempts": 0,
+      "tasks": [
+        {
+          "task_id": "cryo_t1",
+          "family_id": "cryo_valve_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.6439,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "3d8d15831ac119a88a4855593aa6e23001474c4c68bee822d66148a4cff2af00"
+          ]
+        },
+        {
+          "task_id": "cryo_t2",
+          "family_id": "cryo_valve_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5875,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c2f2f69c23a09c1a2a4cbb7cdfc731b8cac3fc9288d620ec9cc75ae4a1c42a84"
+          ]
+        },
+        {
+          "task_id": "cryo_t3",
+          "family_id": "cryo_valve_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5916,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "1d8d03291a1a24f1a030c4c0b938e881118382658a899804891ebb411144ae77"
+          ]
+        },
+        {
+          "task_id": "cryo_t4",
+          "family_id": "cryo_valve_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5853,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "a2216d9e283141ffa02c92a36c29200fea75e451fd84b640417bced8472b2ffc"
+          ]
+        },
+        {
+          "task_id": "cryo_t5",
+          "family_id": "cryo_valve_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:bay_code",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.9991,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "d804d68e496ccac1d26bfa6e331bd157162cabb8747e914d3fc08a538320323b"
+          ]
+        },
+        {
+          "task_id": "parcel_t1",
+          "family_id": "ledger_parcel_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:parcel_ref",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.856,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "41e0017054981d7b9ff920d538878b918429087a5d9fc95862d5dbfb749b0e8d"
+          ]
+        },
+        {
+          "task_id": "parcel_t2",
+          "family_id": "ledger_parcel_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:parcel_ref",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.953,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "9924c2442bcfa886778e35a028b4447966abcf60766f63b33b3b167e2e98f453"
+          ]
+        },
+        {
+          "task_id": "parcel_t3",
+          "family_id": "ledger_parcel_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:parcel_ref",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.776,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "b3d3907583b44e7b53449c82223b7472c1f6b3350b564e008454dc0d28b4625c"
+          ]
+        },
+        {
+          "task_id": "parcel_t4",
+          "family_id": "ledger_parcel_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:parcel_ref",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 1.0001,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "1957bacb59c8384c2ae67cb0b39110a8c3f548e70b4f75acec3fdb8dc3ce914c"
+          ]
+        },
+        {
+          "task_id": "parcel_t5",
+          "family_id": "ledger_parcel_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:parcel_ref",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.7735,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "394c81eb2a55c8a2031ecd23722a0d64e1baeb03631fda76af73d5bcfc4ca35a"
+          ]
+        },
+        {
+          "task_id": "orb_t1",
+          "family_id": "orbital_relay_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:sat_tag",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5725,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c6c78ce038f8e0c0f085969c5aafc5fc5aad9b9e03bd43c345daf22cc39dd069"
+          ]
+        },
+        {
+          "task_id": "orb_t2",
+          "family_id": "orbital_relay_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:sat_tag",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5105,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "e11b9408bb85cab7fa25eeb8c6895418d145b39feba2371bf89d43836614534f"
+          ]
+        },
+        {
+          "task_id": "orb_t3",
+          "family_id": "orbital_relay_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:sat_tag",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5136,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "e1ac482f9c7d0ce86dc5344c41bf8b9affe0fd33d6c259b0d06c5918a4553eb9"
+          ]
+        },
+        {
+          "task_id": "orb_t4",
+          "family_id": "orbital_relay_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:sat_tag",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5055,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "882d32655d85c77d2244a3ceae4819e6893df480a78665a07661ea9770e6873c"
+          ]
+        },
+        {
+          "task_id": "orb_t5",
+          "family_id": "orbital_relay_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:sat_tag",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.5184,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "3c5b0f4b1dd2498b13d6cb64aacba9ee2e8c5a08bcd82f9537c540582324009a"
+          ]
+        },
+        {
+          "task_id": "bio_t1",
+          "family_id": "biolab_plate_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:plate_uid",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.7799,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "36002d47b097c6952d1f629478315c3f8faa4efc02196910d63c3f72fa61d914"
+          ]
+        },
+        {
+          "task_id": "bio_t2",
+          "family_id": "biolab_plate_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:plate_uid",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.7065,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "c7493d332cb02445629f89b61ea84be2c089b151e5510e927c7a2e16dfbddf15"
+          ]
+        },
+        {
+          "task_id": "bio_t3",
+          "family_id": "biolab_plate_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:plate_uid",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.7116,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "758dffd89f3ea59747f8f55d8190fa9bfa0d091c9e26741c869959c310db90b8"
+          ]
+        },
+        {
+          "task_id": "bio_t4",
+          "family_id": "biolab_plate_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:plate_uid",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.7323,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "b7b804fd3f2b21ab5771b82fc433ffdbda5218b83719bc0dd0be16d5761bccf8"
+          ]
+        },
+        {
+          "task_id": "bio_t5",
+          "family_id": "biolab_plate_ops",
+          "condition": "single_model_baseline",
+          "passed": false,
+          "grade_reason": "missing_final_field:plate_uid",
+          "model_calls_used": 1,
+          "tool_calls_used": 0,
+          "invalid_tool_calls": 0,
+          "elapsed_seconds": 0.7149,
+          "error_causes": [
+            "no_tool_execution_baseline"
+          ],
+          "live_inference_executed": true,
+          "raw_response_sha256s": [
+            "ab83ccf1b4563112b750fbd9aa2dbb259ba30a2e45fb84d723df50d089a0826e"
+          ]
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "t18_passed": true,
+    "experiment_valid": true,
+    "thresholds_met": true,
+    "shot_3_total_passed": 12,
+    "shot_3_total_tasks": 20,
+    "shot_3_min_family_passed": 2,
+    "forgetting_delta": 0.0,
+    "reasons": []
+  }
+}

@@ -1,0 +1,3 @@
+Centrifuge Morning Run
+rotor_speed_rpm = 14200
+chamber_temp_c = 4.0

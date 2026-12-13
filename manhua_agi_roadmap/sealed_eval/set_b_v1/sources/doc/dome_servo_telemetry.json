@@ -1,0 +1,7 @@
+{
+  "dome_id": "OPT-D4",
+  "servo": {
+    "azimuth_backlash_arcsec": 1.46,
+    "slew_rate_deg_s": 3.2
+  }
+}

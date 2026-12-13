@@ -1,0 +1,52 @@
+{
+  "plan_id": "infeas_time_v3",
+  "window_start_iso": "2027-01-21T09:00:00+08:00",
+  "window_end_iso": "2027-01-21T13:00:00+08:00",
+  "total_budget": "120",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "customs_desk",
+      "title": "Customs Clearance Desk",
+      "duration_minutes": 60,
+      "cost": "20",
+      "earliest_iso": "2027-01-21T09:00:00+08:00",
+      "latest_iso": "2027-01-21T11:30:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "freight_gate",
+      "title": "Freight Gate Handover",
+      "duration_minutes": 60,
+      "cost": "25",
+      "earliest_iso": "2027-01-21T10:15:00+08:00",
+      "latest_iso": "2027-01-21T11:30:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "lunch_snack",
+      "title": "Quick Lunch Break",
+      "duration_minutes": 30,
+      "cost": "15",
+      "earliest_iso": "2027-01-21T11:30:00+08:00",
+      "latest_iso": "2027-01-21T13:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 4,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

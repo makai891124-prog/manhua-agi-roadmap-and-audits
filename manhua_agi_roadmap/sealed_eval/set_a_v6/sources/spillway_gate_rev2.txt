@@ -1,0 +1,4 @@
+Spillway Radial Gate Inspection — Revision 2
+gate_bay: B2
+seal_grade: EPDM-70
+hoist_load_kn: 312

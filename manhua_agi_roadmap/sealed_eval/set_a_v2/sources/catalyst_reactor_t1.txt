@@ -1,0 +1,3 @@
+run_tag: T1
+conversion_pct: 88.4
+bed_temp_k: 645

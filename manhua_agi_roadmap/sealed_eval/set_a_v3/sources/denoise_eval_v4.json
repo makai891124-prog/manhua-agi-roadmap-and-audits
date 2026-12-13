@@ -1,0 +1,7 @@
+{
+  "release": "audio-denoise-v4",
+  "dataset": "dns_blind_2026",
+  "pesq_score": 3.42,
+  "latency_ms": 18.5,
+  "rtf": 0.14
+}

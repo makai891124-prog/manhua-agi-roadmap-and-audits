@@ -1,0 +1,3 @@
+site = valley
+shear_exponent = 0.27
+mean_wind_mps = 5.9

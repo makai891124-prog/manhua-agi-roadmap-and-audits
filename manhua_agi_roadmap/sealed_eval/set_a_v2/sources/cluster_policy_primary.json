@@ -1,0 +1,9 @@
+{
+  "cluster_role": "primary",
+  "scheduler": {
+    "max_workers": 16,
+    "retry_backoff_ms": 250,
+    "queue_limit": 512,
+    "strict_mode": true
+  }
+}

@@ -1,0 +1,3 @@
+site = cliff
+shear_exponent = 0.21
+mean_wind_mps = 9.1

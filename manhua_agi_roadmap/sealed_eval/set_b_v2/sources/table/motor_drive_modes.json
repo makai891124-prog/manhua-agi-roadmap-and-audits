@@ -1,0 +1,18 @@
+{
+  "eco": {
+    "torque_pct": 65,
+    "freq_hz": 40
+  },
+  "standard": {
+    "torque_pct": 85,
+    "freq_hz": 50
+  },
+  "boost": {
+    "torque_pct": 110,
+    "freq_hz": 60
+  },
+  "recovery": {
+    "torque_pct": 50,
+    "freq_hz": 30
+  }
+}

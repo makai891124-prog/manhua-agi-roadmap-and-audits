@@ -1,0 +1,17 @@
+[
+  {
+    "policy_id": "ACL-104",
+    "rate_limit": 750,
+    "action": "allow"
+  },
+  {
+    "policy_id": "ACL-102",
+    "rate_limit": 350,
+    "action": "throttle"
+  },
+  {
+    "policy_id": "ACL-101",
+    "rate_limit": 500,
+    "action": "allow"
+  }
+]

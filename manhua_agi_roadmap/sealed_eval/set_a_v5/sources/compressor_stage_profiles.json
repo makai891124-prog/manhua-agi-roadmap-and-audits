@@ -1,0 +1,24 @@
+{
+  "stages": {
+    "stage_alpha": {
+      "pressure_ratio": 2.4,
+      "rpm": 14200,
+      "surge_margin_pct": 16.5
+    },
+    "stage_beta": {
+      "pressure_ratio": 2.6,
+      "rpm": 14800,
+      "surge_margin_pct": 14.2
+    },
+    "stage_gamma": {
+      "pressure_ratio": 2.1,
+      "rpm": 13500,
+      "surge_margin_pct": 19.0
+    },
+    "stage_delta": {
+      "pressure_ratio": 2.8,
+      "rpm": 15400,
+      "surge_margin_pct": 12.8
+    }
+  }
+}

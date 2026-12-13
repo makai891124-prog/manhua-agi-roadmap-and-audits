@@ -1,0 +1,38 @@
+{
+  "id": "T20",
+  "phase": "M4",
+  "title": "验证长期经验是否真的提升个人任务表现",
+  "status": "BLOCKED_CALENDAR_TIME",
+  "completed_utc": "2026-12-13T05:00:00Z",
+  "base_revision": "1b3e4e2-dirty (preserving 4 pre-existing dirty files untouched)",
+  "changed_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/evaluator.py",
+    "D:/manhua/DAS-AGI/das_agi/unified/__init__.py",
+    "D:/manhua/DAS-AGI/tests/test_longitudinal_eval.py"
+  ],
+  "commands": [
+    "python -B -m unittest tests.test_longitudinal_eval tests.test_mission_evaluator tests.test_unified_runtime -v"
+  ],
+  "observed": [
+    "tests.test_longitudinal_eval: 5/5 passed; tests.test_mission_evaluator: 4/4 passed; tests.test_unified_runtime: 10/10 passed (19/19 total).",
+    "Implemented ShadowComparisonHarness (isolated _ReadOnlyShadowContext with harness-owned side-effect logging preventing try/except swallowing; anonymized consented corpus filter blocking privacy, unconsented, refusal, sealed/final_test, duplicate, and unredacted PII records).",
+    "Implemented evaluate_longitudinal_shadow_study pinning official T20 thresholds (28.0 real calendar days, >= 20 cross-day tasks across >= 20 distinct UTC dates, >= 5 cross-domain tasks across >= 2 domains, >= 5 end-to-end human manual audit chains), Wilson 95% CI, exact two-sided McNemar p-value, full per-qualified-task recomputation cross-check (human minutes, model tokens, elapsed seconds, cost), joint improvement gate, and strict novel-task skill-reuse transfer gate blocking weight_update_eligible when reuse fails to transfer to novel tasks.",
+    "Honest physical-time gate: 4 real calendar weeks (>= 28 days of continuous real usage) cannot be compressed into synthetic loops; any study < 28 real days or with compressed/future timestamps returns BLOCKED_CALENDAR_TIME or INVALID_COMPRESSED_TIME_LOOP with t20_passed=False and weight_update_eligible=False."
+  ],
+  "counterexample": "27/27 Round-2 independent black-box adversarial probes verified: shadow runner swallowing ShadowSideEffectError still records shadow_side_effects>0 and baseline_passed=False; 28-day span concentrated on 2 dates returns BLOCKED_CALENDAR_TIME; future-dated timestamps return INVALID_COMPRESSED_TIME_LOOP; forged per-qualified claimed_summary, float-for-int counts, unknown summary keys, self-auditing under candidate_version, and sealed_eval/final_test corpus leaks are all rejected; isolated transfer gate confirms t20_passed=True with 0 novel transfer still sets weight_update_eligible=False.",
+  "evidence_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/evaluator.py",
+    "D:/manhua/DAS-AGI/tests/test_longitudinal_eval.py"
+  ],
+  "independent_audit": {
+    "auditor_role": "T20 Independent Auditor",
+    "conversation_id": "d768a62e-67e5-4ad0-b103-1ec269066977",
+    "rounds": 2,
+    "verdict": "PASS",
+    "summary": "All Round-1 blocking defects (B1-B3) and hardening items (H1-H5) independently verified closed; 19/19 tests and 27/27 Round-2 black-box adversarial probes passed with 0 defects. Harness verified PASS; longitudinal study itself remains honestly BLOCKED_CALENDAR_TIME pending 28 real calendar days."
+  },
+  "limitations": [
+    "PHYSICAL CALENDAR BOUNDARY (BLOCKED_CALENDAR_TIME): 4 real calendar weeks (>= 28 days, >= 20 cross-day tasks, >= 5 cross-domain tasks, >= 5 human manual audit chains) of real continuous usage have not yet elapsed and are NOT simulated or backdated. weight_update_eligible remains strictly False until real 4-week longitudinal data passes evaluate_longitudinal_shadow_study."
+  ],
+  "next_ready": ["T21 (code/evaluator & controlled offline/local 3-seed bottleneck experiment; full longitudinal weight-update gating awaits T20 4-week calendar completion)"]
+}

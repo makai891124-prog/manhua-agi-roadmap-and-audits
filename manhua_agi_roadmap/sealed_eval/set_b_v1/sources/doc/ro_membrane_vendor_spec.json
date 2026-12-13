@@ -1,0 +1,7 @@
+{
+  "document": "vendor_spec",
+  "membrane": {
+    "permeate_flux_lmh": 24.5,
+    "salt_rejection_pct": 99.6
+  }
+}

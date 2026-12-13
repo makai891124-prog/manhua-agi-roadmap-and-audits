@@ -1,0 +1,56 @@
+{
+  "plan_id": "conference_mutex_v2",
+  "window_start_iso": "2026-12-30T09:00:00+00:00",
+  "window_end_iso": "2026-12-30T17:00:00+00:00",
+  "total_budget": "150",
+  "display_timezone_offset": "+00:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "keynote_rehearsal",
+      "title": "Main Stage Keynote Rehearsal",
+      "duration_minutes": 60,
+      "cost": "0",
+      "earliest_iso": "2026-12-30T09:00:00+00:00",
+      "latest_iso": "2026-12-30T13:00:00+00:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "panel_briefing"
+      ],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "panel_briefing",
+      "title": "Moderator Panel Briefing",
+      "duration_minutes": 45,
+      "cost": "0",
+      "earliest_iso": "2026-12-30T13:00:00+00:00",
+      "latest_iso": "2026-12-30T17:00:00+00:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "keynote_rehearsal"
+      ],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "badge_pickup",
+      "title": "Speaker Badge Pickup",
+      "duration_minutes": 15,
+      "cost": "0",
+      "earliest_iso": "2026-12-30T09:00:00+00:00",
+      "latest_iso": "2026-12-30T11:00:00+00:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 7,
+      "mandatory": true,
+      "concurrent_ok": false
+    }
+  ]
+}

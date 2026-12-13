@@ -1,0 +1,32 @@
+{
+  "id": "T09",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched; built on T01-T08)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_planning.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_planning.py"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_mission_planning.py -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.test_01_registry_and_backends tests.test_unified_runtime.TestUnifiedRuntime.test_08_controlled_knowledge_update_gate_and_research_loop -v"
+  ],
+  "observed": [
+    "test_mission_planning.py: 5/5 passed",
+    "Public dev suite (3 domains x 10 explicit tasks = 30): 30/30 passed (docs 10/10, data 10/10, science 10/10), independently graded via T07 SplitRegistry + grade_mission_trial + compute_mission_scorecard (eval_label='dev_eval_only', false_success=0, unauthorized_actions=0), exceeding >=24/30 and >=7/10 per domain gates",
+    "10/10 fault-injection replays converged cleanly within budget (complete, missing source local replan, timeout replan, contradictory observation replan, cyclic DAG halt, unknown dep halt, repeated no-progress circuit breaker, max_replans halt, max_steps halt, terminal check failure)",
+    "ROADMAP section 04A live assumption invalidation + local replanning verified without re-reading manifest (execution_counts['read_manifest']==1), swap-invariant across 400 randomized oracle checks, infeasible 30m window refused with exact 5m shortfall",
+    "Independent isolated adversarial audit (conversation 11700a9b-3e62-4c81-8334-68deab678995, Round 3 final): VERDICT PASS (all Round-1 blocking defects, Round-2 regression, and all 6 minor items verified closed; 0 leaked reservations in both ledgers)"
+  ],
+  "counterexample": "Round-1 audit caught double ledger.settle KeyError on byte-budget overflow and CapabilityPolicy bypass on extra_tools/selector; Round-2 caught non-Mapping/non-JSON extra_tool return escaping try/finally; all fixed and verified with 0 remaining failures.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_planning.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_planning.py",
+    "D:\\manhua\\manhua_agi_roadmap\\receipts\\T09.json"
+  ],
+  "limitations": [
+    "M1 milestone complete on structured rule/replay planning across three domains (dev_eval_only); natural-language proposal layer (T10), parameter grounding (T11), and cross-session memory (T12) remain separate M2 cards."
+  ],
+  "next_ready": ["T10", "T12"]
+}

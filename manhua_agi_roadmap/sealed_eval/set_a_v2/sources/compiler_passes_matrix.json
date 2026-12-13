@@ -1,0 +1,22 @@
+{
+  "o1_fast": {
+    "code_kb": 182,
+    "runtime_ms": 94,
+    "inline_depth": 1
+  },
+  "o2_bal": {
+    "code_kb": 210,
+    "runtime_ms": 68,
+    "inline_depth": 3
+  },
+  "o3_aggr": {
+    "code_kb": 265,
+    "runtime_ms": 61,
+    "inline_depth": 6
+  },
+  "os_size": {
+    "code_kb": 154,
+    "runtime_ms": 88,
+    "inline_depth": 2
+  }
+}

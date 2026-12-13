@@ -1,0 +1,80 @@
+{
+  "plan_id": "sb1_plan_03_budget_cut",
+  "window_start_iso": "2027-01-13T09:00:00+08:00",
+  "window_end_iso": "2027-01-13T18:00:00+08:00",
+  "total_budget": "200",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "car_inspect",
+      "title": "Car Inspection",
+      "duration_minutes": 60,
+      "cost": "50",
+      "earliest_iso": "2027-01-13T09:00:00+08:00",
+      "latest_iso": "2027-01-13T11:30:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "bank_wire",
+      "title": "Bank Wire",
+      "duration_minutes": 30,
+      "cost": "20",
+      "earliest_iso": "2027-01-13T11:30:00+08:00",
+      "latest_iso": "2027-01-13T13:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "opt_spa",
+      "title": "Spa Session",
+      "duration_minutes": 90,
+      "cost": "85",
+      "earliest_iso": "2027-01-13T13:00:00+08:00",
+      "latest_iso": "2027-01-13T16:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "opt_print",
+      "title": "Photo Printing",
+      "duration_minutes": 45,
+      "cost": "35",
+      "earliest_iso": "2027-01-13T14:00:00+08:00",
+      "latest_iso": "2027-01-13T17:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 7,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "opt_tea",
+      "title": "Tea Tasting",
+      "duration_minutes": 30,
+      "cost": "15",
+      "earliest_iso": "2027-01-13T16:00:00+08:00",
+      "latest_iso": "2027-01-13T18:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 4,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

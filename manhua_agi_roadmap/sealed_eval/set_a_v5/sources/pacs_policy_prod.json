@@ -1,0 +1,9 @@
+{
+  "cluster": "PACS-PRIMARY",
+  "retention": {
+    "dicom_days": 3650,
+    "audit_days": 1825,
+    "compression": "lossless_jpeg2000",
+    "encrypt_aes256": true
+  }
+}

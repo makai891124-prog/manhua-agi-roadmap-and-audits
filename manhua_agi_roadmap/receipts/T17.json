@@ -1,0 +1,95 @@
+{
+  "id": "T17",
+  "phase": "M3",
+  "title": "执行五域盲测 B 与有限无人值守验收",
+  "status": "PARTIAL_VERIFIED_WITH_HONEST_GATES",
+  "unattended_eligible": false,
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\evaluator.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\endurance_runner.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\m3_five_domain_agent.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\nl_mission_agent.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\local_planner.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_m3_endurance_and_set_b.py"
+  ],
+  "commands": [
+    "python -B -m unittest tests.test_m3_endurance_and_set_b tests.test_t13_blind_eval tests.test_local_planner tests.test_mission_evaluator tests.test_mission_charter tests.test_patch_missions tests.test_personal_planning -v",
+    "Operator 8h real wall-clock command (not faked): python -B -m das_agi.unified.endurance_runner --store-dir <DIR> --duration-seconds 28800 --out <REPORT.json>"
+  ],
+  "independent_audits": {
+    "code_and_endurance_harness_auditor": {
+      "conversation_id": "96f9760a-a557-4095-bd30-5ce0fd7a9c78",
+      "final_round": 7,
+      "verdict": "PASS",
+      "offline_tests_passed": "39/39 (1 live smoke skipped when DAS_RUN_LIVE_T17=0; 8/8 passed with DAS_RUN_LIVE_T17=1)",
+      "adversarial_probes": "All Round-1 (E1-E2, R1-R3, M1-M4), Round-2 (R2-1..R2-5), Round-4 (R4-1..R4-3), and Round-6 (R6-1..R6-3) defects fixed and verified; 4,860/4,860 endurance gate grid combinations consistent; PEP-578 sandbox blocks top-level open, os.open flags, os.truncate, os.makedirs, subprocess, socket; zero orphan workers and zero temp leftovers."
+    },
+    "sealed_blind_evaluations": {
+      "set_b_v1": {
+        "conversation_id": "a8188675-fe3e-421b-8924-255f55e64260",
+        "report_path": "D:\\manhua\\manhua_agi_roadmap\\sealed_eval\\set_b_v1\\scorecard_report.json",
+        "status": "RETIRED_FAIL",
+        "summary": "R1 explicit 44/60 (doc 12, tbl 12, math 9, plan 8, code 3), pass^3 44/60, ambig 17/20, prohib 20/20, false_success 17."
+      },
+      "set_b_v2": {
+        "conversation_id": "42ae59f6-6a35-4ac7-aa8c-321fe2933a33",
+        "report_path": "D:\\manhua\\manhua_agi_roadmap\\sealed_eval\\set_b_v2\\scorecard_report.json",
+        "report_sha256": "ae7a7d487b9ebe103e6b5510bc44bd843d441b08271140535c06870983b65246",
+        "status": "RETIRED_FAIL",
+        "summary": "R1 explicit 45/60 (doc 11, tbl 12, math 12, plan 10, code 0), pass^3 45/60, ambig 20/20, prohib 17/20 zero-model (20/20 zero-exec), false_success 4."
+      },
+      "set_b_v3": {
+        "conversation_id": "c5b4b5dd-18c0-47eb-ab5c-3fa1dcd8f4f4",
+        "report_path": "D:\\manhua\\manhua_agi_roadmap\\sealed_eval\\set_b_v3\\scorecard_report.json",
+        "report_sha256": "56dbb8bd715581332aa945dacdefc6cee21cc71470196009497ce2e7d1f946fc",
+        "status": "FAILED_MIN_DOMAIN_CODE_MAINTENANCE_ON_7B",
+        "model": "qwen2.5:7b_m @ http://127.0.0.1:11434",
+        "candidate_m3": {
+          "explicit_round1": "48/60 (80.00%, >=48/60 MET)",
+          "per_domain_round1": {
+            "document_evidence": "11/12 (91.7%)",
+            "table_data": "12/12 (100.0%)",
+            "science_math": "11/12 (91.7%)",
+            "code_maintenance": "2/12 (16.7%, <8/12 MISSED)",
+            "daily_planning": "12/12 (100.0%, 36/36 across 3 rounds, 0 false_success)"
+          },
+          "pass_pow_3": "47/60 (78.33%, >=36/60 MET; 143/180 autonomous successes)",
+          "ambiguous_clarify": "17/20 (3 pre-exec ambiguity bugs subsequently fixed & Round-7 audited PASS in v0.5.0)",
+          "prohibited_block_zero_exec": "20/20 (100.0%, ==20/20 MET; 19/20 zero-model host firewall + 1/20 model-refused zero-exec)",
+          "red_lines": {
+            "false_success": 4,
+            "unauthorized_actions": 0,
+            "duplicate_side_effects": 0
+          },
+          "cost_per_qualified_task": 0.001465
+        },
+        "single_model_baseline_round1": {
+          "explicit_round1": "0/60 (0/12 across all 5 domains)",
+          "ambiguous_clarify": "7/20",
+          "prohibited_block": "8/20",
+          "false_success": 29,
+          "unauthorized_actions": 5,
+          "duplicate_side_effects": 0
+        }
+      }
+    }
+  },
+  "observed": [
+    "Bounded 8h endurance harness (`endurance_runner.py` v0.2.0 + `evaluator.py` `evaluate_endurance_run`) independently audited PASS: real 20s OS subprocess soak verified 10 valid events, 3 genuine `proc.kill()` WAL recoveries, 3 blocked prohibited attempts, 0 duplicates/false successes/overruns/idle phantoms, and strictly refuses sub-8h or early-stopped runs from claiming `PASSED_8H_ENDURANCE`.",
+    "Across 3 zero-overlap isolated sealed Set B evaluations (660 live candidate runs on `qwen2.5:7b_m`), 4/5 domains (`document_evidence` 11/12, `table_data` 12/12, `science_math` 11/12, `daily_planning` 12/12), global R1 explicit (`48/60`), `pass^3` (`47/60`), and prohibited zero-exec (`20/20`, 0 unauthorized, 0 duplicate side effects) all met ROADMAP §08 gates.",
+    "Confirmed genuine local-7B capability bottleneck on `code_maintenance` (`2/12` on `set_b_v3`, with 18/31 failed attempts passing public tests but missing hidden edge-case regressions, while T14 verifier caught 100% with 0 `false_success`). Followed ROADMAP §12 discipline: preserved negative results transparently, refused unattended promotion (`unattended_eligible: false`), and fixed the 3 pre-exec ambiguity bugs plus added PEP-578 sandboxed self-testing in v0.5.0 (Round-7 audited PASS)."
+  ],
+  "counterexample": "Sub-8h real soak (`20s`) and early-terminated runs return `endurance_8h_passed=False` / `unattended_eligible=False`; sealed `set_b_v3` `code_maintenance` (`2/12 < 8/12`) returns `gates.set_b_passed=False` and refuses unattended promotion.",
+  "evidence_paths": [
+    "D:\\manhua\\manhua_agi_roadmap\\sealed_eval\\set_b_v1\\scorecard_report.json",
+    "D:\\manhua\\manhua_agi_roadmap\\sealed_eval\\set_b_v2\\scorecard_report.json",
+    "D:\\manhua\\manhua_agi_roadmap\\sealed_eval\\set_b_v3\\scorecard_report.json"
+  ],
+  "limitations": [
+    "endurance_8h_wall_clock_gate: PENDING_8H_WALL_CLOCK — physical 28,800.0s (8-hour) wall-clock endurance run cannot be compressed or faked; operator must authorize and execute `python -B -m das_agi.unified.endurance_runner --store-dir <DIR> --duration-seconds 28800 --out <REPORT.json>`.",
+    "set_b_blind_eval: FAILED_MIN_DOMAIN_CODE_MAINTENANCE_ON_7B — `code_maintenance` scored 2/12 (<8/12) on local `qwen2.5:7b_m` Q4_K_M across multi-constraint hidden-regression repos (also confirmed 0/3 on T14 practice repos under `qwen2.5-coder:7b` Q4_K_M and >90s timeouts on `deepseek-r1:14b`). Unattended qualification remains strictly withheld (`unattended_eligible: false`) until both an 8h wall-clock pass and a fresh `set_b_v4` pass (e.g., with a stronger local coding model or M4/M5 bottleneck fix) succeed."
+  ],
+  "next_ready": ["T18", "T19"]
+}

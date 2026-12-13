@@ -1,0 +1,3 @@
+North Weir Gate Inspection Notes
+During high-flow testing, circuit INTERLOCK-7B tripped cleanly before crest overflow.
+Mechanical linkages remained dry.

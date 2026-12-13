@@ -1,0 +1,17 @@
+[
+  {
+    "rule_id": "AL-01",
+    "threshold": 80,
+    "severity": "warn"
+  },
+  {
+    "rule_id": "AL-02",
+    "threshold": 85,
+    "severity": "crit"
+  },
+  {
+    "rule_id": "AL-03",
+    "threshold": 60,
+    "severity": "info"
+  }
+]

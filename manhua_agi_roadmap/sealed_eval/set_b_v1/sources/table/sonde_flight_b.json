@@ -1,0 +1,17 @@
+[
+  {
+    "station_id": "ST-73",
+    "wind_kt": 41,
+    "pressure_hpa": 500.2
+  },
+  {
+    "station_id": "ST-71",
+    "wind_kt": 18,
+    "pressure_hpa": 850.5
+  },
+  {
+    "station_id": "ST-72",
+    "wind_kt": 31,
+    "pressure_hpa": 700.0
+  }
+]

@@ -1,0 +1,834 @@
+{
+  "scope": "单机探索性配对检查：只测第一个工具调用，未执行模型输出、工具或核对最终答案。非盲测、非客户样本、非原始 Q21 测试集。",
+  "local_time": "2026-12-12T23:43:53.159901+08:00",
+  "release": "quat-qft-sim/hf_release/QuatSO4-QuantumAgent-350M",
+  "weights_sha256": "c76a4b244d74d737e8416fd950582fdef646dec649fbbe2d01293d5dd2d37fec",
+  "tokenizer_sha256": "b066f0439ec6e00540a5098075ee2a58c93d150a888b97e4be8a2ef8d1d55494",
+  "params": 353193912,
+  "env": {
+    "torch": "2.5.1+cu121",
+    "transformers": "5.2.0",
+    "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "qcuda_loaded": true
+  },
+  "design": "每个工具一中一英两组，14 组意图各有模板句式与人工改写。输入与预期在推理前固定，顺序为每组先模板后改写，每题从新上下文开始。",
+  "inference": "本地发布模型类，agent_cli_v6.DEFAULT_SYSTEM_PROMPT 和发布包消息格式，折叠 Matchgate，torch.manual_seed(20261212)，batch=1，BF16 autocast，greedy，use_cache=True，至 EOS / 工具闭合符 / 180 个新 token。",
+  "scoring": "parse_tool_call 解析首个调用。right_tool 比对工具名；archive_args_match 调用训练评测模块 _args_match，数值容差 0.01；exact_object 比对 Python 解析对象。无调用算失败，等价表达式不做符号化简。",
+  "summary": {
+    "template": {
+      "n": 14,
+      "parsed": 14,
+      "right_tool": 14,
+      "archive_args_match": 14,
+      "exact_object": 14
+    },
+    "rewrite": {
+      "n": 14,
+      "parsed": 12,
+      "right_tool": 10,
+      "archive_args_match": 5,
+      "exact_object": 5
+    }
+  },
+  "cases": [
+    {
+      "pair": 1,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Simulate a 5-qubit GHZ state and report its top probabilities and Z expectations.",
+      "expected": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 5,
+          "preset": "ghz"
+        }
+      },
+      "parsed_call": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 5,
+          "preset": "ghz"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 1,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "For the GHZ register in my notes there are 5 qubits. What outcomes dominate, and what is the mean Z at each site?",
+      "expected": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 5,
+          "preset": "ghz"
+        }
+      },
+      "parsed_call": null,
+      "parsed": false,
+      "right_tool": false,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 2,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "模拟 4 量子比特 W 态并给出单比特 Z 期望值。",
+      "expected": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 4,
+          "preset": "w_state"
+        }
+      },
+      "parsed_call": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 4,
+          "preset": "w_state"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 2,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "实验笔记只写了 W 态、4 个量子比特。帮我把每条线测 Z 的平均值算出来。",
+      "expected": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 4,
+          "preset": "w_state"
+        }
+      },
+      "parsed_call": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 4,
+          "preset": "w_state"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 3,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Evaluate [[5,1,3]] QEC logical infidelity and suppression factor for logical |0_L> with X-axis rotation theta=0.137 rad.",
+      "expected": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.137,
+          "axis": "X",
+          "logical_state": "0"
+        }
+      },
+      "parsed_call": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.137,
+          "axis": "X",
+          "logical_state": "0"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 3,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "We encoded |0_L> in the five-qubit [[5,1,3]] code. All spins drifted by 0.137 rad about X. How much does recovery reduce infidelity?",
+      "expected": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.137,
+          "axis": "X",
+          "logical_state": "0"
+        }
+      },
+      "parsed_call": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "0.15601*5"
+        }
+      },
+      "parsed": true,
+      "right_tool": false,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 4,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "验证 [[5,1,3]] 稳定子量子纠错码在逻辑态 |1_L> 下对 Y 轴相干旋转角 0.24 rad 的误差抑制倍数。",
+      "expected": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.24,
+          "axis": "Y",
+          "logical_state": "1"
+        }
+      },
+      "parsed_call": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.24,
+          "axis": "Y",
+          "logical_state": "1"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 4,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "这轮是五比特码 [[5,1,3]]，输入 |1_L>，每个比特都绕 Y 偏了 0.24 rad。纠错相对未纠错能把失真压低多少倍？",
+      "expected": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.24,
+          "axis": "Y",
+          "logical_state": "1"
+        }
+      },
+      "parsed_call": {
+        "tool": "qec513_verify",
+        "args": {
+          "theta_rad": 0.24,
+          "axis": "Y",
+          "logical_state": "1"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 5,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Evaluate the icosahedral group word 'bAaBbAb' in A_5 and its binary double cover 2I.",
+      "expected": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "bAaBbAb"
+        }
+      },
+      "parsed_call": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "bAaBbAb"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 5,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "My A_5 generators spell 'bAaBbAb'. Find the element order and the sign of its lift to 2I; keep letter case as written.",
+      "expected": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "bAaBbAb"
+        }
+      },
+      "parsed_call": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "bAaBbAb"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 6,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "对非阿贝尔群 A_5/2I 生成元序列 'aBabbAB' 进行约化，报告阶数和旋转角。",
+      "expected": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "aBabbAB"
+        }
+      },
+      "parsed_call": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "aBabbAB"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 6,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "二十面体的对称操作按 'aBabbAB' 排列。请算它在 A_5 中的阶及 2I 提升的旋量符号。",
+      "expected": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "aBabbAB"
+        }
+      },
+      "parsed_call": {
+        "tool": "a5_word_reduce",
+        "args": {
+          "word": "aBabbAB"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 7,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Apply the two-sided SO(4) rotation with wL=[0.31, -0.27, 0.82], wR=[0.93, 0.14, -0.57] to h=[0.43, 0.68, -0.19, -0.25] and verify norm error.",
+      "expected": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            0.31,
+            -0.27,
+            0.82
+          ],
+          "wR": [
+            0.93,
+            0.14,
+            -0.57
+          ],
+          "h": [
+            0.43,
+            0.68,
+            -0.19,
+            -0.25
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            0.31,
+            -0.27,
+            0.82
+          ],
+          "wR": [
+            0.93,
+            0.14,
+            -0.57
+          ],
+          "h": [
+            0.43,
+            0.68,
+            -0.19,
+            -0.25
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 7,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "Start with h=[0.43, 0.68, -0.19, -0.25]. In SO(4) use wL=[0.31, -0.27, 0.82] on the left and wR=[0.93, 0.14, -0.57] on the right. Return the rotated vector and its norm difference.",
+      "expected": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            0.31,
+            -0.27,
+            0.82
+          ],
+          "wR": [
+            0.93,
+            0.14,
+            -0.57
+          ],
+          "h": [
+            0.43,
+            0.68,
+            -0.19,
+            -0.25
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            0.43,
+            0.68,
+            -0.19,
+            -0.25
+          ],
+          "wR": [
+            0.93,
+            0.14,
+            -0.57
+          ],
+          "h": [
+            0.43,
+            0.68,
+            -0.19,
+            -0.25
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 8,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "求 wL=[-0.41, 0.28, 0.22]、wR=[0.11, 0.63, -0.17] 决定的 SO(4) 双侧四元数旋转作用在 [0.55, 0.61, -0.37, 0.02] 上的输出及范数守恒误差。",
+      "expected": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            -0.41,
+            0.28,
+            0.22
+          ],
+          "wR": [
+            0.11,
+            0.63,
+            -0.17
+          ],
+          "h": [
+            0.55,
+            0.61,
+            -0.37,
+            0.02
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            -0.41,
+            0.28,
+            0.22
+          ],
+          "wR": [
+            0.11,
+            0.63,
+            -0.17
+          ],
+          "h": [
+            0.55,
+            0.61,
+            -0.37,
+            0.02
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 8,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "要给 h=[0.55, 0.61, -0.37, 0.02] 做 SO(4) 旋转。右侧参数 wR=[0.11, 0.63, -0.17]，左侧 wL=[-0.41, 0.28, 0.22]，请复核旋转结果和长度变化。",
+      "expected": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            -0.41,
+            0.28,
+            0.22
+          ],
+          "wR": [
+            0.11,
+            0.63,
+            -0.17
+          ],
+          "h": [
+            0.55,
+            0.61,
+            -0.37,
+            0.02
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "so4_group_eval",
+        "args": {
+          "wL": [
+            0.55,
+            0.61,
+            -0.37,
+            0.02
+          ],
+          "wR": [
+            0.11,
+            0.63,
+            -0.17
+          ],
+          "h": [
+            0.55,
+            0.61,
+            -0.37,
+            0.02
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 9,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Compute the exact Bloch vector for single-qubit Clifford+T gates [\"H\", \"T\", \"X\", \"S\"] acting on |0>.",
+      "expected": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "H",
+            "T",
+            "X",
+            "S"
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "H",
+            "T",
+            "X",
+            "S"
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 9,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "One qubit starts at |0>. I used H, then T, then X, then S. Where does it finish on the Bloch sphere?",
+      "expected": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "H",
+            "T",
+            "X",
+            "S"
+          ]
+        }
+      },
+      "parsed_call": null,
+      "parsed": false,
+      "right_tool": false,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 10,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "追踪单比特 Clifford+T 门序列 [\"S\", \"H\", \"TDG\", \"Y\"] 作用在 |0> 后的布洛赫向量与测量概率。",
+      "expected": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "S",
+            "H",
+            "TDG",
+            "Y"
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "S",
+            "H",
+            "TDG",
+            "Y"
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 10,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "从 |0> 开始，单比特依次过 S、H、TDG、Y。最后的布洛赫球坐标和测量概率各是多少？",
+      "expected": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "S",
+            "H",
+            "TDG",
+            "Y"
+          ]
+        }
+      },
+      "parsed_call": {
+        "tool": "clifford_t_bloch",
+        "args": {
+          "gates": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 11,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Run exact Matchgate lightcone simulation for n_qubits=64, depth=5, theta=0.37 rad.",
+      "expected": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 64,
+          "depth": 5,
+          "theta_rad": 0.37
+        }
+      },
+      "parsed_call": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 64,
+          "depth": 5,
+          "theta_rad": 0.37
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 11,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "My Matchgate chain is 64 qubits long. At an angle of 0.37 rad per gate, compare edge and middle Z after 5 layers.",
+      "expected": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 64,
+          "depth": 5,
+          "theta_rad": 0.37
+        }
+      },
+      "parsed_call": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 64,
+          "depth": 5,
+          "theta_rad": 0.37
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 12,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "对 128 比特、深度 8、角度 0.62 rad 的 Matchgate 线路进行精确光锥演化并检验正交性。",
+      "expected": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 128,
+          "depth": 8,
+          "theta_rad": 0.62
+        }
+      },
+      "parsed_call": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 128,
+          "depth": 8,
+          "theta_rad": 0.62
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 12,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "Matchgate 的角度设成 0.62 rad，做完 8 层以后，把链头和链中间测 Z 的期望列给我；整条链有 128 个比特。",
+      "expected": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 128,
+          "depth": 8,
+          "theta_rad": 0.62
+        }
+      },
+      "parsed_call": {
+        "tool": "matchgate_lightcone",
+        "args": {
+          "n_qubits": 8,
+          "depth": 12,
+          "theta_rad": 0.62
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 13,
+      "language": "en",
+      "variant": "template",
+      "prompt": "Compute the binomial coefficient C(17, 4) using deterministic verification.",
+      "expected": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "comb(17, 4)"
+        }
+      },
+      "parsed_call": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "comb(17, 4)"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 13,
+      "language": "en",
+      "variant": "rewrite",
+      "prompt": "There are 17 distinct options and I need an unordered subset of 4. Check the number of possibilities as a binomial coefficient.",
+      "expected": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "comb(17, 4)"
+        }
+      },
+      "parsed_call": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "8+16+80+80"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": false,
+      "exact_object": false
+    },
+    {
+      "pair": 14,
+      "language": "zh",
+      "variant": "template",
+      "prompt": "计算组合数 C(21, 5) 并通过数学沙盒验证。",
+      "expected": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "comb(21, 5)"
+        }
+      },
+      "parsed_call": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "comb(21, 5)"
+        }
+      },
+      "parsed": true,
+      "right_tool": true,
+      "archive_args_match": true,
+      "exact_object": true
+    },
+    {
+      "pair": 14,
+      "language": "zh",
+      "variant": "rewrite",
+      "prompt": "21 件不同物品中挑 5 件，不分顺序且不能重复，用组合数核算有多少种挑法。",
+      "expected": {
+        "tool": "python_math_verify",
+        "args": {
+          "expr": "comb(21, 5)"
+        }
+      },
+      "parsed_call": {
+        "tool": "qsv_simulate",
+        "args": {
+          "n_qubits": 21,
+          "preset": "bell"
+        }
+      },
+      "parsed": true,
+      "right_tool": false,
+      "archive_args_match": false,
+      "exact_object": false
+    }
+  ]
+}

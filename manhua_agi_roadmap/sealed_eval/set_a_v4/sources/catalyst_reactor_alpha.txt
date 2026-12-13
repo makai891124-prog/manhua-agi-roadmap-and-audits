@@ -1,0 +1,5 @@
+Catalyst Reactor Alpha Run Sheet
+catalyst_selectivity_pct: 91.4
+reactor_pressure_bar: 28.5
+conversion_yield_pct: 76.2
+bed_temp_k: 645

@@ -1,0 +1,9 @@
+{
+  "env": "canary",
+  "queue_policy": {
+    "max_inflight": 64,
+    "batch_timeout_s": 0.51,
+    "retry_backoff_s": 1.65,
+    "priority_mode": "fifo"
+  }
+}

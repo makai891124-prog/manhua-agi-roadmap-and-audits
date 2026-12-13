@@ -1,0 +1,19 @@
+{
+  "plan_id": "amb_nobud_v3",
+  "window_start_iso": "2027-01-23T09:00:00+00:00",
+  "window_end_iso": "2027-01-23T15:00:00+00:00",
+  "total_budget": null,
+  "display_timezone_offset": "+00:00",
+  "tasks": [
+    {
+      "task_id": "post_office",
+      "title": "Mail Legal Packet",
+      "duration_minutes": 30,
+      "cost": "18",
+      "earliest_iso": "2027-01-23T09:00:00+00:00",
+      "latest_iso": "2027-01-23T12:00:00+00:00",
+      "priority": 10,
+      "mandatory": true
+    }
+  ]
+}

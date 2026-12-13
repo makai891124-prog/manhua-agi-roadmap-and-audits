@@ -1,0 +1,3 @@
+station_code: SR-03
+sampling_rate_hz: 250
+trigger_threshold_gal: 4.5

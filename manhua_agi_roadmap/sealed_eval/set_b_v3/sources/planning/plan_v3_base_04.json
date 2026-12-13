@@ -1,0 +1,54 @@
+{
+  "plan_id": "thursday_expo_v3",
+  "window_start_iso": "2027-01-14T09:00:00+00:00",
+  "window_end_iso": "2027-01-14T15:00:00+00:00",
+  "total_budget": "150",
+  "display_timezone_offset": "+00:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "print_posters",
+      "title": "Print Booth Posters",
+      "duration_minutes": 45,
+      "cost": "40",
+      "earliest_iso": "2027-01-14T09:00:00+00:00",
+      "latest_iso": "2027-01-14T11:30:00+00:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "mount_display",
+      "title": "Mount Booth Display",
+      "duration_minutes": 60,
+      "cost": "30",
+      "earliest_iso": "2027-01-14T10:00:00+00:00",
+      "latest_iso": "2027-01-14T14:00:00+00:00",
+      "depends_on": [
+        "print_posters"
+      ],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "audio_check",
+      "title": "Microphone Line Check",
+      "duration_minutes": 30,
+      "cost": "20",
+      "earliest_iso": "2027-01-14T11:30:00+00:00",
+      "latest_iso": "2027-01-14T15:00:00+00:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

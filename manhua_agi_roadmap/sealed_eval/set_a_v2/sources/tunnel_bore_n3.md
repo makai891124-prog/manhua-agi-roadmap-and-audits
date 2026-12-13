@@ -1,0 +1,1 @@
+- advance_rate_m_day: 15.6

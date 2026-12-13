@@ -1,0 +1,3 @@
+zone: Bay-3
+co2_ppm: 915
+humidity_pct: 65

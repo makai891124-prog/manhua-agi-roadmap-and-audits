@@ -1,0 +1,18 @@
+{
+  "peak_shaving": {
+    "battery_kw": 250,
+    "soc_floor_pct": 20
+  },
+  "islanded_backup": {
+    "battery_kw": 400,
+    "soc_floor_pct": 10
+  },
+  "solar_surplus": {
+    "battery_kw": -180,
+    "soc_floor_pct": 30
+  },
+  "night_valley": {
+    "battery_kw": -120,
+    "soc_floor_pct": 25
+  }
+}

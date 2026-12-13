@@ -1,0 +1,5 @@
+High-Voltage Transformer Oil Dielectric Test — March Batch
+breakdown_kv: 64.2
+moisture_ppm: 12.4
+acidity_mg_koh: 0.03
+lab_code: HV-MAR-08

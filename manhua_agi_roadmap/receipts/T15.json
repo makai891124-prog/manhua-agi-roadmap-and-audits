@@ -1,0 +1,24 @@
+{
+  "card_id": "T15",
+  "title": "非研究日常任务域：约束规划、独立校验与最小变动重规划",
+  "phase": "M3",
+  "status": "DONE",
+  "completed_utc": "2026-12-12T23:31:00Z",
+  "independent_audit": {
+    "auditor_conversation_id": "620b26b3-107c-4da3-819b-5955f66f6350",
+    "rounds": 3,
+    "verdict": "PASS",
+    "summary": "Round-3 independent adversarial audit passed: 6/6 unit tests, 2/2 legacy regressions, 500/500 cumulative randomized differential oracle matches (300 planning + 200 replanning with preferred_starts & high concurrency across mixed timezones/DST/leap-day/pre-1970/Decimal), 10/10 forged MUS/conflict_type spoofs rejected, 13/13 FEASIBLE & 4/4 NEEDS_INPUT spoofs rejected, 5/5 corrupt on-disk restart cases immutable, exact Windows os.linesep output byte accounting (9941==9941) settled pre-write."
+  },
+  "modified_files": [
+    "D:/manhua/DAS-AGI/das_agi/unified/personal_planning.py",
+    "D:/manhua/DAS-AGI/das_agi/unified/__init__.py",
+    "D:/manhua/DAS-AGI/tests/test_personal_planning.py"
+  ],
+  "verification_commands": [
+    "python -B -m unittest tests.test_personal_planning -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.test_01_registry_and_backends tests.test_unified_runtime.TestUnifiedRuntime.test_02_task_spec_rejects_uncheckable_task -v"
+  ],
+  "module_version": "0.3.0",
+  "next_card": "T16"
+}

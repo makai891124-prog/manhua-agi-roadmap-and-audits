@@ -1,0 +1,3 @@
+zone: gamma
+particle_count_iso5: 295
+humidity_pct: 45.1

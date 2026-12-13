@@ -1,0 +1,3 @@
+超声换能器测试 A 组
+resonance_khz = 198.0
+impedance_ohm = 52

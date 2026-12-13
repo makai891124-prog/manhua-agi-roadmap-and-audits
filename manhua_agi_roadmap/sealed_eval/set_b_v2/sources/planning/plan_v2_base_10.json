@@ -1,0 +1,52 @@
+{
+  "plan_id": "tuesday_budget_conflict_v2",
+  "window_start_iso": "2026-12-29T09:00:00-08:00",
+  "window_end_iso": "2026-12-29T15:00:00-08:00",
+  "total_budget": "180",
+  "display_timezone_offset": "-08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "car_smog_test",
+      "title": "Smog Inspection",
+      "duration_minutes": 45,
+      "cost": "55",
+      "earliest_iso": "2026-12-29T09:00:00-08:00",
+      "latest_iso": "2026-12-29T12:00:00-08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "eye_exam",
+      "title": "Optometrist Checkup",
+      "duration_minutes": 45,
+      "cost": "50",
+      "earliest_iso": "2026-12-29T11:00:00-08:00",
+      "latest_iso": "2026-12-29T15:00:00-08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "park_walk",
+      "title": "Botanical Garden Walk",
+      "duration_minutes": 45,
+      "cost": "15",
+      "earliest_iso": "2026-12-29T12:00:00-08:00",
+      "latest_iso": "2026-12-29T15:00:00-08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 4,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

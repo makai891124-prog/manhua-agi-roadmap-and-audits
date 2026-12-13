@@ -1,0 +1,4 @@
+Batch Log Final B - Alumina Ceramic
+batch_code = CER-2026-88
+sinter_temp_c = 1240
+soak_minutes = 95

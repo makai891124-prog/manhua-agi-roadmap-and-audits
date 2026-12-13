@@ -1,0 +1,3 @@
+zone: Bay-2
+co2_ppm: 820
+humidity_pct: 63

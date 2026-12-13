@@ -1,0 +1,56 @@
+{
+  "plan_id": "sb1_plan_12_infeas_mutex",
+  "window_start_iso": "2027-01-22T08:00:00Z",
+  "window_end_iso": "2027-01-22T17:00:00Z",
+  "total_budget": "100",
+  "display_timezone_offset": "Z",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "site_visit_north",
+      "title": "Site Visit North",
+      "duration_minutes": 90,
+      "cost": "20",
+      "earliest_iso": "2027-01-22T09:00:00Z",
+      "latest_iso": "2027-01-22T13:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "site_visit_south"
+      ],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "site_visit_south",
+      "title": "Site Visit South",
+      "duration_minutes": 90,
+      "cost": "20",
+      "earliest_iso": "2027-01-22T13:00:00Z",
+      "latest_iso": "2027-01-22T16:30:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "site_visit_north"
+      ],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "status_report",
+      "title": "Status Report",
+      "duration_minutes": 30,
+      "cost": "0",
+      "earliest_iso": "2027-01-22T16:30:00Z",
+      "latest_iso": "2027-01-22T17:00:00Z",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": true,
+      "concurrent_ok": false
+    }
+  ]
+}

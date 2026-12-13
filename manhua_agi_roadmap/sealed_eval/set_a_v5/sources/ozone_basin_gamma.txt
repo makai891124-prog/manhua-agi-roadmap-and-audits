@@ -1,0 +1,4 @@
+Municipal Water Ozone Basin — Gamma Channel
+residual_ozone_mg_l: 0.61
+contact_minutes: 12
+ph_level: 7.2

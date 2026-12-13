@@ -1,0 +1,45 @@
+{
+  "id": "T06",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty + T01..T05",
+  "changed_paths": [
+    "das_agi/unified/mission_policy.py",
+    "das_agi/unified/backends.py",
+    "das_agi/unified/contracts.py",
+    "das_agi/unified/orchestrator.py",
+    "das_agi/unified/mission_runner.py",
+    "das_agi/unified/__init__.py",
+    "tests/test_mission_policy.py",
+    "INTEGRATION_CONTRACT.md"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_mission_policy.py -v",
+    "python -B -m unittest discover -s tests -p test_mission_recovery.py -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.{test_01,test_02,test_03,test_04,test_05,test_08,test_10} -v",
+    "isolated re-auditor: 162 adversarial black-box checks covering junction escape, NaN/Inf/bool budgets, strict backends, timeout supervisor, multi-level nested pools, read-only persistence, and stage-attributed errors"
+  ],
+  "observed": [
+    "test_mission_policy.py: 7/7 OK",
+    "test_mission_recovery.py: 13/13 OK",
+    "test_unified_runtime subset: 7/7 OK",
+    "1st isolated audit caught 5 blocking defects (junction escape, NaN budget poisoning, skipped strict backend check, reservation/lease leaks, mutable set escalation) -> fixed; 2nd audit caught 1 remaining stage attribution bug on returned non-ok ModuleResult + crashing evaluate() -> fixed; final isolated audit -> VERDICT: PASS (162/162 adversarial probes PASS, 0 FAIL)"
+  ],
+  "counterexample": "Unauthorized tools, network/model-write/subprocess requests, NTFS junction write escapes, missing required backends, and unenforceable isolation guards are blocked prior to dispatch with call_count == 0; slow blocking tools are cut off by the external timeout supervisor; retries/backend swaps/3-level nested children/restarts cannot escalate quota; read-only evidence ledger persistence fails loudly and releases leases.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_policy.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\backends.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\orchestrator.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_policy.py"
+  ],
+  "limitations": [
+    "External timeout supervisor uses daemon threads in Python (cannot forcibly terminate C-extension infinite loops without OS process isolation; missions requiring OS-level seccomp/container isolation are honestly refused with UnenforceableLimitError)."
+  ],
+  "next_ready": [
+    "T07",
+    "T08 (after T07)"
+  ],
+  "audit": {
+    "audit_1": "isolated-subagent (02ab4f2f-c1c3-4112-9926-d2906d235919) -> FAIL (5 defects)",
+    "audit_2_and_final": "isolated-subagent (f34613e6-f5e8-4d24-890d-dff3f1056964) -> PASS (162/162 checks, 0 blocking defects)"
+  }
+}

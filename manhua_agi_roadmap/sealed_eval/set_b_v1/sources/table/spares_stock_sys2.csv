@@ -1,0 +1,4 @@
+sku,warehouse,reorder_pt,qty
+SEAL-90,WH-B,25,120
+BRG-220,WH-A,10,45
+BRG-220,WH-B,10,24

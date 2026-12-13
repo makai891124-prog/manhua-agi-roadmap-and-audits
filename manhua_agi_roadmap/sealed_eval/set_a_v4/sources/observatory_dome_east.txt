@@ -1,0 +1,4 @@
+Observatory Night Log — East Dome
+seeing_arcsec: 0.68
+sky_mag_arcsec2: 21.7
+humidity_pct: 31

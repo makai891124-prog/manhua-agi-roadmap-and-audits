@@ -1,0 +1,2 @@
+2026-10-02T04:10:00Z INFO Turbine T-02 lubrication pressure nominal.
+2026-10-02T04:18:00Z WARN Event GEARBOX-OIL-WARN-77 triggered at sump sensor B.

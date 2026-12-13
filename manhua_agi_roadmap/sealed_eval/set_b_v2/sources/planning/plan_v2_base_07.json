@@ -1,0 +1,56 @@
+{
+  "plan_id": "saturday_hobby_v2",
+  "window_start_iso": "2026-12-26T09:00:00+02:00",
+  "window_end_iso": "2026-12-26T15:00:00+02:00",
+  "total_budget": "100",
+  "display_timezone_offset": "+02:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "grocery_bulk",
+      "title": "Weekly Grocery Stockup",
+      "duration_minutes": 60,
+      "cost": "60",
+      "earliest_iso": "2026-12-26T09:00:00+02:00",
+      "latest_iso": "2026-12-26T12:00:00+02:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "pottery_class",
+      "title": "Wheel-Throwing Pottery Session",
+      "duration_minutes": 90,
+      "cost": "65",
+      "earliest_iso": "2026-12-26T11:00:00+02:00",
+      "latest_iso": "2026-12-26T15:00:00+02:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "kayak_rental"
+      ],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "kayak_rental",
+      "title": "Harbor Kayak Rental",
+      "duration_minutes": 60,
+      "cost": "35",
+      "earliest_iso": "2026-12-26T11:00:00+02:00",
+      "latest_iso": "2026-12-26T15:00:00+02:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [
+        "pottery_class"
+      ],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Catalyst Reactor Beta Run Sheet
+catalyst_selectivity_pct: 91.4
+reactor_pressure_bar: 29.2
+conversion_yield_pct: 74.8
+bed_temp_k: 648

@@ -1,0 +1,9 @@
+{
+  "survey_vessel": "RV-Hadal-03",
+  "swath_width_m": 420.0,
+  "calibration": {
+    "beam_spacing_deg": 0.45,
+    "sound_velocity_mps": 1502.4
+  },
+  "operator_note": "Routine multibeam calibration pass."
+}

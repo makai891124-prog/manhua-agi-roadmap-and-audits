@@ -1,0 +1,7 @@
+{
+  "document": "field_report",
+  "membrane": {
+    "permeate_flux_lmh": 19.2,
+    "salt_rejection_pct": 99.6
+  }
+}

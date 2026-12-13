@@ -1,0 +1,11 @@
+{
+  "instrument": "RamanProbe-9",
+  "calibration": {
+    "optics": {
+      "excitation": {
+        "laser_power_mw": 54.0,
+        "wavelength_nm": 785
+      }
+    }
+  }
+}

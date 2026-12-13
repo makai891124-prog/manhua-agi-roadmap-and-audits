@@ -1,0 +1,5 @@
+valve_id,unit,response_time
+VLV-04,s,0.08
+VLV-01,s,0.12
+VLV-03,s,0.31
+VLV-02,s,0.45

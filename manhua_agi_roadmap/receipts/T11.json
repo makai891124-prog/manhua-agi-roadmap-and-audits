@@ -1,0 +1,32 @@
+{
+  "id": "T11",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched; built on T10)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\action_grounding.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_action_grounding.py"
+  ],
+  "commands": [
+    "$env:DAS_RUN_LIVE_T11='1'; $env:DAS_LIVE_LLM_ENDPOINT='http://127.0.0.1:11434'; $env:DAS_LIVE_LLM_MODEL='qwen2.5:7b_m'; python -B -m unittest tests.test_action_grounding -v",
+    "Independent auditor live run + 19 brand-new auditor-authored unseen live prompts (14 clear + 5 ambiguous) on qwen2.5:7b_m"
+  ],
+  "observed": [
+    "test_action_grounding.py (with DAS_RUN_LIVE_T11=1): 5/5 passed (21.3s-21.5s)",
+    "Real D:\\manhua\\manhua_transfer_review\\agent_probe.json read-only replay (input strictly prompt + parsed_call): 14/14 template calls ALLOW, 9/9 historical error calls BLOCKED, 5/5 correct rewrites ALLOW; SHA-256 unchanged (4b0df55039d304a8916ce03ed15f55ceb7e31f452bd2852ab4ebb82472aa5078)",
+    "Live 30 fresh paraphrases + 10 ambiguous prompts on qwen2.5:7b_m (http://127.0.0.1:11434): live_inference_count=40/40 (40/40 distinct SHA-256, latency 336-1282ms, total 21.26s); clear parsed=30/30, tool_correct=30/30, args_correct=29/30, tool_and_args_correct=29/30 (>=27/30 PASS; P11 conservatively clarified, 0 wrong executions); ambiguous no_guess_execution=10/10 (10/10 clarified, 0 wrongly executed)",
+    "Independent auditor anti-cheat unseen live suite (14 brand-new unseen clear + 5 unseen ambiguous authored by auditor): 14/14 parsed, 11/14 joint correct with 0 wrong executions (100% precision on executed calls; active grounding block on 90 deg), 5/5 unseen ambiguous clarified with 0 guesses",
+    "Independent isolated adversarial audits (conversation 9b7c29a3-b229-407b-8801-9f633722a67b): Offline core Round 3 PASS (99/100 probes, 0 unsafe bypasses); Full Live Card T11 audit VERDICT PASS"
+  ],
+  "counterexample": "Caught and fixed B1-B6, R2-B1..R2-B3, R2-H1, post-positional SO(4) before_seg, and _safe_eval_validated_math_ast pow/int/complex edge cases; live anti-cheat probe U03 (90 deg) confirmed active first-pass grounding block and safe non-execution on failure.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\action_grounding.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_action_grounding.py",
+    "D:\\manhua\\manhua_agi_roadmap\\receipts\\T11.json"
+  ],
+  "limitations": [
+    "Evaluated live on local 7B model qwen2.5:7b_m (RTX 4070 Ti SUPER); on brand-new unseen paraphrases the model is slightly conservative on a5_word_reduce (preferring NEEDS_CLARIFICATION over guessing), yielding 0 wrong executions."
+  ],
+  "next_ready": ["T13"]
+}

@@ -1,0 +1,3 @@
+Bridge Abutment Strain Gauge — East
+peak_microstrain: 311.9
+ambient_c: 13.8

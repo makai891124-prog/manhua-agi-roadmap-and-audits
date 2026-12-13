@@ -1,0 +1,24 @@
+{
+  "card_id": "T16",
+  "title": "把 Vital 的轮询改为有期限的委托式主动工作",
+  "phase": "M3",
+  "status": "DONE",
+  "completed_utc": "2026-12-12T23:50:00Z",
+  "independent_audit": {
+    "auditor_conversation_id": "76638369-d82c-45a1-a560-ba4b6c4b1438",
+    "rounds": 2,
+    "verdict": "PASS",
+    "summary": "Round-2 independent adversarial audit passed: 5/5 unit tests (including full 24-hour 86,400s fake-clock replay), 2/2 legacy regressions, 0 leaks across 14 Windows UNC/device path attacks & 16 malformed ID attacks, full H1->H2->H1 revert & post-cancel re-submission versioning, on-disk SHA-256 input fingerprinting, persisted EXPIRED state on pause/resume, mid-flight task/charter deadline abort, exact Fraction priority, UTC midnight daily quota rollover, multi-crash SQLite recovery with zero budget overspend, and 0 modifications to das-vital-agi."
+  },
+  "modified_files": [
+    "D:/manhua/DAS-AGI/das_agi/unified/mission_charter.py",
+    "D:/manhua/DAS-AGI/das_agi/unified/__init__.py",
+    "D:/manhua/DAS-AGI/tests/test_mission_charter.py"
+  ],
+  "verification_commands": [
+    "python -B -m unittest tests.test_mission_charter -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.test_01_registry_and_backends tests.test_unified_runtime.TestUnifiedRuntime.test_02_task_spec_rejects_uncheckable_task -v"
+  ],
+  "module_version": "0.2.0",
+  "next_card": "T17"
+}

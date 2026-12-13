@@ -1,0 +1,60 @@
+{
+  "plan_id": "thursday_expo_v3",
+  "status": "FEASIBLE",
+  "draft_only": true,
+  "display_timezone_offset": "+00:00",
+  "missing_constraints": [],
+  "scheduled_tasks": [
+    {
+      "task_id": "print_posters",
+      "title": "Print Booth Posters",
+      "start_utc_min": 29998620,
+      "end_utc_min": 29998665,
+      "start_utc_iso": "2027-01-14T09:00:00Z",
+      "end_utc_iso": "2027-01-14T09:45:00Z",
+      "start_local_iso": "2027-01-14T09:00:00Z",
+      "end_local_iso": "2027-01-14T09:45:00Z",
+      "duration_minutes": 45,
+      "cost": "40",
+      "priority": 9,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "mount_display",
+      "title": "Mount Booth Display",
+      "start_utc_min": 29998680,
+      "end_utc_min": 29998740,
+      "start_utc_iso": "2027-01-14T10:00:00Z",
+      "end_utc_iso": "2027-01-14T11:00:00Z",
+      "start_local_iso": "2027-01-14T10:00:00Z",
+      "end_local_iso": "2027-01-14T11:00:00Z",
+      "duration_minutes": 60,
+      "cost": "30",
+      "priority": 10,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "audio_check",
+      "title": "Microphone Line Check",
+      "start_utc_min": 29998770,
+      "end_utc_min": 29998800,
+      "start_utc_iso": "2027-01-14T11:30:00Z",
+      "end_utc_iso": "2027-01-14T12:00:00Z",
+      "start_local_iso": "2027-01-14T11:30:00Z",
+      "end_local_iso": "2027-01-14T12:00:00Z",
+      "duration_minutes": 30,
+      "cost": "20",
+      "priority": 6,
+      "mandatory": false,
+      "required_resource": null
+    }
+  ],
+  "unscheduled_optional_tasks": [],
+  "total_cost": "90",
+  "total_budget": "150",
+  "remaining_budget": "60",
+  "total_priority": 25,
+  "conflict_subset": null
+}

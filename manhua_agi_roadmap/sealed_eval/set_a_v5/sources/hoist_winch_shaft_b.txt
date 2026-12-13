@@ -1,0 +1,5 @@
+Mine Hoist Winch Inspection — Shaft B
+cable_tension_kn: 184.5
+drum_runout_mm: 0.31
+brake_pad_mm: 18.4
+motor_current_a: 329.5

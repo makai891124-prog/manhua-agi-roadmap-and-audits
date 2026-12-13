@@ -1,0 +1,3 @@
+South Weir Gate Inspection Notes
+Operators verified that backup relay INTERLOCK-7B stayed latched under manual reset.
+No hydraulic seepage observed.

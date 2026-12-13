@@ -1,0 +1,47 @@
+{
+  "plan_id": "wednesday_gallery_v2",
+  "status": "FEASIBLE",
+  "draft_only": true,
+  "display_timezone_offset": "Z",
+  "missing_constraints": [],
+  "scheduled_tasks": [
+    {
+      "task_id": "frame_pickup",
+      "title": "Pick Up Custom Frame",
+      "start_utc_min": 29967000,
+      "end_utc_min": 29967060,
+      "start_utc_iso": "2026-12-23T10:00:00Z",
+      "end_utc_iso": "2026-12-23T11:00:00Z",
+      "start_local_iso": "2026-12-23T10:00:00Z",
+      "end_local_iso": "2026-12-23T11:00:00Z",
+      "duration_minutes": 60,
+      "cost": "45",
+      "priority": 9,
+      "mandatory": true,
+      "required_resource": null
+    },
+    {
+      "task_id": "hang_gallery",
+      "title": "Hang Studio Wall Prints",
+      "start_utc_min": 29967060,
+      "end_utc_min": 29967120,
+      "start_utc_iso": "2026-12-23T11:00:00Z",
+      "end_utc_iso": "2026-12-23T12:00:00Z",
+      "start_local_iso": "2026-12-23T11:00:00Z",
+      "end_local_iso": "2026-12-23T12:00:00Z",
+      "duration_minutes": 60,
+      "cost": "20",
+      "priority": 10,
+      "mandatory": true,
+      "required_resource": null
+    }
+  ],
+  "unscheduled_optional_tasks": [
+    "bookshop_visit"
+  ],
+  "total_cost": "65",
+  "total_budget": "100",
+  "remaining_budget": "35",
+  "total_priority": 19,
+  "conflict_subset": null
+}

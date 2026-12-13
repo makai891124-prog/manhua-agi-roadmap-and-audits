@@ -1,0 +1,3 @@
+Bridge Abutment Strain Gauge — North
+peak_microstrain: 312.4
+ambient_c: 14.0

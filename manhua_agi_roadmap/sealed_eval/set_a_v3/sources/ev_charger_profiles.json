@@ -1,0 +1,18 @@
+{
+  "depot_slow": {
+    "kw_limit": 22,
+    "ramp_s": 30
+  },
+  "depot_fast": {
+    "kw_limit": 120,
+    "ramp_s": 15
+  },
+  "highway_ultra": {
+    "kw_limit": 350,
+    "ramp_s": 10
+  },
+  "night_eco": {
+    "kw_limit": 11,
+    "ramp_s": 45
+  }
+}

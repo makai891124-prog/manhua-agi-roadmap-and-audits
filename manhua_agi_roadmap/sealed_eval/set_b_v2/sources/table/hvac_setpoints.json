@@ -1,0 +1,12 @@
+{
+  "winter_profile": {
+    "supply_temp_c": 22.5,
+    "humidity_pct": 45,
+    "damper_min_pct": 15
+  },
+  "summer_profile": {
+    "supply_temp_c": 14.0,
+    "humidity_pct": 45,
+    "damper_min_pct": 25
+  }
+}

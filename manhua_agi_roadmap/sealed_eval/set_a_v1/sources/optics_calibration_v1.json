@@ -1,0 +1,8 @@
+{
+  "instrument": "photodiode_bench_4",
+  "detector": {
+    "dark_current_na": 1.82,
+    "gain_db": 24.0
+  },
+  "date": "2026-11-18"
+}

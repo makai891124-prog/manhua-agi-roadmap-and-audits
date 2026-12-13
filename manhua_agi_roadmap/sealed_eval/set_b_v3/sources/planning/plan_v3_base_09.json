@@ -1,0 +1,38 @@
+{
+  "plan_id": "add_courier_v3",
+  "window_start_iso": "2027-01-19T09:00:00+08:00",
+  "window_end_iso": "2027-01-19T15:00:00+08:00",
+  "total_budget": "140",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "bank_wire",
+      "title": "Bank Wire Transfer",
+      "duration_minutes": 45,
+      "cost": "20",
+      "earliest_iso": "2027-01-19T09:00:00+08:00",
+      "latest_iso": "2027-01-19T11:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "dry_clean",
+      "title": "Drop Off Dry Cleaning",
+      "duration_minutes": 30,
+      "cost": "30",
+      "earliest_iso": "2027-01-19T12:00:00+08:00",
+      "latest_iso": "2027-01-19T15:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

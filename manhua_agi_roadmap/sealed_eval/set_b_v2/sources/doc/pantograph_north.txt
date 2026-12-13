@@ -1,0 +1,4 @@
+北段受电弓巡检记录
+line_code = N-07
+contact_force = 118.5
+carbon_strip_mm = 9.4

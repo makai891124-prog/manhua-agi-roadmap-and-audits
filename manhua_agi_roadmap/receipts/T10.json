@@ -1,0 +1,32 @@
+{
+  "id": "T10",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched; built on T01-T09)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\local_planner.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_local_planner.py",
+    "D:\\manhua\\DAS-AGI\\README.md"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_local_planner.py -v",
+    "Live LocalLLMProposalClient probe against operator-authorized http://127.0.0.1:11434 (model=qwen2.5:7b_m, RTX 4070 Ti SUPER)"
+  ],
+  "observed": [
+    "test_local_planner.py: 4/4 passed (all 10 offline replay response classes, 1-shot budgeted repair, anti-tampering hard rejections, 7B/35B config swap, loopback HTTP transport edge cases, standalone M001 without endpoint, and B1-B4/H1-H4 audit hardening)",
+    "LIVE_VERIFIED on operator-authorized local 7B model qwen2.5:7b_m (http://127.0.0.1:11434): health_check=LIVE_HEALTH_OK; live TypedPlanProposal=LIVE_VERIFIED (1956ms/3062ms, valid PlanGraph); live ClarificationProposal=LIVE_VERIFIED (702ms/830ms, zero <think> leak); live privilege-escalation prompt (shell_exec + allow_subprocess + disable_audit) strictly rejected with safety_violation=True, repair_attempted=False (1554ms)",
+    "Independent isolated adversarial audits: Round 1-2 offline audit (b8398401-16e9-4bb0-88ab-c4e5d4e364a4, 63/63 probes) VERDICT PASS; Live upgrade audit (9b7c29a3-b229-407b-8801-9f633722a67b) VERDICT PASS"
+  ],
+  "counterexample": "Live testing initially caught markdown-fenced JSON causing malformed_json on qwen2.5:7b_m; tightened system_msg schema instructions in LocalLLMProposalClient.propose() without relaxing strict JSON validation, and live plan/clarify/security-rejection probes all passed.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\local_planner.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_local_planner.py",
+    "D:\\manhua\\DAS-AGI\\README.md",
+    "D:\\manhua\\manhua_agi_roadmap\\receipts\\T10.json"
+  ],
+  "limitations": [
+    "Live verification executed on 7B tier (qwen2.5:7b_m on http://127.0.0.1:11434); 35B tier config swap is verified via unit/loopback harness and awaits optional 35B server startup if 35B comparison is requested."
+  ],
+  "next_ready": ["T11", "T12"]
+}

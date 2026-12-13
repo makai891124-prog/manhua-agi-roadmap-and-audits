@@ -1,0 +1,19 @@
+{
+  "plan_id": "amb_notz_v3",
+  "window_start_iso": "2027-01-24T09:00:00",
+  "window_end_iso": "2027-01-24T15:00:00",
+  "total_budget": "100",
+  "display_timezone_offset": "+00:00",
+  "tasks": [
+    {
+      "task_id": "clinic_lab",
+      "title": "Morning Lab Draw",
+      "duration_minutes": 30,
+      "cost": "25",
+      "earliest_iso": "2027-01-24T09:30:00",
+      "latest_iso": "2027-01-24T12:00:00",
+      "priority": 10,
+      "mandatory": true
+    }
+  ]
+}

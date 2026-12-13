@@ -1,0 +1,5 @@
+voyage_id,vehicle_count,fuel_liters,berth_code
+VY-101,42,1250,N1
+VY-102,38,1180.5,N2
+VY-103,51,1490.25,S1
+VY-104,29,980,S3

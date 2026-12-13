@@ -1,0 +1,5 @@
+Substation Transformer Loss Log — North Wing
+inspector: Lin_H
+oil_temp_c: 61.5
+core_loss_kw: 42.18
+tap_position: 3

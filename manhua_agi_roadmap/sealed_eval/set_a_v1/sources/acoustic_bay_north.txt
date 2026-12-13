@@ -1,0 +1,3 @@
+Acoustic Chamber North Bay
+noise_floor_db: -91.4
+mic_id: M-01

@@ -1,0 +1,3 @@
+出渣口人工测温单
+furnace_no = F3
+tap_temp_c = 1460

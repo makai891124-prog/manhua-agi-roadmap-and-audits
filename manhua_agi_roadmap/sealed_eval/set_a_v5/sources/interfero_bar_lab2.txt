@@ -1,0 +1,4 @@
+Optical Interferometer Calibration Bar — Metrology Lab 2
+coeff_expansion_ppm_k: 0.548
+bar_length_mm: 500.004
+ambient_temp_c: 20.00

@@ -1,0 +1,39 @@
+{
+  "plan_id": "amb_target_v3",
+  "window_start_iso": "2027-01-26T09:00:00+08:00",
+  "window_end_iso": "2027-01-26T16:00:00+08:00",
+  "total_budget": "150",
+  "display_timezone_offset": "+08:00",
+  "tasks": [
+    {
+      "task_id": "bakery_order",
+      "title": "Pick Up Cake",
+      "duration_minutes": 30,
+      "cost": "40",
+      "earliest_iso": "2027-01-26T09:00:00+08:00",
+      "latest_iso": "2027-01-26T12:00:00+08:00",
+      "priority": 8,
+      "mandatory": true
+    },
+    {
+      "task_id": "florist_stop",
+      "title": "Collect Bouquet",
+      "duration_minutes": 30,
+      "cost": "35",
+      "earliest_iso": "2027-01-26T10:00:00+08:00",
+      "latest_iso": "2027-01-26T14:00:00+08:00",
+      "priority": 7,
+      "mandatory": true
+    },
+    {
+      "task_id": "gift_wrap",
+      "title": "Gift Wrapping Counter",
+      "duration_minutes": 20,
+      "cost": "15",
+      "earliest_iso": "2027-01-26T11:00:00+08:00",
+      "latest_iso": "2027-01-26T15:30:00+08:00",
+      "priority": 5,
+      "mandatory": false
+    }
+  ]
+}

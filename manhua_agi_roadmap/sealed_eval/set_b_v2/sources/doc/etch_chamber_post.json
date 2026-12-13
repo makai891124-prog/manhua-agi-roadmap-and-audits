@@ -1,0 +1,7 @@
+{
+  "chamber_id": "EC-07",
+  "recipe": {
+    "rf_bias_watts": 465,
+    "gas_sccm": 85
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "waypoint_id": "WP-03",
+    "tilt_deg": 12.6,
+    "power_w": 104
+  },
+  {
+    "waypoint_id": "WP-01",
+    "tilt_deg": 4.2,
+    "power_w": 85
+  },
+  {
+    "waypoint_id": "WP-02",
+    "tilt_deg": 7.5,
+    "power_w": 92
+  }
+]

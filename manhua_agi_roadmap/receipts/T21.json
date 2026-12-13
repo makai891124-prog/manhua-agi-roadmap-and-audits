@@ -1,0 +1,48 @@
+{
+  "id": "T21",
+  "phase": "M5",
+  "title": "只针对已证实的瓶颈做模型或世界状态实验",
+  "status": "DONE_WITH_T20_PREREQUISITE_NOTE",
+  "completed_utc": "2026-12-13T05:26:00Z",
+  "base_revision": "1b3e4e2-dirty (preserving 4 pre-existing dirty files untouched)",
+  "changed_paths": [
+    "D:/manhua/DAS-AGI/das_agi/unified/evaluator.py",
+    "D:/manhua/DAS-AGI/das_agi/unified/__init__.py",
+    "D:/manhua/DAS-AGI/tests/test_bottleneck_experiment.py"
+  ],
+  "read_only_references_reviewed": [
+    "D:/manhua/quat-qft-sim/results/q20_350m_2b_pretrain.json",
+    "D:/manhua/das-tensegrity-os/results/gpu_ablation_report.json",
+    "D:/manhua/DAS-AGI/reports/h2q_world_20261127/h2q_world.tex",
+    "D:/manhua/manhua_transfer_review/REPORT.md"
+  ],
+  "commands": [
+    "python -B -m unittest tests.test_bottleneck_experiment tests.test_longitudinal_eval tests.test_mission_evaluator -v",
+    "python -B -m unittest tests.test_unified_runtime -v",
+    "Live 3-seed paired single-variable experiment on qwen2.5:7b_m (seeds 7, 19, 43; 3 arms x 8 unseen Python edge-case tasks; 119 live LLM calls; 2.0s subprocess timeout sandbox) -> D:/manhua/manhua_agi_roadmap/receipts/t21_live_3seed_report.json"
+  ],
+  "observed": [
+    "tests.test_bottleneck_experiment: 4/4 passed; tests.test_longitudinal_eval: 5/5 passed; tests.test_mission_evaluator: 4/4 passed; tests.test_unified_runtime: 10/10 passed.",
+    "Implemented PreRegisteredBottleneckDesign (single-variable enforcement, >=3 distinct seeds, human execution & separate extra-compute/training approval) and evaluate_t21_bottleneck_experiment (pinned thresholds, strict proxy-metric & unexecuted-proposal rejection, cross-arm & cross-seed dataset/denominator/budget equality, all-arm red-line checks including hidden cost/call overruns, per-seed & worst-family & negative-result reporting, and automatic parameter-expansion stop on tool-driven or non-winning experiments).",
+    "Real 3-seed live qwen2.5:7b_m experiment targeting empirically confirmed Set B bottleneck (set_b_v3 code_maintenance 2/12; single variable = action_outcome_prediction / precommit_edgecase_execution_probe; equal max_calls=2 budget, zero training; report SHA-256 a25a639d8965d7302c2dacb1af144daeca46ca67d8c5706fff9d7297255708ac): simplest_baseline=8/24 (33.33%, cpq=6.0), current_best=8/24 (33.33%, cpq=4.125), treatment=9/24 (37.50%, cpq=4.222, forgetting=0.0, worst_family=tabular_schedule_reducer 33.33%).",
+    "Honest empirical verdict: experiment_valid=true, beats_simplest_baseline=true (+4.17pp, -29.6% cpq), beats_current_best=false (+4.17pp < +5.0pp threshold, -2.36% cpq regression), treatment_wins=false, decision=KEEP_SIMPLER_OR_CURRENT_BEST, parameter_expansion_recommended=false, 2 negative seeds (7, 43) honestly preserved."
+  ],
+  "counterexample": "115/115 Round-2 independent black-box adversarial probes passed: baseline-arm red-line & inflated-cost spoofing (999.0), seed-level & arm-level proxy_only/training_loss smuggling, cross-seed denominator swamping (50+50 vs 1+1), hidden total_calls overruns, case-insensitive duplicate arm names, missing run_status, unapproved extra compute, and unregistered cherry-picked seeds are all caught. In addition, the live 3-seed experiment itself serves as an honest negative empirical result rejecting premature upgrade/parameter expansion.",
+  "evidence_paths": [
+    "D:/manhua/manhua_agi_roadmap/receipts/t21_live_3seed_report.json",
+    "D:/manhua/DAS-AGI/das_agi/unified/evaluator.py",
+    "D:/manhua/DAS-AGI/tests/test_bottleneck_experiment.py"
+  ],
+  "independent_audit": {
+    "auditor_role": "T21 Independent Auditor",
+    "conversation_id": "1f81fa79-0ab2-4fb0-b53c-b3e95ec3b899",
+    "rounds": 2,
+    "verdict": "PASS",
+    "summary": "All Round-1 blocking defects (B1-B3) and hardening items (H1-H5) independently verified closed; 115/115 Round-2 adversarial probes passed with 0 failures; t21_live_3seed_report.json SHA-256, 72 arm-task traces, 119 LLM call hashes, and evaluation recomputation independently verified byte-for-byte consistent."
+  },
+  "limitations": [
+    "T20 PREREQUISITE BOUNDARY: Because T20's 4-week real calendar study is honestly BLOCKED_CALENDAR_TIME, t20_prerequisite_met=false is explicitly enforced so no model weight expansion or training promotion is authorized.",
+    "The live 3-seed experiment honestly yielded a negative result vs current_best (+4.17pp < +5.0pp) on local qwen2.5:7b_m at max_calls=2; per ROADMAP §10 & §12, we preserve this negative result and retain the simpler current baseline without parameter expansion."
+  ],
+  "next_ready": ["T22"]
+}

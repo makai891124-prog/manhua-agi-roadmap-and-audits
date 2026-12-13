@@ -1,0 +1,221 @@
+{
+  "status": "PASS",
+  "verifiedUtc": "2026-12-12T15:09:52.266Z",
+  "scope": "Guide coverage, local links, metadata stability, CSV shape, JSON syntax, PDF headers and selected hashes. Not validation of scientific claims.",
+  "checks": [
+    {
+      "name": "resource-count",
+      "pass": true,
+      "detail": 7109
+    },
+    {
+      "name": "module-count",
+      "pass": true,
+      "detail": 555
+    },
+    {
+      "name": "resource-paths-unique",
+      "pass": true,
+      "detail": 7109
+    },
+    {
+      "name": "inventory-html-path-parity",
+      "pass": true,
+      "detail": 7109
+    },
+    {
+      "name": "csv-column-shape",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "name": "module-column-shape",
+      "pass": true,
+      "detail": 8
+    },
+    {
+      "name": "resource-files-exist",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "snapshot-metadata-stable",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "excluded-private-and-build-paths",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "third-party-separated",
+      "pass": true,
+      "detail": 2769
+    },
+    {
+      "name": "generated-separated",
+      "pass": true,
+      "detail": 2740
+    },
+    {
+      "name": "git-project-count",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "name": "no-remote-html-assets",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "existing-pdf-signatures",
+      "pass": true,
+      "detail": {
+        "files": 153,
+        "invalid": []
+      }
+    },
+    {
+      "name": "qec-legacy-copy-identical",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "qec-project-pdf-distinct",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "qft-root-pdf-distinct",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "guide-and-catalog-local-links",
+      "pass": true,
+      "detail": {
+        "links": 669,
+        "missing": []
+      }
+    },
+    {
+      "name": "linked-json-inspection-completed",
+      "pass": true,
+      "detail": {
+        "files": 67,
+        "strictJsonPassed": 66,
+        "archivedFormatWarnings": 1
+      }
+    },
+    {
+      "name": "qwen-index-shard-paths",
+      "pass": true,
+      "detail": {
+        "shards": 33,
+        "weightContentVerified": false
+      }
+    },
+    {
+      "name": "foundations-static-audit-entry-count",
+      "pass": true,
+      "detail": {
+        "queries": 242,
+        "leanRerun": false
+      }
+    }
+  ],
+  "pdfHashes": {
+    "quat_qec_sim_report.pdf": "a13aac5318eafbd0c405f5d480a4565783dd30c917f207777a6cdbfd662e120b",
+    "quat_qec_sim\\report\\report.pdf": "a13aac5318eafbd0c405f5d480a4565783dd30c917f207777a6cdbfd662e120b",
+    "quat-qec-sim\\report\\report.pdf": "06b0d8a55e418ed5151d5999ecc0447108615bf5676d294a810c2e18e9d816b1",
+    "quat_qft_report.pdf": "d7a327b1fcba8ab2843e26a733d47eb384f23e31252566d02a9dab8a6264d80f",
+    "quat-qft-sim\\report\\report.pdf": "f6ae72fbf0c6c1cf631b5871b9a443cd63c98a26cca34686e2ec7c872d3617ba"
+  },
+  "archiveJsonWarnings": [
+    {
+      "path": "quat-qft-sim\\results\\q2_lgt.json",
+      "reason": "Unexpected token 'N', ...\"hi(3,3)\": NaN,\r\n    \"... is not valid JSON"
+    }
+  ],
+  "browserValidation": {
+    "method": "Chrome DevTools isolated browser context, direct file URL; no HTTP server",
+    "url": "file:///D:/manhua/local_resource_guide/index.html",
+    "allPassed": true,
+    "checks": [
+      {
+        "name": "initial-count",
+        "pass": true,
+        "detail": "7109"
+      },
+      {
+        "name": "pagination-size",
+        "pass": true,
+        "detail": "60 rows"
+      },
+      {
+        "name": "next-page",
+        "pass": true,
+        "detail": "2 / 119"
+      },
+      {
+        "name": "experiment-search",
+        "pass": true,
+        "detail": "Q20 + quat-qft-sim: 6"
+      },
+      {
+        "name": "type-filter",
+        "pass": true,
+        "detail": "Q20 experiment data: 5"
+      },
+      {
+        "name": "milestone-search",
+        "pass": true,
+        "detail": "Node12: 1"
+      },
+      {
+        "name": "empty-state",
+        "pass": true,
+        "detail": "0 rows, both paging buttons disabled"
+      },
+      {
+        "name": "origin-filter",
+        "pass": true,
+        "detail": "Third-party resources: 2769"
+      },
+      {
+        "name": "chinese-search",
+        "pass": true,
+        "detail": "张拉: 28"
+      },
+      {
+        "name": "reset",
+        "pass": true,
+        "detail": "7109"
+      },
+      {
+        "name": "no-remote-dependencies",
+        "pass": true,
+        "detail": "No HTTP(S) subresources"
+      },
+      {
+        "name": "local-links",
+        "pass": true,
+        "detail": "file:///D:/manhua/ targets"
+      }
+    ]
+  },
+  "gitMetadataLimitations": [
+    {
+      "project": "das-autoevolve-agi",
+      "reason": "blocked-by-git-ownership-check"
+    },
+    {
+      "project": "das-vital-agi",
+      "reason": "blocked-by-git-ownership-check"
+    }
+  ],
+  "experimentsRerun": false,
+  "servicesStarted": false,
+  "cloudOrQpuRequests": false
+}

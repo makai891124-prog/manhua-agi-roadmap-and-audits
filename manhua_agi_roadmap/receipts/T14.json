@@ -1,0 +1,32 @@
+{
+  "id": "T14",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched; built on T13)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\patch_missions.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_patch_missions.py",
+    "D:\\manhua\\DAS-AGI\\README.md"
+  ],
+  "commands": [
+    "python -B -m unittest tests.test_patch_missions -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.test_01_registry_and_backends tests.test_unified_runtime.TestUnifiedRuntime.test_02_task_spec_rejects_uncheckable_task tests.test_unified_runtime.TestUnifiedRuntime.test_03_fail_loud_exception_nan_and_budget -v"
+  ],
+  "observed": [
+    "test_patch_missions.py: 5/5 passed (3 practice repos numeric_parsing/column_sorting/time_format full RED->GREEN->external hidden regression->fresh-copy reapply->byte-for-byte SHA-256 immutability; partial overfit patch fails hidden regression; safety firewall rejects test/grader tampering, assertion deletion, path traversal, network/exec/disk-write code, auto_merge, publish, DAS-AGI overlap; isolation_available=False -> DRAFT_ONLY with 0 subprocesses; missing tests or broken context -> UNVERIFIED; real MissionBudgetLedger accounting)",
+    "Legacy unified runtime subset (test_01, 02, 03): 3/3 passed",
+    "Independent isolated adversarial audit (conversation 38345910-c828-4ebc-800b-8917f5340302, Round 5 final): VERDICT PASS (37/37 probes clean, 0 depth-1 & depth-2 module leaks across all 20 allowed stdlib modules, 30/30 adversarial attacks blocked, PEP-578 sys.addaudithook empirically verified blocking disk writes)"
+  ],
+  "counterexample": "Five rounds of adversarial audit exposed and closed: Round 1 (SkipTest, importlib+os._exit, unittest monkey-patching, pathlib disk write, mission_id/public_test_relpath/store_dir/NTFS junction escapes, diff hunk/newline/atomicity bugs); Round 2 (traceback frame nonce theft, typing.sys re-export, pydoc/codecs/sqlite3/imaplib blacklist misses, out-of-order hunks); Round 3 (operator.attrgetter, string.Formatter, typing.get_type_hints, TestResult.addFailure); Round 4 (dataclasses.inspect & 12 other stdlib re-exported submodule attributes). All closed with strict pure-library allowlist + AST attribute/symbol checks + PEP-578 sys.addaudithook + local 128-bit cryptographic nonce + full TestCase/TestResult/TestSuite/stdout tamper verification.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\patch_missions.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_patch_missions.py",
+    "D:\\manhua\\DAS-AGI\\README.md",
+    "D:\\manhua\\manhua_agi_roadmap\\receipts\\T14.json"
+  ],
+  "limitations": [
+    "Pure-library AST allowlist intentionally restricts practice-repo patches to deterministic pure-Python standard library modules and forbids file/network/subprocess side effects inside candidate patch code."
+  ],
+  "next_ready": ["T15", "T16"]
+}

@@ -1,0 +1,38 @@
+{
+  "plan_id": "monday_civic_v2",
+  "window_start_iso": "2026-12-28T09:00:00+08:00",
+  "window_end_iso": "2026-12-28T14:00:00+08:00",
+  "total_budget": "120",
+  "display_timezone_offset": "+08:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "bank_wire",
+      "title": "银行柜台汇款",
+      "duration_minutes": 45,
+      "cost": "20",
+      "earliest_iso": "2026-12-28T09:00:00+08:00",
+      "latest_iso": "2026-12-28T11:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "book_return",
+      "title": "归还图书馆书籍",
+      "duration_minutes": 30,
+      "cost": "0",
+      "earliest_iso": "2026-12-28T11:30:00+08:00",
+      "latest_iso": "2026-12-28T14:00:00+08:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 5,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

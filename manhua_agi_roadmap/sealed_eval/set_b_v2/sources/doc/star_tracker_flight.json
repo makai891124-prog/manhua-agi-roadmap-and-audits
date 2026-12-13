@@ -1,0 +1,7 @@
+{
+  "unit_sn": "ST-404",
+  "telemetry": {
+    "centroid_rms_arcsec": 1.45,
+    "update_hz": 10
+  }
+}

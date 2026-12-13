@@ -1,0 +1,7 @@
+{
+  "lab": "Navigation Lab A",
+  "allan_variance": {
+    "bias_instability_dph": 0.31,
+    "angle_random_walk": 0.012
+  }
+}

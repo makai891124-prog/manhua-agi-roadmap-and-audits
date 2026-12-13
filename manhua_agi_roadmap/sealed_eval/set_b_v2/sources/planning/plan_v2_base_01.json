@@ -1,0 +1,82 @@
+{
+  "plan_id": "weekend_home_v2",
+  "window_start_iso": "2026-12-20T09:00:00+01:00",
+  "window_end_iso": "2026-12-20T15:00:00+01:00",
+  "total_budget": "140",
+  "display_timezone_offset": "+01:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "boiler_service",
+      "title": "Boiler Maintenance Check",
+      "duration_minutes": 60,
+      "cost": "45",
+      "earliest_iso": "2026-12-20T09:00:00+01:00",
+      "latest_iso": "2026-12-20T11:30:00+01:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "hardware_store",
+      "title": "Buy Sealant and Hinges",
+      "duration_minutes": 45,
+      "cost": "30",
+      "earliest_iso": "2026-12-20T10:00:00+01:00",
+      "latest_iso": "2026-12-20T13:30:00+01:00",
+      "depends_on": [
+        "boiler_service"
+      ],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "nursery_plants",
+      "title": "Pick Up Winter Shrubs",
+      "duration_minutes": 45,
+      "cost": "40",
+      "earliest_iso": "2026-12-20T11:00:00+01:00",
+      "latest_iso": "2026-12-20T15:00:00+01:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 7,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "bike_tuneup",
+      "title": "Bicycle Brake Tune-Up",
+      "duration_minutes": 30,
+      "cost": "25",
+      "earliest_iso": "2026-12-20T11:00:00+01:00",
+      "latest_iso": "2026-12-20T15:00:00+01:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 5,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "wine_tasting",
+      "title": "Local Cellar Tasting",
+      "duration_minutes": 60,
+      "cost": "70",
+      "earliest_iso": "2026-12-20T12:00:00+01:00",
+      "latest_iso": "2026-12-20T15:00:00+01:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "plan_id": "museum_day_v3",
+  "window_start_iso": "2027-01-11T09:00:00+09:00",
+  "window_end_iso": "2027-01-11T15:00:00+09:00",
+  "total_budget": "160",
+  "display_timezone_offset": "+09:00",
+  "granularity_minutes": 15,
+  "tasks": [
+    {
+      "task_id": "m_ticket",
+      "title": "Collect Museum Pass",
+      "duration_minutes": 45,
+      "cost": "35",
+      "earliest_iso": "2027-01-11T09:00:00+09:00",
+      "latest_iso": "2027-01-11T11:30:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 10,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "gallery_tour",
+      "title": "Guided Sculpture Gallery",
+      "duration_minutes": 60,
+      "cost": "50",
+      "earliest_iso": "2027-01-11T09:45:00+09:00",
+      "latest_iso": "2027-01-11T13:30:00+09:00",
+      "depends_on": [
+        "m_ticket"
+      ],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 9,
+      "mandatory": true,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "botanic_walk",
+      "title": "Botanic Pavilion Walk",
+      "duration_minutes": 45,
+      "cost": "30",
+      "earliest_iso": "2027-01-11T11:00:00+09:00",
+      "latest_iso": "2027-01-11T15:00:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 8,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "tea_house",
+      "title": "Garden Tea House",
+      "duration_minutes": 30,
+      "cost": "40",
+      "earliest_iso": "2027-01-11T11:00:00+09:00",
+      "latest_iso": "2027-01-11T15:00:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 6,
+      "mandatory": false,
+      "concurrent_ok": false
+    },
+    {
+      "task_id": "rooftop_bistro",
+      "title": "Rooftop Tasting Lunch",
+      "duration_minutes": 60,
+      "cost": "75",
+      "earliest_iso": "2027-01-11T12:00:00+09:00",
+      "latest_iso": "2027-01-11T15:00:00+09:00",
+      "depends_on": [],
+      "mutually_exclusive_with": [],
+      "required_resource": null,
+      "priority": 11,
+      "mandatory": false,
+      "concurrent_ok": false
+    }
+  ]
+}

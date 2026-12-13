@@ -1,0 +1,3 @@
+flow_rate_m3h = 410
+discharge_pressure_bar = 14.2
+valve_code = VLV-88

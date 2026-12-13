@@ -1,0 +1,11 @@
+{
+  "dive_meta": {
+    "site": "Trench-South-03",
+    "note": "常规声学信标校准"
+  },
+  "transponder": {
+    "ping_freq_khz": 24.5,
+    "source_level_db": 191.2,
+    "battery_pct": 88
+  }
+}

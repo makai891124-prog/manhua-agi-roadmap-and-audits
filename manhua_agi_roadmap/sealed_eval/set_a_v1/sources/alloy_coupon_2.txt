@@ -1,0 +1,3 @@
+yield_mpa: 422
+elongation_pct: 13.8
+hardness_hv: 190

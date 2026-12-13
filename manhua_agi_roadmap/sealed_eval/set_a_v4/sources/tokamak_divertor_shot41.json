@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "shot": 41,
+    "campaign": "D-2026-W4"
+  },
+  "diagnostics": {
+    "heat_flux_mw_m2": 11.4,
+    "plasma_current_ma": 2.35,
+    "pulse_duration_s": 18.2
+  }
+}

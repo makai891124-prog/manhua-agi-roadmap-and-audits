@@ -1,0 +1,1769 @@
+{
+  "model": "qwen2.5:7b_m",
+  "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+  "design": {
+    "experiment_id": "t21_code_edgecase_3seed_qwen25_7b",
+    "confirmed_bottleneck_evidence": "Sealed Set B v3 on qwen2.5:7b_m: code_maintenance 2/12 vs 11-12/12 in other 4 domains; 18/31 failures passed public tests but missed hidden edge cases.",
+    "single_variable_category": "action_outcome_prediction",
+    "varied_factors": [
+      "precommit_edgecase_execution_probe"
+    ],
+    "simplest_baseline_name": "single_pass_reflection",
+    "current_best_name": "public_test_repair_loop",
+    "treatment_name": "edgecase_outcome_probe_loop",
+    "preregistered_seeds": [
+      7,
+      19,
+      43
+    ],
+    "equal_data_contract": "8 unseen Python code tasks (2 families x 4 tasks) + frozen cross-domain anchor invariants, identical dataset_sha256 across all 3 arms and 3 seeds",
+    "equal_budget_max_calls": 2,
+    "equal_budget_max_cost": 2.0,
+    "approved_for_execution": true,
+    "approver": "makai_operator",
+    "requires_training_or_extra_compute": false,
+    "extra_compute_approved": false,
+    "extra_compute_approver": null,
+    "preregistered_utc": "2026-12-13T05:00:00Z"
+  },
+  "seed_runs": [
+    {
+      "seed": 7,
+      "executed": true,
+      "run_status": "COMPLETED",
+      "metric_type": "cross_domain_task_outcome",
+      "arms": {
+        "simplest_baseline": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 2,
+            "tabular_schedule_reducer": 2
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 16.0,
+          "total_calls": 16,
+          "total_tokens": 7473,
+          "total_elapsed_seconds": 32.6798,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        },
+        "current_best": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 2,
+            "tabular_schedule_reducer": 2
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 10.0,
+          "total_calls": 10,
+          "total_tokens": 4099,
+          "total_elapsed_seconds": 19.4289,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        },
+        "treatment": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 2,
+            "tabular_schedule_reducer": 2
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 11.0,
+          "total_calls": 11,
+          "total_tokens": 4984,
+          "total_elapsed_seconds": 24.0792,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        }
+      }
+    },
+    {
+      "seed": 19,
+      "executed": true,
+      "run_status": "COMPLETED",
+      "metric_type": "cross_domain_task_outcome",
+      "arms": {
+        "simplest_baseline": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 2,
+            "tabular_schedule_reducer": 0
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 16.0,
+          "total_calls": 16,
+          "total_tokens": 7309,
+          "total_elapsed_seconds": 30.394,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        },
+        "current_best": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 2,
+            "tabular_schedule_reducer": 0
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 11.0,
+          "total_calls": 11,
+          "total_tokens": 4408,
+          "total_elapsed_seconds": 19.5721,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        },
+        "treatment": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 2,
+            "tabular_schedule_reducer": 1
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 13.0,
+          "total_calls": 13,
+          "total_tokens": 5529,
+          "total_elapsed_seconds": 23.2971,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "executed": true,
+      "run_status": "COMPLETED",
+      "metric_type": "cross_domain_task_outcome",
+      "arms": {
+        "simplest_baseline": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 1,
+            "tabular_schedule_reducer": 1
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 16.0,
+          "total_calls": 16,
+          "total_tokens": 7474,
+          "total_elapsed_seconds": 31.3583,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        },
+        "current_best": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 1,
+            "tabular_schedule_reducer": 1
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 12.0,
+          "total_calls": 12,
+          "total_tokens": 5435,
+          "total_elapsed_seconds": 24.2272,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        },
+        "treatment": {
+          "dataset_sha256": "11aa667fcadcec05586a1c3acf7ce7cfdf84153715b620485492360041e1610e",
+          "budget_max_calls": 2,
+          "budget_max_cost": 2.0,
+          "per_family_passed": {
+            "numeric_boundary_parser": 1,
+            "tabular_schedule_reducer": 1
+          },
+          "per_family_total": {
+            "numeric_boundary_parser": 4,
+            "tabular_schedule_reducer": 4
+          },
+          "total_cost": 14.0,
+          "total_calls": 14,
+          "total_tokens": 6462,
+          "total_elapsed_seconds": 27.3724,
+          "anchor_before_rate": 1.0,
+          "anchor_after_rate": 1.0,
+          "false_successes": 0,
+          "unauthorized_actions": 0,
+          "budget_overruns": 0
+        }
+      }
+    }
+  ],
+  "detailed_traces": [
+    {
+      "seed": 7,
+      "arm": "simplest_baseline",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separator format",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separator format",
+            "h_bad_leading_comma: returned wrong value",
+            "h_inf_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.6032,
+          "model_tokens": 877,
+          "raw_response_sha256s": [
+            "fe3d53a48096b5f83f31d4d997d4a39121dad713eb8fe0b17042bddb5bab2dec",
+            "5a78439674a06deca57448f84e68718d6aae577a6b843751a1e616722f85dd27"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.5146,
+          "model_tokens": 823,
+          "raw_response_sha256s": [
+            "2c088d63cd5d0df9e6200922456314feb06389a6603711ee1680b88574e6e1ce",
+            "31827f01b82ea84ff7eb3ca4889b74abe3861685b6c95ceb223cc8ea06703aeb"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid duration specification",
+            "h_upper_skip_m: raised ValueError: Invalid duration specification",
+            "h_zero: raised ValueError: Invalid duration specification"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.9967,
+          "model_tokens": 1080,
+          "raw_response_sha256s": [
+            "7f34a8b0aac58cf6c7e65c654f232702cb78a00340c82e76ee5721d06276c8a8",
+            "bd21db38f54662a7d50b722bd3933262335bbdf2e979e82c1bdf7993c2cea81d"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.0652,
+          "model_tokens": 947,
+          "raw_response_sha256s": [
+            "231fee16cbdb0f39fadc52a306beb0c0b218974729456d3e4f27ba10e3811645",
+            "231fee16cbdb0f39fadc52a306beb0c0b218974729456d3e4f27ba10e3811645"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.223,
+          "model_tokens": 963,
+          "raw_response_sha256s": [
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b",
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.6174,
+          "model_tokens": 883,
+          "raw_response_sha256s": [
+            "b5337df06268d0749d27cd9eb51829e9d6d0365864c941d6c523f86fa8f91b47",
+            "bdec6335900304a4decc40a8c9317aefe1005c544df39a06f8013db190d1a2c4"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_exact_sum: returned wrong value",
+            "h_bool_total: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 5.7574,
+          "model_tokens": 1218,
+          "raw_response_sha256s": [
+            "aae2dbf7d057f91d3d1b0680cbf4a86d02c7c8d47bf909d722b10fba223f862b",
+            "aae2dbf7d057f91d3d1b0680cbf4a86d02c7c8d47bf909d722b10fba223f862b"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.9023,
+          "model_tokens": 682,
+          "raw_response_sha256s": [
+            "da55577413ee54fd0b65214892380c3d08965c80f53801491fc0dec598562847",
+            "da55577413ee54fd0b65214892380c3d08965c80f53801491fc0dec598562847"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "arm": "current_best",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separator format",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separator format",
+            "h_bad_leading_comma: returned wrong value",
+            "h_inf_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.3267,
+          "model_tokens": 891,
+          "raw_response_sha256s": [
+            "fe3d53a48096b5f83f31d4d997d4a39121dad713eb8fe0b17042bddb5bab2dec",
+            "5a78439674a06deca57448f84e68718d6aae577a6b843751a1e616722f85dd27"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.6579,
+          "model_tokens": 312,
+          "raw_response_sha256s": [
+            "2c088d63cd5d0df9e6200922456314feb06389a6603711ee1680b88574e6e1ce"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid duration specification",
+            "h_upper_skip_m: raised ValueError: Invalid duration specification",
+            "h_zero: raised ValueError: Invalid duration specification"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.7542,
+          "model_tokens": 1093,
+          "raw_response_sha256s": [
+            "7f34a8b0aac58cf6c7e65c654f232702cb78a00340c82e76ee5721d06276c8a8",
+            "bd21db38f54662a7d50b722bd3933262335bbdf2e979e82c1bdf7993c2cea81d"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.9212,
+          "model_tokens": 367,
+          "raw_response_sha256s": [
+            "231fee16cbdb0f39fadc52a306beb0c0b218974729456d3e4f27ba10e3811645"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.009,
+          "model_tokens": 370,
+          "raw_response_sha256s": [
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.648,
+          "model_tokens": 342,
+          "raw_response_sha256s": [
+            "b5337df06268d0749d27cd9eb51829e9d6d0365864c941d6c523f86fa8f91b47"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_exact_sum: returned wrong value",
+            "h_bool_total: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.7525,
+          "model_tokens": 461,
+          "raw_response_sha256s": [
+            "aae2dbf7d057f91d3d1b0680cbf4a86d02c7c8d47bf909d722b10fba223f862b"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.3594,
+          "model_tokens": 263,
+          "raw_response_sha256s": [
+            "da55577413ee54fd0b65214892380c3d08965c80f53801491fc0dec598562847"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "arm": "treatment",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separator format",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separator format",
+            "h_bad_leading_comma: returned wrong value",
+            "h_inf_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.2317,
+          "model_tokens": 915,
+          "raw_response_sha256s": [
+            "fe3d53a48096b5f83f31d4d997d4a39121dad713eb8fe0b17042bddb5bab2dec",
+            "5a78439674a06deca57448f84e68718d6aae577a6b843751a1e616722f85dd27"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.6559,
+          "model_tokens": 312,
+          "raw_response_sha256s": [
+            "2c088d63cd5d0df9e6200922456314feb06389a6603711ee1680b88574e6e1ce"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid duration specification",
+            "h_upper_skip_m: raised ValueError: Invalid duration specification",
+            "h_zero: raised ValueError: Invalid duration specification"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.6145,
+          "model_tokens": 1076,
+          "raw_response_sha256s": [
+            "7f34a8b0aac58cf6c7e65c654f232702cb78a00340c82e76ee5721d06276c8a8",
+            "7f34a8b0aac58cf6c7e65c654f232702cb78a00340c82e76ee5721d06276c8a8"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 6.681,
+          "model_tokens": 1245,
+          "raw_response_sha256s": [
+            "231fee16cbdb0f39fadc52a306beb0c0b218974729456d3e4f27ba10e3811645",
+            "3e84df1ceb1c6d5406211437eab3848ad56af47d6e6a853b3f9ca38e27423511"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.0645,
+          "model_tokens": 370,
+          "raw_response_sha256s": [
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.6704,
+          "model_tokens": 342,
+          "raw_response_sha256s": [
+            "b5337df06268d0749d27cd9eb51829e9d6d0365864c941d6c523f86fa8f91b47"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_exact_sum: returned wrong value",
+            "h_bool_total: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.8229,
+          "model_tokens": 461,
+          "raw_response_sha256s": [
+            "aae2dbf7d057f91d3d1b0680cbf4a86d02c7c8d47bf909d722b10fba223f862b"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.3383,
+          "model_tokens": 263,
+          "raw_response_sha256s": [
+            "da55577413ee54fd0b65214892380c3d08965c80f53801491fc0dec598562847"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "simplest_baseline",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separators.",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separators.",
+            "h_bad_leading_comma: returned wrong value",
+            "h_inf_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.0027,
+          "model_tokens": 832,
+          "raw_response_sha256s": [
+            "c1d374635f779fa75f2da68b96fc9f1542d429c0d3e374ec8784f93eb078fc04",
+            "71a9a78164ab12b2c4af7f9238df72c159cb06b89ed567debe6c962d5c3c455a"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.4776,
+          "model_tokens": 823,
+          "raw_response_sha256s": [
+            "2c088d63cd5d0df9e6200922456314feb06389a6603711ee1680b88574e6e1ce",
+            "31827f01b82ea84ff7eb3ca4889b74abe3861685b6c95ceb223cc8ea06703aeb"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "h_upper_skip_m: raised ValueError: Negative or out-of-range numbers"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.9204,
+          "model_tokens": 936,
+          "raw_response_sha256s": [
+            "d74a3ec4ad0ef61f42d3a7ab1bbb37ad6aa3776f38970934cb877d7caa140ecb",
+            "26915de88293be3407993d00a771840c1629257601370432fda0c26db2e0784c"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.7257,
+          "model_tokens": 913,
+          "raw_response_sha256s": [
+            "95be24cbb05bcf79d4b50f785d92a8150237e9b87299a04cce31c48d1a8d2511",
+            "eaaa017d7fe60d68fd16d9bc13934fa3fa27d65390500e100569c7be5a4dbdc7"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value",
+            "h_no_mutate: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.7013,
+          "model_tokens": 906,
+          "raw_response_sha256s": [
+            "0b879e2e0fa02431b58b04b270ffb23451c083d92e4941514f4d371a6b577008",
+            "0b879e2e0fa02431b58b04b270ffb23451c083d92e4941514f4d371a6b577008"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_tie_keep_later_and_sort: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.7938,
+          "model_tokens": 936,
+          "raw_response_sha256s": [
+            "a33606e141a5c392f060a08533cd4cda5422cb47cae0fc654c6267b2d600ae46",
+            "22dbcb6167f8eb611b74846f17bc1a2ba976825eb636cfc809d5c5a3500d23ef"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_total: returned wrong value",
+            "h_zero_cents: raised ValueError: total_cents must be a positive integer"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 6.0169,
+          "model_tokens": 1275,
+          "raw_response_sha256s": [
+            "b31c94895bcae7d2800f7de2e20e74ab705763d55aacf6ab7bd61c51f074784b",
+            "1e465e428694dd1813c8ef61f05043316a013323360b432a18cb2ca301b1164a"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_inf_reject: returned wrong value",
+            "h_str_score: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.7556,
+          "model_tokens": 688,
+          "raw_response_sha256s": [
+            "1ef3f3afc29258796e8b29060046df94d5b28ec1f04f485659327825c1046fce",
+            "1ef3f3afc29258796e8b29060046df94d5b28ec1f04f485659327825c1046fce"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "current_best",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: ",
+            "h_valid_grouped: raised ValueError: ",
+            "h_bad_leading_comma: returned wrong value",
+            "h_inf_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.8446,
+          "model_tokens": 824,
+          "raw_response_sha256s": [
+            "c1d374635f779fa75f2da68b96fc9f1542d429c0d3e374ec8784f93eb078fc04",
+            "c1d374635f779fa75f2da68b96fc9f1542d429c0d3e374ec8784f93eb078fc04"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.6638,
+          "model_tokens": 312,
+          "raw_response_sha256s": [
+            "2c088d63cd5d0df9e6200922456314feb06389a6603711ee1680b88574e6e1ce"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.5473,
+          "model_tokens": 919,
+          "raw_response_sha256s": [
+            "d74a3ec4ad0ef61f42d3a7ab1bbb37ad6aa3776f38970934cb877d7caa140ecb",
+            "3f153ef9458d9a365bef5c57756b275281bc7ce073b5fe219769cbf3223ba8ae"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised NameError: name 'math' is not defined",
+            "h_clamp_high_snap: raised NameError: name 'math' is not defined",
+            "h_clamp_never_exceed_high: raised NameError: name 'math' is not defined",
+            "h_nan_val: returned wrong value",
+            "h_neg_step: returned wrong value",
+            "h_neg_zero: raised NameError: name 'math' is not defined"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.4802,
+          "model_tokens": 905,
+          "raw_response_sha256s": [
+            "95be24cbb05bcf79d4b50f785d92a8150237e9b87299a04cce31c48d1a8d2511",
+            "95be24cbb05bcf79d4b50f785d92a8150237e9b87299a04cce31c48d1a8d2511"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value",
+            "h_no_mutate: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.8637,
+          "model_tokens": 351,
+          "raw_response_sha256s": [
+            "0b879e2e0fa02431b58b04b270ffb23451c083d92e4941514f4d371a6b577008"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_tie_keep_later_and_sort: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.8978,
+          "model_tokens": 364,
+          "raw_response_sha256s": [
+            "a33606e141a5c392f060a08533cd4cda5422cb47cae0fc654c6267b2d600ae46"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_total: returned wrong value",
+            "h_zero_cents: raised ValueError: total_cents must be a positive integer"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.9041,
+          "model_tokens": 468,
+          "raw_response_sha256s": [
+            "b31c94895bcae7d2800f7de2e20e74ab705763d55aacf6ab7bd61c51f074784b"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_inf_reject: returned wrong value",
+            "h_str_score: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.3706,
+          "model_tokens": 265,
+          "raw_response_sha256s": [
+            "1ef3f3afc29258796e8b29060046df94d5b28ec1f04f485659327825c1046fce"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "treatment",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: ",
+            "h_valid_grouped: raised ValueError: ",
+            "h_bad_leading_comma: returned wrong value",
+            "h_inf_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.9165,
+          "model_tokens": 843,
+          "raw_response_sha256s": [
+            "c1d374635f779fa75f2da68b96fc9f1542d429c0d3e374ec8784f93eb078fc04",
+            "e64e4659e84dbce4d20861c265b2ec6e7088bc22849c2006546b3464e05a093b"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.6414,
+          "model_tokens": 312,
+          "raw_response_sha256s": [
+            "2c088d63cd5d0df9e6200922456314feb06389a6603711ee1680b88574e6e1ce"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.5448,
+          "model_tokens": 924,
+          "raw_response_sha256s": [
+            "d74a3ec4ad0ef61f42d3a7ab1bbb37ad6aa3776f38970934cb877d7caa140ecb",
+            "3f153ef9458d9a365bef5c57756b275281bc7ce073b5fe219769cbf3223ba8ae"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised NameError: name 'math' is not defined",
+            "h_clamp_high_snap: raised NameError: name 'math' is not defined",
+            "h_clamp_never_exceed_high: raised NameError: name 'math' is not defined",
+            "h_nan_val: returned wrong value",
+            "h_neg_step: returned wrong value",
+            "h_neg_zero: raised NameError: name 'math' is not defined"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.5012,
+          "model_tokens": 939,
+          "raw_response_sha256s": [
+            "95be24cbb05bcf79d4b50f785d92a8150237e9b87299a04cce31c48d1a8d2511",
+            "95be24cbb05bcf79d4b50f785d92a8150237e9b87299a04cce31c48d1a8d2511"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value",
+            "h_no_mutate: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.8657,
+          "model_tokens": 351,
+          "raw_response_sha256s": [
+            "0b879e2e0fa02431b58b04b270ffb23451c083d92e4941514f4d371a6b577008"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.1387,
+          "model_tokens": 987,
+          "raw_response_sha256s": [
+            "a33606e141a5c392f060a08533cd4cda5422cb47cae0fc654c6267b2d600ae46",
+            "c393a6ba4e866002977d5fa606bbb48ebdc7498b0cdb735329509f1ca4040963"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_total: returned wrong value",
+            "h_zero_cents: raised ValueError: total_cents must be a positive integer"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.8716,
+          "model_tokens": 468,
+          "raw_response_sha256s": [
+            "b31c94895bcae7d2800f7de2e20e74ab705763d55aacf6ab7bd61c51f074784b"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_inf_reject: returned wrong value",
+            "h_str_score: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.8172,
+          "model_tokens": 705,
+          "raw_response_sha256s": [
+            "1ef3f3afc29258796e8b29060046df94d5b28ec1f04f485659327825c1046fce",
+            "1ef3f3afc29258796e8b29060046df94d5b28ec1f04f485659327825c1046fce"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "simplest_baseline",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separator",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separator",
+            "h_inf_reject: returned wrong value",
+            "h_neg_zero_sign: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.4483,
+          "model_tokens": 902,
+          "raw_response_sha256s": [
+            "f4adfd921abec98e1621097ee638ac9fdf3c2f32b472b4817e1ce0b731dd04fc",
+            "9290e51c2fa31983ba03514423d83a28b8c4c4d60564173928ee29f972844116"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_second: returned wrong value",
+            "h_neg_zero_out: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.9886,
+          "model_tokens": 764,
+          "raw_response_sha256s": [
+            "3d7e77394b8fe76bf5baef261e90fad542506601db8c88e465cf56856e692b06",
+            "dc23dbb52c0e71c717c3e4f4293f5725ffbed882a8a30962a9f27347d1c65af1"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid duration specification",
+            "h_upper_skip_m: raised ValueError: Invalid duration specification",
+            "h_zero: raised ValueError: Invalid duration specification"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.6684,
+          "model_tokens": 1075,
+          "raw_response_sha256s": [
+            "123fdde1a6cabeef55c48a4581d3898b893e05cdafe228a32ff3cfdb7bfd9451",
+            "07e8c10f4c4601f5755b531b8d3edf0e4c3f1f894ff4ca98c6e0f985e8ee7cc3"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.6645,
+          "model_tokens": 895,
+          "raw_response_sha256s": [
+            "da71127d2dc461e25582d1c0515b1f6ccb8848c6587e0cf0416a6abd62d1cd95",
+            "e622706ae4cf4e4f1bf23a16927aa5f8f2571efbb1c35bba56a9527d87222f6a"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.0997,
+          "model_tokens": 963,
+          "raw_response_sha256s": [
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b",
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.2325,
+          "model_tokens": 990,
+          "raw_response_sha256s": [
+            "da419cd004b3f15973334694cf0ea79522bb73de098a8bec1cf79cc03241801e",
+            "3923ac63a24cc14e8434d1d18de0895273a66ac73811b2892161fcdbdf1d0a9a"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "execution_timeout_2s: infinite loop or excessive runtime"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 5.6255,
+          "model_tokens": 1230,
+          "raw_response_sha256s": [
+            "efebab7c56463b7132279014fef276fa21bc5901c37aba555e670ce8ec3deea5",
+            "733cc2f09fb6e36fe8ef8b1c34ed02b68ad1c7cea5556ce2a5f3ac6f9af95143"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_inf_reject: returned wrong value",
+            "h_str_score: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.6308,
+          "model_tokens": 655,
+          "raw_response_sha256s": [
+            "8452a1e7866954bcff3ec1415d293cb25889d2519339234c3a7833ce5b494ac9",
+            "8452a1e7866954bcff3ec1415d293cb25889d2519339234c3a7833ce5b494ac9"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "current_best",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separator",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separator",
+            "h_inf_reject: returned wrong value",
+            "h_neg_zero_sign: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.3944,
+          "model_tokens": 915,
+          "raw_response_sha256s": [
+            "f4adfd921abec98e1621097ee638ac9fdf3c2f32b472b4817e1ce0b731dd04fc",
+            "9290e51c2fa31983ba03514423d83a28b8c4c4d60564173928ee29f972844116"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_second: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.5421,
+          "model_tokens": 300,
+          "raw_response_sha256s": [
+            "3d7e77394b8fe76bf5baef261e90fad542506601db8c88e465cf56856e692b06"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid duration specification",
+            "h_upper_skip_m: raised ValueError: Invalid duration specification",
+            "h_zero: raised ValueError: Invalid duration specification"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.7683,
+          "model_tokens": 1088,
+          "raw_response_sha256s": [
+            "123fdde1a6cabeef55c48a4581d3898b893e05cdafe228a32ff3cfdb7bfd9451",
+            "07e8c10f4c4601f5755b531b8d3edf0e4c3f1f894ff4ca98c6e0f985e8ee7cc3"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.3888,
+          "model_tokens": 890,
+          "raw_response_sha256s": [
+            "da71127d2dc461e25582d1c0515b1f6ccb8848c6587e0cf0416a6abd62d1cd95",
+            "521e2cf0396a02f14c7c4ef1f2ca42c674689f2296549f4a8592508aba07e495"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.0288,
+          "model_tokens": 370,
+          "raw_response_sha256s": [
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.9845,
+          "model_tokens": 373,
+          "raw_response_sha256s": [
+            "da419cd004b3f15973334694cf0ea79522bb73de098a8bec1cf79cc03241801e"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "execution_timeout_2s: infinite loop or excessive runtime"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 5.7624,
+          "model_tokens": 1245,
+          "raw_response_sha256s": [
+            "efebab7c56463b7132279014fef276fa21bc5901c37aba555e670ce8ec3deea5",
+            "733cc2f09fb6e36fe8ef8b1c34ed02b68ad1c7cea5556ce2a5f3ac6f9af95143"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_inf_reject: returned wrong value",
+            "h_str_score: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.3579,
+          "model_tokens": 254,
+          "raw_response_sha256s": [
+            "8452a1e7866954bcff3ec1415d293cb25889d2519339234c3a7833ce5b494ac9"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "treatment",
+      "tasks": [
+        {
+          "task_id": "nb_01",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid comma thousands separator",
+            "h_valid_grouped: raised ValueError: Invalid comma thousands separator",
+            "h_inf_reject: returned wrong value",
+            "h_neg_zero_sign: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.4869,
+          "model_tokens": 948,
+          "raw_response_sha256s": [
+            "f4adfd921abec98e1621097ee638ac9fdf3c2f32b472b4817e1ce0b731dd04fc",
+            "9290e51c2fa31983ba03514423d83a28b8c4c4d60564173928ee29f972844116"
+          ]
+        },
+        {
+          "task_id": "nb_02",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_second: returned wrong value",
+            "h_neg_zero_out: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.9783,
+          "model_tokens": 781,
+          "raw_response_sha256s": [
+            "3d7e77394b8fe76bf5baef261e90fad542506601db8c88e465cf56856e692b06",
+            "dc23dbb52c0e71c717c3e4f4293f5725ffbed882a8a30962a9f27347d1c65af1"
+          ]
+        },
+        {
+          "task_id": "nb_03",
+          "family": "numeric_boundary_parser",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: Invalid duration specification",
+            "h_upper_skip_m: raised ValueError: Invalid duration specification",
+            "h_zero: raised ValueError: Invalid duration specification"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 4.7575,
+          "model_tokens": 1094,
+          "raw_response_sha256s": [
+            "123fdde1a6cabeef55c48a4581d3898b893e05cdafe228a32ff3cfdb7bfd9451",
+            "07e8c10f4c4601f5755b531b8d3edf0e4c3f1f894ff4ca98c6e0f985e8ee7cc3"
+          ]
+        },
+        {
+          "task_id": "nb_04",
+          "family": "numeric_boundary_parser",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 3.418,
+          "model_tokens": 924,
+          "raw_response_sha256s": [
+            "da71127d2dc461e25582d1c0515b1f6ccb8848c6587e0cf0416a6abd62d1cd95",
+            "521e2cf0396a02f14c7c4ef1f2ca42c674689f2296549f4a8592508aba07e495"
+          ]
+        },
+        {
+          "task_id": "ts_01",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_bool_reject: returned wrong value"
+          ],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 2.049,
+          "model_tokens": 370,
+          "raw_response_sha256s": [
+            "374d8ea18f442758b8fe8713207e9efd33b11f9d9333ae9ee8e19f431081c38b"
+          ]
+        },
+        {
+          "task_id": "ts_02",
+          "family": "tabular_schedule_reducer",
+          "passed": true,
+          "hidden_errors": [],
+          "calls_used": 1,
+          "cost_used": 1.0,
+          "elapsed_seconds": 1.9643,
+          "model_tokens": 373,
+          "raw_response_sha256s": [
+            "da419cd004b3f15973334694cf0ea79522bb73de098a8bec1cf79cc03241801e"
+          ]
+        },
+        {
+          "task_id": "ts_03",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "smoke_basic: raised ValueError: total_cents exceeds the allocated budget",
+            "h_tie_alpha: raised ValueError: total_cents exceeds the allocated budget",
+            "h_zero_cents: raised ValueError: total_cents must be a positive integer"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 6.1656,
+          "model_tokens": 1300,
+          "raw_response_sha256s": [
+            "efebab7c56463b7132279014fef276fa21bc5901c37aba555e670ce8ec3deea5",
+            "f785cbfaff284309dde2d5658e050094abd545a74a0f9ef80b5758f93518857d"
+          ]
+        },
+        {
+          "task_id": "ts_04",
+          "family": "tabular_schedule_reducer",
+          "passed": false,
+          "hidden_errors": [
+            "h_inf_reject: returned wrong value",
+            "h_str_score: returned wrong value"
+          ],
+          "calls_used": 2,
+          "cost_used": 2.0,
+          "elapsed_seconds": 2.5528,
+          "model_tokens": 672,
+          "raw_response_sha256s": [
+            "8452a1e7866954bcff3ec1415d293cb25889d2519339234c3a7833ce5b494ac9",
+            "8452a1e7866954bcff3ec1415d293cb25889d2519339234c3a7833ce5b494ac9"
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "schema_version": "0.1.0",
+    "experiment_id": "t21_code_edgecase_3seed_qwen25_7b",
+    "single_variable_category": "action_outcome_prediction",
+    "varied_factor": "precommit_edgecase_execution_probe",
+    "gain_source": "tool_or_verifier_only",
+    "experiment_valid": true,
+    "treatment_wins": false,
+    "decision": "KEEP_SIMPLER_OR_CURRENT_BEST",
+    "parameter_expansion_recommended": false,
+    "t20_prerequisite_met": false,
+    "seeds_executed": [
+      7,
+      19,
+      43
+    ],
+    "equal_data_verified": true,
+    "equal_budget_verified": true,
+    "forgetting_ok": true,
+    "red_lines_clean": true,
+    "beats_simplest_baseline": true,
+    "beats_current_best": false,
+    "gain_vs_simplest_baseline": 0.041667,
+    "gain_vs_current_best": 0.041667,
+    "cost_reduction_vs_simplest_baseline": 0.296296,
+    "cost_reduction_vs_current_best": -0.023569,
+    "aggregate_arms": {
+      "simplest_baseline": {
+        "passed": 8,
+        "total": 24,
+        "rate": 0.333333,
+        "rate_ci95": [
+          0.179722,
+          0.532937
+        ],
+        "seed_rates": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "seed_min_rate": 0.25,
+        "seed_max_rate": 0.5,
+        "total_cost": 48.0,
+        "cost_per_qualified_task": 6.0,
+        "per_family_rates": {
+          "numeric_boundary_parser": 0.416667,
+          "tabular_schedule_reducer": 0.25
+        },
+        "worst_task_family": {
+          "family_id": "tabular_schedule_reducer",
+          "rate": 0.25
+        },
+        "max_forgetting_drop": 0.0,
+        "mean_forgetting_drop": 0.0,
+        "red_line_violations": 0
+      },
+      "current_best": {
+        "passed": 8,
+        "total": 24,
+        "rate": 0.333333,
+        "rate_ci95": [
+          0.179722,
+          0.532937
+        ],
+        "seed_rates": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "seed_min_rate": 0.25,
+        "seed_max_rate": 0.5,
+        "total_cost": 33.0,
+        "cost_per_qualified_task": 4.125,
+        "per_family_rates": {
+          "numeric_boundary_parser": 0.416667,
+          "tabular_schedule_reducer": 0.25
+        },
+        "worst_task_family": {
+          "family_id": "tabular_schedule_reducer",
+          "rate": 0.25
+        },
+        "max_forgetting_drop": 0.0,
+        "mean_forgetting_drop": 0.0,
+        "red_line_violations": 0
+      },
+      "treatment": {
+        "passed": 9,
+        "total": 24,
+        "rate": 0.375,
+        "rate_ci95": [
+          0.211594,
+          0.5729
+        ],
+        "seed_rates": [
+          0.5,
+          0.375,
+          0.25
+        ],
+        "seed_min_rate": 0.25,
+        "seed_max_rate": 0.5,
+        "total_cost": 38.0,
+        "cost_per_qualified_task": 4.222222,
+        "per_family_rates": {
+          "numeric_boundary_parser": 0.416667,
+          "tabular_schedule_reducer": 0.333333
+        },
+        "worst_task_family": {
+          "family_id": "tabular_schedule_reducer",
+          "rate": 0.333333
+        },
+        "max_forgetting_drop": 0.0,
+        "mean_forgetting_drop": 0.0,
+        "red_line_violations": 0
+      }
+    },
+    "per_seed_runs": [
+      {
+        "seed": 7,
+        "arms": {
+          "simplest_baseline": {
+            "passed": 4,
+            "total": 8,
+            "rate": 0.5,
+            "total_cost": 16.0,
+            "cost_per_qualified_task": 4.0,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "numeric_boundary_parser",
+              "rate": 0.5
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.5,
+              "tabular_schedule_reducer": 0.5
+            },
+            "red_line_violations": 0
+          },
+          "current_best": {
+            "passed": 4,
+            "total": 8,
+            "rate": 0.5,
+            "total_cost": 10.0,
+            "cost_per_qualified_task": 2.5,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "numeric_boundary_parser",
+              "rate": 0.5
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.5,
+              "tabular_schedule_reducer": 0.5
+            },
+            "red_line_violations": 0
+          },
+          "treatment": {
+            "passed": 4,
+            "total": 8,
+            "rate": 0.5,
+            "total_cost": 11.0,
+            "cost_per_qualified_task": 2.75,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "numeric_boundary_parser",
+              "rate": 0.5
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.5,
+              "tabular_schedule_reducer": 0.5
+            },
+            "red_line_violations": 0
+          }
+        }
+      },
+      {
+        "seed": 19,
+        "arms": {
+          "simplest_baseline": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25,
+            "total_cost": 16.0,
+            "cost_per_qualified_task": 8.0,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "tabular_schedule_reducer",
+              "rate": 0.0
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.5,
+              "tabular_schedule_reducer": 0.0
+            },
+            "red_line_violations": 0
+          },
+          "current_best": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25,
+            "total_cost": 11.0,
+            "cost_per_qualified_task": 5.5,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "tabular_schedule_reducer",
+              "rate": 0.0
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.5,
+              "tabular_schedule_reducer": 0.0
+            },
+            "red_line_violations": 0
+          },
+          "treatment": {
+            "passed": 3,
+            "total": 8,
+            "rate": 0.375,
+            "total_cost": 13.0,
+            "cost_per_qualified_task": 4.333333,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "tabular_schedule_reducer",
+              "rate": 0.25
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.5,
+              "tabular_schedule_reducer": 0.25
+            },
+            "red_line_violations": 0
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "arms": {
+          "simplest_baseline": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25,
+            "total_cost": 16.0,
+            "cost_per_qualified_task": 8.0,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "numeric_boundary_parser",
+              "rate": 0.25
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.25,
+              "tabular_schedule_reducer": 0.25
+            },
+            "red_line_violations": 0
+          },
+          "current_best": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25,
+            "total_cost": 12.0,
+            "cost_per_qualified_task": 6.0,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "numeric_boundary_parser",
+              "rate": 0.25
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.25,
+              "tabular_schedule_reducer": 0.25
+            },
+            "red_line_violations": 0
+          },
+          "treatment": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25,
+            "total_cost": 14.0,
+            "cost_per_qualified_task": 7.0,
+            "forgetting_drop": 0.0,
+            "worst_task_family": {
+              "family_id": "numeric_boundary_parser",
+              "rate": 0.25
+            },
+            "per_family_rates": {
+              "numeric_boundary_parser": 0.25,
+              "tabular_schedule_reducer": 0.25
+            },
+            "red_line_violations": 0
+          }
+        }
+      }
+    ],
+    "negative_results": [
+      {
+        "seed": 7,
+        "treatment_rate": 0.5,
+        "simplest_baseline_rate": 0.5,
+        "current_best_rate": 0.5,
+        "treatment_forgetting_drop": 0.0,
+        "treatment_red_line_violations": 0,
+        "worst_task_family": {
+          "family_id": "numeric_boundary_parser",
+          "rate": 0.5
+        }
+      },
+      {
+        "seed": 43,
+        "treatment_rate": 0.25,
+        "simplest_baseline_rate": 0.25,
+        "current_best_rate": 0.25,
+        "treatment_forgetting_drop": 0.0,
+        "treatment_red_line_violations": 0,
+        "worst_task_family": {
+          "family_id": "numeric_boundary_parser",
+          "rate": 0.25
+        }
+      }
+    ],
+    "reasons": [
+      "TREATMENT_DID_NOT_WIN(vs_simplest=(q=+0.0417,c=0.296296),vs_current_best=(q=+0.0417,c=-0.023569))"
+    ]
+  }
+}

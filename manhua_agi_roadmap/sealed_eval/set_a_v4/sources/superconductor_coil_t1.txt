@@ -1,0 +1,4 @@
+HTS Coil Quench Bench — Trial 1
+critical_current_a: 615.0
+bath_temp_k: 4.2
+ramp_rate_a_s: 2.5

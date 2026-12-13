@@ -1,0 +1,9 @@
+{
+  "env": "staging",
+  "queue_policy": {
+    "max_inflight": 64,
+    "batch_timeout_s": 0.5,
+    "retry_backoff_s": 1.5,
+    "priority_mode": "fifo"
+  }
+}

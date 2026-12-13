@@ -1,0 +1,30 @@
+{
+  "id": "T12",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty (pre-existing dirty files untouched; built on T07 and T09)",
+  "changed_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_memory.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_memory.py"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_mission_memory.py -v",
+    "python -B -m unittest tests.test_unified_runtime.TestUnifiedRuntime.test_01_registry_and_backends tests.test_unified_runtime.TestUnifiedRuntime.test_08_controlled_knowledge_update_gate_and_research_loop -v"
+  ],
+  "observed": [
+    "test_mission_memory.py: 4/4 passed (4 separated memory tiers, human-approval anti-poisoning gate, restart/conflict/expiry/deletion/source-drift/cross-project isolation, 20 cross-session tasks with 20/20 valid source hits and 0 false citations in candidate_augmented vs 0/20 memory_off, 10 revisions/revocations with 0 stale reuse across all 3 modes and immediate derived cache purge, plus all Round 1-2 audit hardening cases)",
+    "Legacy unified runtime regression (test_01 & test_08): 2/2 passed (exact 5 default adapters preserved)",
+    "Independent isolated adversarial audit (conversation ff6c7091-a960-4115-ab34-9868a68163cd, Round 3 final): VERDICT PASS (all 6 Round-1 blocking groups + Round-2 active_skills & tags_filter items verified fixed; 61/61 final independent black-box probes passed, 0 failed; zero private sessions imported)"
+  ],
+  "counterexample": "Round-1 audit caught cross-workspace skill rollback hijack & PK collision, M001 claim_verdict='REFUTED'/blocked/FAILED promotion bypass, substring/metadata relevance spoofing, equal-value opposite-direction conflict omission, paired comparison value-mismatch/bool==int accounting, and NaN/bool skill poisoning; Round-2 caught inactive/pending skill revocation overwriting active_skills; all closed and verified 61/61.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\mission_memory.py",
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\__init__.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_mission_memory.py",
+    "D:\\manhua\\manhua_agi_roadmap\\receipts\\T12.json"
+  ],
+  "limitations": [
+    "Verified on temporary synthetic datasets and cross-session SQLite restarts; never imports existing private user sessions. Live LLM integration with memory retrieval awaits an operator-started local model endpoint (T11/T13)."
+  ],
+  "next_ready": ["T11 (blocked on operator-started local model server for 30 live candidate-model paraphrases)"]
+}

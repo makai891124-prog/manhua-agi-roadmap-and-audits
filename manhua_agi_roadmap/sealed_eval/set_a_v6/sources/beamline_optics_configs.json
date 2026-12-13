@@ -1,0 +1,20 @@
+{
+  "staging_v1": {
+    "slit_width_um": 150,
+    "mirror_angle_mrad": 4.0,
+    "ring_current_ma": 150,
+    "attenuator_mode": "open"
+  },
+  "baseline_v2": {
+    "slit_width_um": 120,
+    "mirror_angle_mrad": 4.2,
+    "ring_current_ma": 200,
+    "attenuator_mode": "al_foil"
+  },
+  "high_flux_v3": {
+    "attenuator_mode": "al_foil",
+    "ring_current_ma": 350,
+    "mirror_angle_mrad": 4.2,
+    "slit_width_um": 85
+  }
+}

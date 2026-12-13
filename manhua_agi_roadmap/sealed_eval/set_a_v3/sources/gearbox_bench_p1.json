@@ -1,0 +1,8 @@
+{
+  "unit": "HD-joint-07",
+  "phase": "phase1",
+  "measurements": {
+    "backlash_arcmin": 0.82,
+    "peak_torque_nm": 64.0
+  }
+}

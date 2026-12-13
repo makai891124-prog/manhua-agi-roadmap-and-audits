@@ -1,0 +1,6 @@
+car_id,axle_load_t,brake_bar,route_code
+CAR-401,22.4,5.0,R-N1
+CAR-402,19.8,4.9,R-N1
+CAR-403,24.1,5.1,R-E3
+CAR-404,21.0,5.0,R-W2
+CAR-405,23.6,5.2,R-E3

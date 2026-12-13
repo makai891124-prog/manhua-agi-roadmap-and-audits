@@ -1,0 +1,753 @@
+% !TEX program = xelatex
+% ==============================================================================
+% d:\manhua 本地项目全景说明与零信任交叉验证报告 (TeX / PDF 精美排版版)
+% 编译方式: tectonic -X compile manhua_projects_overview_report.tex
+%          或 xelatex manhua_projects_overview_report.tex (运行两遍以生成目录与总页数)
+% ==============================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% --- 字体与中文排版 (Windows DirectWrite + xeCJK) ---
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18]{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{FangSong}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=0.86]{Consolas}
+\xeCJKsetup{CJKecglue={\hskip 0.18em plus 0.08em minus 0.05em}}
+
+% --- 页面布局与可读性微调 ---
+\usepackage{geometry}
+\geometry{left=2.05cm, right=2.05cm, top=2.25cm, bottom=2.25cm, headheight=16pt, headsep=14pt}
+\linespread{1.36}
+\setlength{\parskip}{0.46em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+% --- 数学、表格、图形与版式宏包 ---
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,colorlinks=true,
+            linkcolor=Navy,citecolor=Teal,urlcolor=Cyan,
+            plainpages=false,pdfpagelabels,hypertexnames=false]{hyperref}
+
+% --- 中文本地化标题名称 ---
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\lstlistingname}{代码清单}
+
+% --- 杂志级配色方案 (与 6 张高清配图完全统一) ---
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0D7377}
+\definecolor{Cyan}{HTML}{0891B2}
+\definecolor{Emerald}{HTML}{15803D}
+\definecolor{Amber}{HTML}{B45309}
+\definecolor{Gold}{HTML}{D97706}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{Coral}{HTML}{DC2626}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftMint}{HTML}{ECFDF5}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{LineGray}{HTML}{CBD5E1}
+
+\color{Ink}
+
+% --- 图表标题风格 ---
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=Navy},
+  textfont={color=Slate},
+  skip=7pt,
+  justification=centering
+}
+
+% --- 列表间距优化 ---
+\setlist[itemize]{leftmargin=1.4em, itemsep=2.5pt, topsep=3pt, parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2.5pt, topsep=3pt, parsep=1pt}
+
+% --- 表格行高与自适应列型 ---
+\renewcommand{\arraystretch}{1.28}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% --- 页眉页脚 ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}\textbf{d:\textbackslash manhua} 项目全景说明与实证审计报告}
+\fancyhead[R]{\small\color{Teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{Slate}实测环境：Windows x86\_64 \textbar{} RTX 4070 Ti SUPER \textbar{} 2026-12-04}
+\fancyfoot[R]{\footnotesize\color{Navy}\textbf{第 \thepage{} 页 / 共 \pageref{LastPage} 页}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{LineGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{LineGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- 章节标题美化 ---
+\titleformat{\section}
+  {\Large\bfseries\color{Navy}}
+  {\colorbox{Navy}{\makebox[1.6em]{\color{white}\thesection}}}
+  {0.6em}
+  {}
+  [\vspace{-0.2em}\color{Teal}\titlerule]
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{Teal}}
+  {\thesubsection}
+  {0.55em}
+  {}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{Navy}}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% --- 语义化信息卡片 (tcolorbox) ---
+\newtcolorbox{summarybox}[1][核心要点]{
+  enhanced, breakable,
+  colback=SoftBlue, colframe=Navy,
+  boxrule=0.6pt, leftrule=3.5pt, arc=3pt,
+  left=9pt, right=9pt, top=7pt, bottom=7pt,
+  title={\textbf{#1}}, coltitle=white, colbacktitle=Navy,
+  fonttitle=\small\bfseries, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={arc=2pt, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  top=11pt
+}
+
+\newtcolorbox{highlightbox}[1][实证亮点]{
+  enhanced, breakable,
+  colback=SoftMint, colframe=Teal,
+  boxrule=0.6pt, leftrule=3.5pt, arc=3pt,
+  left=9pt, right=9pt, top=7pt, bottom=7pt,
+  title={\textbf{#1}}, coltitle=white, colbacktitle=Teal,
+  fonttitle=\small\bfseries, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={arc=2pt, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  top=11pt
+}
+
+\newtcolorbox{warningbox}[1][边界与局限]{
+  enhanced, breakable,
+  colback=SoftAmber, colframe=Gold,
+  boxrule=0.6pt, leftrule=3.5pt, arc=3pt,
+  left=9pt, right=9pt, top=7pt, bottom=7pt,
+  title={\textbf{#1}}, coltitle=white, colbacktitle=Amber,
+  fonttitle=\small\bfseries, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={arc=2pt, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  top=11pt
+}
+
+\newtcolorbox{forensicbox}[1][零信任取证结论]{
+  enhanced, breakable,
+  colback=SoftRed, colframe=Crimson,
+  boxrule=0.6pt, leftrule=3.5pt, arc=3pt,
+  left=9pt, right=9pt, top=7pt, bottom=7pt,
+  title={\textbf{#1}}, coltitle=white, colbacktitle=Crimson,
+  fonttitle=\small\bfseries, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={arc=2pt, boxrule=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt},
+  top=11pt, before upper={\sloppy}
+}
+
+% --- 内联评级徽章 ---
+\newcommand{\pill}[2]{%
+  \tcbox[on line, arc=2.5pt, boxrule=0pt, colback=#1, coltext=white,
+         left=3.5pt, right=3.5pt, top=1pt, bottom=1pt, boxsep=0pt]{\footnotesize\bfseries #2}%
+}
+\newcommand{\gradeA}{\pill{Emerald}{A}}
+\newcommand{\gradeAminus}{\pill{Teal}{A-}}
+\newcommand{\gradeBplus}{\pill{Teal}{B+}}
+\newcommand{\gradeB}{\pill{Cyan}{B}}
+\newcommand{\gradeBminus}{\pill{Gold}{B-}}
+\newcommand{\gradeC}{\pill{Amber}{C}}
+\newcommand{\gradeCminus}{\pill{Coral}{C-}}
+\newcommand{\gradeAsset}{\pill{Navy}{资产}}
+
+% --- 代码与命令块样式 ---
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{Ink},
+  backgroundcolor=\color{SoftBg},
+  frame=leftline,
+  framerule=2.5pt,
+  rulecolor=\color{Teal},
+  framesep=6pt,
+  xleftmargin=6pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  columns=flexible,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+% --- 便捷等宽代码内联命令 ---
+\newcommand{\code}[1]{\texttt{\small\color{Navy}#1}}
+
+% ==============================================================================
+\begin{document}
+
+% ==============================================================================
+% 封面页 (Editorial Monograph Cover)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+% 顶部深蓝几何横幅 (完整包裹标题、副标题与三栏元数据)
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[Navy] (current page.north west) rectangle ([yshift=-9.95cm]current page.north east);
+  \fill[Teal] ([yshift=-9.95cm]current page.north west) rectangle ([yshift=-10.20cm]current page.north east);
+  \fill[white, opacity=0.06] ([xshift=14cm, yshift=-1.4cm]current page.north west) circle (4.6cm);
+  \fill[Cyan, opacity=0.10] ([xshift=17.5cm, yshift=-7.2cm]current page.north west) circle (3.2cm);
+\end{tikzpicture}
+
+\vspace*{0.15cm}
+{\color{Cyan!40!white}\small\bfseries\sffamily COMPREHENSIVE TECHNICAL GUIDE \& ZERO-TRUST FORENSIC AUDIT REPORT}
+
+\vspace{0.42cm}
+{\color{white}\fontsize{23}{30}\selectfont\bfseries \texttt{d:\textbackslash manhua} 本地项目全景说明\\与交叉验证深度审计报告}
+
+\vspace{0.42cm}
+{\color{LineGray}\normalsize 覆盖 \textbf{DAS-AGI}（v0.1--v1.3 工作区）、\textbf{H2Q-Transformer}、\textbf{hyperssm\_massive\_qsim}\\以及本地 7B 多模型权重群与 WikiText-103 语料库}
+
+\vspace{0.58cm}
+\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{\hspace{1.2cm}}l@{}}
+  {\color{Cyan!45!white}\footnotesize\bfseries 核验基准时间} &
+  {\color{Cyan!45!white}\footnotesize\bfseries 实机测试平台} &
+  {\color{Cyan!45!white}\footnotesize\bfseries 审计方法论} \\
+  {\color{white}\small 2026-12-04 06:10 (UTC+8)} &
+  {\color{white}\small Windows x86\_64 \textbar{} RTX 4070 Ti SUPER} &
+  {\color{white}\small 源码逐行审阅 + 实机复现 + 对抗探针}
+\end{tabular}
+
+\vspace{1.35cm}
+
+% 四格关键指标仪表盘
+\noindent
+\begin{minipage}[t]{0.235\textwidth}
+\begin{tcolorbox}[enhanced, colback=SoftMint, colframe=Emerald, boxrule=0.8pt, arc=4pt,
+                  left=5pt, right=5pt, top=6pt, bottom=6pt, halign=center]
+  {\fontsize{19}{22}\selectfont\bfseries\color{Emerald} 131+7}\\[2pt]
+  {\footnotesize\bfseries\color{Navy} Lean 4.36 定理}\\[1pt]
+  {\scriptsize\color{Slate} \texttt{sorryAx = 0}，两层显式分级}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+\begin{tcolorbox}[enhanced, colback=SoftBlue, colframe=Navy, boxrule=0.8pt, arc=4pt,
+                  left=5pt, right=5pt, top=6pt, bottom=6pt, halign=center]
+  {\fontsize{19}{22}\selectfont\bfseries\color{Navy} 218+}\\[2pt]
+  {\footnotesize\bfseries\color{Navy} 实机全绿测试项}\\[1pt]
+  {\scriptsize\color{Slate} Py 131 + Rust 47 + CLI 40}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+\begin{tcolorbox}[enhanced, colback=SoftAmber, colframe=Gold, boxrule=0.8pt, arc=4pt,
+                  left=5pt, right=5pt, top=6pt, bottom=6pt, halign=center]
+  {\fontsize{19}{22}\selectfont\bfseries\color{Amber} 12}\\[2pt]
+  {\footnotesize\bfseries\color{Navy} 全量审计子系统}\\[1pt]
+  {\scriptsize\color{Slate} 含 M4 底层与三贤议会}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+\begin{tcolorbox}[enhanced, colback=SoftRed, colframe=Crimson, boxrule=0.8pt, arc=4pt,
+                  left=5pt, right=5pt, top=6pt, bottom=6pt, halign=center]
+  {\fontsize{19}{22}\selectfont\bfseries\color{Crimson} v1.3}\\[2pt]
+  {\footnotesize\bfseries\color{Navy} 实时整改核验}\\[1pt]
+  {\scriptsize\color{Slate} 18 处跨仓补丁 + 新检残留}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.55cm}
+
+\begin{summarybox}[报告导读与核心结论摘要]
+\small\linespread{1.28}\selectfont
+本报告面向技术研究者与工程评审者，对本地目录 \code{d:\textbackslash manhua} 下的\textbf{全部 3 大代码仓库、12 个功能子系统、本地 3$\times$7B 量化模型权重、v1.3 实训 LoRA/FastWeight 权重以及 WikiText 语料库}进行了全景架构梳理与零信任交叉验证：
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+  \item \textbf{真实高价值底座（A / A- 级）}：\code{DAS-AGI/rust}（47/47 测试 + 40/40 CLI）、\code{hyperworld} + CUDA \code{sm\_89}（131/131 Python 单测）、\code{hyperworld\_lean} 第一层 103+7 条核心代数/量子/数论定理，以及 \code{qsystem} v0.8 六大门控（1,024Q $SO(2n)$ 极分解重置降漂移 33,363$\times$、40-bit Fan-Factory 16/16 素证）均为经本机实证可复现的高可信工程资产。
+  \item \textbf{重要时间线进展（HEAD $\rightarrow$ v1.3 工作区实时整改）}：在 \code{DAS-AGI} 提交 \code{e6ddc6a}（v1.2 三贤议会）之后，当前工作区已实施大规模 v1.3 安全与数学止血修复——包括 \code{X-HyperWorld-Token} 鉴权、KV 逐出精准守恒（$260+764=1024$）、\code{clifford.py} 三明治夹积修复（误差 $1.0 \rightarrow 0.0$）、AST 子进程沙盒、28 层 CUDA QLoRA 实训（77.05 MB \code{safetensors}），以及 \code{H2Q-Transformer} 的 \code{.transpose(1,2)} / UTF-8 修复与 \code{hyperssm\_massive\_qsim} 的 $R_{xx}(\pi/2)$ 真光锥修复。
+  \item \textbf{新检出的零信任残留风险（P1/P2）}：实测仍发现 5 项缺口——\code{audit\_remediation.json} 标称 $\le 10$ 的快权重范数实测为 \textbf{16.61}；28 层 QLoRA 仅用 21 条样本训 5 轮在第 3 轮后出现验证集反弹与实体回忆畸变；\code{hyperssm} 磁盘 JSON 停留在补丁前旧版；\code{H2Q-Transformer} 仍存 $T=256$ 崩溃、实测满秩 384 与 $r/\|\cdot\|$ 门控退化；且上述 18 处跨仓补丁均尚未提交至 Git。
+\end{itemize}
+\end{summarybox}
+
+\vfill
+\begin{center}
+\color{LineGray}\rule{0.92\textwidth}{0.6pt}\\[4pt]
+{\footnotesize\color{Slate} 本报告所有数据均来源于本机实时执行的测试输出、源码逐行审查与原始 JSON 日志；所有原始代码仓库保持只读未改。}
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% 目录与阅读导航
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{2}
+
+\begin{tcolorbox}[enhanced, colback=SoftBg, colframe=LineGray, boxrule=0.7pt, arc=4pt,
+                  left=12pt, right=12pt, top=10pt, bottom=10pt]
+\tableofcontents
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=Teal, boxrule=0.6pt, leftrule=3.5pt, arc=3pt,
+                  left=10pt, right=10pt, top=8pt, bottom=8pt]
+\textbf{\color{Teal}按角色快速阅读导航}
+\begin{itemize}
+  \item \textbf{想快速了解整个目录里有哪些项目、各自做什么}：直接阅读第 1 章（全景图 1 与 12 项总表）与第 7 章（数据与权重资产清单）。
+  \item \textbf{想评估哪些核心算法与代码最扎实、可直接复用}：重点阅读第 2 章（\code{hyperworld}、纯 Rust、Lean 4 两层解剖）与第 3 章（\code{qsystem} v0.8 六大门控与 v1.2 三贤议会）。
+  \item \textbf{想核查 Apple Silicon M4 底层与独立实验原型}：查阅第 4 章（\code{btec}/\code{dasmind}/\code{native}）与第 5 章（\code{H2Q-Transformer}、\code{hyperssm\_massive\_qsim}）。
+  \item \textbf{想验收最新 v1.3 整改是否真正到位、还有哪些漏洞}：重点阅读第 6 章（图 5 现场对抗取证）与第 8 章（分级整改路线图）。
+\end{itemize}
+\end{tcolorbox}
+
+\clearpage
+
+% ==============================================================================
+% 第 1 章：全局概览与项目全景架构
+% ==============================================================================
+\section{全局概览与项目全景架构}
+
+本地目录 \code{d:\textbackslash manhua} 并非单一项目的松散堆积，而是围绕\textbf{“非交换代数（四元数 $Q_8$ / Clifford 代数 / $SO(2n)$ 李群）$\rightarrow$ 经典可高效模拟的大规模量子系统与大数分解 $\rightarrow$ 机器验证（Lean 4）+ 本地 7B 大模型在线改写与多模型协同”}这一主线持续演化形成的实验与工程集群。截至 2026 年 12 月 4 日 06:10，目录内共包含 3 个代码工程目录、1 个本地多模型权重目录、2 套 WikiText-103 语料目录以及若干辅助脚本与前序审计产物。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_workspace_architecture.png}
+  \caption{\code{d:\textbackslash manhua} 本地项目四层全景架构与实时可信度分层图谱（反映 2026-12-04 HEAD 基线与 v1.3 工作区整改最新状态）。}
+  \label{fig:arch}
+\end{figure}
+
+如图~\ref{fig:arch} 所示，整个工作空间在工程逻辑上可清晰划分为四个层次：
+\begin{enumerate}
+  \item \textbf{权重与数据底座}：为字节级语言模型、在线权重改写与多模型议会提供实体模型权重（3 个 4.36 GB Q4\_K\_M 7B 模型 + v1.3 实训 77.05 MB QLoRA / 5.10 MB FastWeight \code{safetensors}）与 WikiText-2 / WikiText-103 本地语料。
+  \item \textbf{核心可信引擎层}：位于 \code{DAS-AGI} 仓库内部，涵盖 \code{hyperworld}（PyTorch + CUDA \code{sm\_89}）、零依赖纯 \code{rust}（v0.4--v0.5）、无 Mathlib 依赖的 \code{hyperworld\_lean}（Lean 4.36.0）以及整合 8 种经典量子仿真基板与批分解算法的 \code{hyperworld/qsystem}（v0.7--v0.8）。
+  \item \textbf{研究原型与专有硬件层}：包括面向 Apple Silicon M4 的底层汇编/Metal 栈（\code{btec}、\code{dasmind}、\code{native}/\code{native\_aot}），以及两个独立仓库/目录——独立大规模量子仿真基准 \code{hyperssm\_massive\_qsim} 与字节级四元数原型 \code{H2Q-Transformer}。
+  \item \textbf{应用与实时代理层}：以 \code{DAS-AGI/rust\_live\_llm}（v0.9--v1.3）与 \code{DAS-AGI/das\_agi} 为代表，将底层的四元数记忆、在线快权重、Lean 4 编译器门控与本地 7B GGUF / QLoRA 结合，构建具备自我验证、多模型交叉认证与自主演化能力的实验性 AI 代理。
+\end{enumerate}
+
+表~\ref{tab:master_inventory} 汇总了全部 12 个实体的目录位置、Git 状态、核心定位、实机验证结果及综合可信度评级。值得注意的是，由于工作区刚刚完成一轮大规模 \textbf{v1.3 自审计整改}，表内同时标明了“已提交 HEAD”与“当前工作区实时态”的差异。
+
+\begin{table}[htbp]
+\centering
+\caption{\code{d:\textbackslash manhua} 全量 12 个子系统与资产清单及实证可信度总表（2026-12-04）}
+\label{tab:master_inventory}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{2.5cm}YL{2.6cm}c@{}}
+\toprule
+\rowcolor{Navy}
+\textcolor{white}{\textbf{项目 / 子系统}} &
+\textcolor{white}{\textbf{技术栈与版本}} &
+\textcolor{white}{\textbf{核心目标与实机核验摘要}} &
+\textcolor{white}{\textbf{工作区状态}} &
+\textcolor{white}{\textbf{评级}} \\
+\midrule
+\code{DAS-AGI/rust} & 纯 Rust (v0.4--0.5) & 零依赖精确代数/H2Q 实现；\code{cargo test} 47/47、\code{hw verify} 30/30、\code{h2q-verify} 10/10 全通过。 & Clean & \gradeA \\
+\rowcolor{SoftBg}
+\code{DAS-AGI/hyperworld} & Python / CUDA \code{sm\_89} & 核心群运算、量子算子与回归底座；\code{unittest} 131/131 全通过（69.2s）。 & +1 未追踪 QLoRA & \gradeA \\
+\code{hyperworld\_lean} (第一层) & Lean 4.36.0 (无 Mathlib) & 103（Axioms）+7（Auto）条核心代数/量子/数论定理，\code{sorryAx=0}。 & README 已分层 & \gradeA \\
+\rowcolor{SoftBg}
+\code{hyperworld/qsystem} & Python / PyTorch (v0.8) & 8 基板路由、1024Q $SO(2n)$ 极分解重置、40-bit Fan-Factory 16/16；6/6 门控全通。 & 1 文件已修总线 & \gradeBplus \\
+\code{btec / dasmind / native} & C++20 / NEON / SME2 / Metal & Apple M4 专属底层内核与检索存储；报告极度诚实；Windows 仅 \code{dasmind} 纯 Py 可跑。 & \code{shm.py} 已修 & \gradeBplus \\
+\rowcolor{SoftBg}
+\code{Multi-Sage Council} & Rust Candle CUDA (v1.2) & 3$\times$7B GGUF 时分复用热切（5.7--7.7s，峰值 5.5GB），联合证四元数极化恒等式。 & Clean (\code{e6ddc6a}) & \gradeB \\
+\code{hyperssm\_massive\_qsim} & Python / PyTorch (独立) & 1Q GST、1024Q $SO(2n)$、127Q Pauli 与混合 LLM；8Q 精确至 $10^{-15}$；补丁已修真光锥但 JSON 旧。 & 2 文件已修 (05:53) & \gradeB \\
+\rowcolor{SoftBg}
+\code{rust\_live\_llm} (v0.9--1.3) & Rust CUDA + QLoRA & v1.3 已修鉴权、KV 守恒、防复读并导出 77MB LoRA；残留 \code{norm=16.61>10} 与小样本过拟合。 & 9 修改 + 3 新增 & \gradeBminus \\
+\code{DAS-AGI/das\_agi} & Python (应用与沙盒) & $Q_8$ 秩序审计精确 4096/4096；v1.3 已修 Clifford 3D 旋转与 AST 沙盒；\code{local\_validate} 仍偏自评。 & 2 文件已修 & \gradeBminus \\
+\rowcolor{SoftBg}
+\code{hyperworld\_lean} (第二层) & Lean 4.36.0 (28 条) & v0.9--v1.2 控制流/投票/归档包装壳定理，数学无误但未与 Rust 运行时状态机强绑定。 & Clean & \gradeC \\
+\code{H2Q-Transformer} & PyTorch (1.13M 独立) & 工作区已修 \code{.transpose(1,2)} 与 UTF-8；仍存 $T=256$ 崩溃、实测满秩 384 与实部缩放塌缩。 & \code{main.py} 已修 & \gradeCminus \\
+\rowcolor{SoftBg}
+\code{models} \& \code{WikiText} & GGUF / Safetensors / Parquet & 2$\times$4.36GB 7B 权重 + 852MB WikiText-103 + 77MB LoRA；\code{data\_wikitext103\_full} 含冗余 157MB \code{.part}。 & 实体资产 & \gradeAsset \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ==============================================================================
+% 第 2 章：DAS-AGI 核心可信层深度解析
+% ==============================================================================
+\section{\texttt{DAS-AGI} 核心可信层：数学底座、纯 Rust 与 Lean 4 定理库}
+
+\code{DAS-AGI} 是整个 \code{d:\textbackslash manhua} 目录中体量最大、演化最密集的旗舰仓库（分支 \code{feature/quantum-macro-system}，最新提交 \code{e6ddc6a}，外加工作区 v1.3 整改补丁）。为避免将“底层高可信计算内核”与“上层实验性 AI 代理”混为一谈，本节先通过五维量化热力图确立客观标尺（图~\ref{fig:heatmap}），再重点剖析构成项目护城河的四大核心可信模块。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_credibility_heatmap.png}
+  \caption{全部 12 个子系统在代码完整度、数学严密性、Windows x86\_64 可复现性、报告诚实度与验证深度五个维度的实证评分矩阵。}
+  \label{fig:heatmap}
+\end{figure}
+
+\subsection{\texttt{hyperworld} 与 CUDA \texttt{sm\_89} 核心引擎（评级：\gradeA）}
+
+\code{hyperworld} 目录提供了非交换代数群运算、四元数/对偶四元数扫描、$SO(2n)$ 李群演化及面向 NVIDIA Ada Lovelace（RTX 4070 Ti SUPER，架构 \code{sm\_89}）的 CUDA 加速算子。本机执行全量 Python 自动化回归测试 \code{python -m unittest discover -s tests -v}，结果达到 \textbf{131/131 全部通过}（总耗时 69.22 秒，无跳过、无报错），证明其基础算子与接口契约具备很高的工程稳定性。
+
+\subsection{零外部依赖纯 Rust 实现 \texttt{DAS-AGI/rust}（v0.4--v0.5，评级：\gradeA）}
+
+在全部 12 个子系统中，\code{DAS-AGI/rust} 展现出最高的软件工程纪律与克制态度：
+\begin{itemize}
+  \item \textbf{模块化清晰}：核心测试分布在 \code{exact.rs}（13 项精确代数测试）、\code{h2q.rs}（10 项 H2Q 几何算子测试）、\code{kernels.rs}（13 项内核一致性测试）与 \code{model.rs}（11 项模型前向测试）。
+  \item \textbf{本机实测全绿}：运行 \code{cargo test --release} 在 4.33 秒内取得 \textbf{47/47 PASS}；命令行校验工具 \code{hw.exe verify} 取得 \textbf{30/30 PASS}（0.38 秒），\code{hw.exe h2q-verify} 取得 \textbf{10/10 PASS}（4.47 秒）。
+  \item \textbf{零幻觉叙事}：文档、测试与实现高度一致，未夹杂夸大或未验证的宏大声明，是可直接对外复用与引用的标杆子项目。
+\end{itemize}
+
+\subsection{\texttt{das\_agi} 非交换秩序审计与工作区安全修复（评级：\gradeBminus）}
+
+\code{das\_agi} 承担“概念验证与高层应用编排”角色，其最具说服力的实证模块为 \code{das\_agi/order\_audit.py}：在\textbf{完全无需训练}的前提下，对长度 $L \in \{0,1,2,4,8,12\}$ 的全部 $2^L$ 个二进制词穷举四元数群 $Q_8$ 左乘结果。如图~\ref{fig:core}(B) 所示，Clifford $Q_8$ 引擎在 $L=12$ 时取得 \textbf{4,096/4,096（100.0\%）}精确判定，而任何阿贝尔 XOR 分类器因对非交换乘积的符号位失明，准确率沿 $100\% \rightarrow 75.0\% \rightarrow 62.5\% \rightarrow 53.1\% \rightarrow 50.8\%$（2,080/4,096）急速塌缩至 50\% 理论下界。此外，\code{run\_das\_unified.py benchmark} 主动包含稠密谱反例 \code{exp2\_spectral\_dense\_counterexample}（0/3，准确率 $0.5115\pm 0.0056$），诚实标明了谱方法失效区。
+
+\begin{warningbox}[das\_agi 的演进对照：已修复漏洞 vs 残留自评问题]
+\begin{itemize}
+  \item \textbf{工作区 v1.3 已实测修复}：原 HEAD 中 \code{clifford.py:304} 错误使用单侧乘积 \code{total\_rotor @ vec\_C}（2 倍角），导致绕 $xy$ 平面旋转 $90^\circ$ 时将旋转轴向量 $e_3=[0,0,1]$ 湮灭为 $[0,0,0]$（误差 $1.0$，却自报置信度 $0.9999$）；现工作区已修正为标准三明治夹积 $R v R^\dagger$，实测误差归零（\code{err = 0.0}）。原 \code{code\_sandbox.py:86} 的高危裸 \code{exec()} 亦已重构为\textbf{静态 AST 禁止表 + 隔离子进程 \code{python -I} + 白名单内置函数 + 硬超时}。
+  \item \textbf{残留局限}：\code{local\_validate.py} 输出的“32/32 Grade S”仍属内置小规模规则自评，不能等同于独立外部基准；同时上述 2 项修复目前仍停留在未提交的工作区。
+\end{itemize}
+\end{warningbox}
+
+\subsection{Lean 4.36.0 形式化定理库两层解剖（131+7 条，评级：\gradeAminus）}
+
+\code{hyperworld\_lean} 采用纯净的 \code{leanprover/lean4:v4.36.0}（不依赖庞大的 Mathlib），全库编译速度极快（26 个编译任务全绿）。本机实时运行公理审计确认：\code{Axioms.lean} 共导出 \textbf{131 条定理}（依赖标准公理 104 条、零公理 27 条），外加 \code{AgentAutoVerified.lean} 独立审计的 \textbf{7 条自动验证代数定理}，总计 \textbf{138 项 \code{\#print axioms}}，全库 \textbf{\code{sorryAx = 0}、无 \code{native\_decide}、无自定义公理}。
+
+然而，零信任审计必须区分\textbf{“形式化通过编译”}与\textbf{“定理本身的数学与工程含金量”}。如图~\ref{fig:core}(C) 与表~\ref{tab:lean_anatomy} 所示，全库定理实质上分为含金量截然不同的两层（令人欣慰的是，工作区最新 \code{hyperworld\_lean/README.md} 已采纳审计意见，主动增加了两层分级说明）：
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_core_verification_lean.png}
+  \caption{DAS-AGI 核心底座实证汇总：(A) 四套自动化与形式化套件实机通过数；(B) $Q_8$ 非交换群秩序审计对阿贝尔 XOR 的严格分离；(C) Lean 4.36.0 全部 131+7 条定理的模块构成与两层实质分级。}
+  \label{fig:core}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Lean 4.36.0 全库 11 个证明模块的定理数量、数学内容与实质分层统计}
+\label{tab:lean_anatomy}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}c c L{2.4cm}Y@{}}
+\toprule
+\rowcolor{Navy}
+\textcolor{white}{\textbf{Lean 模块文件}} &
+\textcolor{white}{\textbf{行数}} &
+\textcolor{white}{\textbf{审计数}} &
+\textcolor{white}{\textbf{分层归属}} &
+\textcolor{white}{\textbf{核心证明内容与审计评注}} \\
+\midrule
+\code{Basic.lean} & 353 & 25 & 第一层（硬核） & 四元数/对偶四元数结合律、范数积性、树归约等价性。 \\
+\rowcolor{SoftBg}
+\code{Tracking.lean} & 342 & 24 & 第一层（硬核） & 《Symmetry in Time》配套：$Q_8$ 非交换不可跟踪性、望远镜误差界。 \\
+\code{FieldChainControl.lean} & 295 & 22 & 第一层（硬核） & 分圆环 $\mathbb{Z}[\sqrt{2}]$ 与 $\mathbb{Z}[\omega]$ 精确代数、零缺陷扫描、估值单调性。 \\
+\rowcolor{SoftBg}
+\code{FanFactoryAndPauliProofs} & 257 & 16 & 第一层（硬核） & Pauli 传播 Parseval 守恒与噪声收缩、$SO(2n)$ Givens 保范、平方同余与摊销优势。 \\
+\code{MacroSystemProofs.lean} & 368 & 11 & 第一层（硬核） & $\text{Mat}_2(\mathbb{Z}[\omega])$ Clifford+T 幺正性、宏胞隔离、$\mathbb{F}_2$ 辛总线奇偶校验。 \\
+\rowcolor{SoftBg}
+\code{AgentAutoVerified.lean} & 72 & +7 & 第一层（自动） & LLM 自动生成并通过 Lean 编译的代数恒等式（含 v1.2 四元数极化恒等式；L67 有 1 条无害 \code{unusedSimpArgs} 警告）。 \\
+\code{Affine.lean} & 89 & 5 & 第一层（硬核） & 仿射群复合结合律与重置不变性。 \\
+\midrule
+\rowcolor{SoftAmber}
+\code{DynamicAttnOnlineProofs} & 165 & 10 & 第二层（v0.9 壳） & 流式 KV 上界与在线门控单调性；抽象整数模型，未绑定 Rust 内存布局。 \\
+\rowcolor{SoftAmber}
+\code{MultiSageQuorumProofs} & 128 & 7 & 第二层（v1.2 壳） & $\max_i m_i \le \sum_i m_i$、2-of-3 多数决与模 3 轮询；属 1--5 行控制流重言式。 \\
+\rowcolor{SoftAmber}
+\code{AgentLoopProofs.lean} & 156 & 6 & 第二层（v1.0 壳） & 双门控安全与 4 阶段周期轮询；前提 \code{hsound} 假定了外部验证器可靠。 \\
+\rowcolor{SoftAmber}
+\code{MetaAgentArchiveProofs} & 141 & 5 & 第二层（v1.1 壳） & 归档最优值单调性与终止里程碑布尔合取；未约束 \code{meta\_agent.rs} 实际行为。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ==============================================================================
+% 第 3 章：qsystem v0.8 量子仿真与 rust_live_llm v0.9-v1.3
+% ==============================================================================
+\section{\texttt{qsystem} 量子仿真体系与 \texttt{rust\_live\_llm} 实时大模型演进}
+
+\subsection{\texttt{hyperworld/qsystem}（v0.7--v0.8）：六大实证门控与核心局限（评级：\gradeBplus）}
+
+\code{hyperworld/qsystem} 旨在回答一个关键科学问题：\emph{在不违背复杂度理论边界的前提下，经典 GPU 与神经代数架构究竟能在多大程度上高效模拟大规模量子线路并服务于数论分解？} 系统通过 \code{router.py} 整合了 8 种经典仿真基板（\code{ENCODED\_ZOMEGA}、\code{F2\_CLIFFORD}、\code{GPU\_STATEVECTOR}、\code{MPS\_ADAPTIVE}、\code{PAULI\_PROP}、\code{SO2N\_MATCHGATE}、\code{SO8\_OCTONION}、\code{SU2\_CUDA}），并由 \code{run\_unified\_v08\_audit.py} 执行 6 项统一量化门控（\code{v08\_ablation\_audit.json} 全部标记 \code{PASS\_READY\_FOR\_V08\_RELEASE}）：
+
+\begin{highlightbox}[qsystem v0.8 六大门控本机实测核心指标]
+\begin{enumerate}
+  \item \textbf{Gate 1（Pauli 传播与 127Q Heavy-Hex）}：8Q 精确对照态矢量误差 \code{0.0}；127Q 严格 Heavy-Hex（148 边，\code{max\_deg = 3}，3,290 门）耗时 \textbf{3,538.25 ms}（\code{kept\_L2 = 0.1443}，\code{disc\_L2 = 0.0233}）；50Q BQP 魔术态悬崖清晰展示了从 Clifford（1 项，0.52 ms）到纯 $T$ 门（丢弃 94.4\% L2 质量）的经典模拟相变边界。
+  \item \textbf{Gate 2（1,024Q $SO(2n)$ 与零点极分解重置）}：6Q Wick 定理验证误差 $\le 1.78\times 10^{-15}$；1,024Q 深度-50 演化在 RTX 4070 Ti SUPER 上仅需 \textbf{29.24 ms} 与 \textbf{88.14 MB} 显存（RMS 正交误差 $2.18\times 10^{-6}$）；在 64Q 深度-200 漂移压力测试中（图~\ref{fig:v08_v12}(B)），每 16 步执行极分解投影将正交漂移从 $0.2281$ 压低至 $6.84\times 10^{-6}$，实现 \textbf{33,362.9$\times$} 漂移抑制。
+  \item \textbf{Gate 3（4-Way 混合 LLM 长度外推）}：仅在 $L \le 24$ 上训练并外推至 $L = 160$（6.7$\times$ 长度，图~\ref{fig:v08_v12}(A)），\textbf{Full $SO(8)$ Hybrid}（37.1K 参数）取得 \textbf{0.01327 MAE}，显著优于 H2Q-Rank8 Skew（0.34878）、Gauge-10Gen（0.42683）与参数量 5.4 倍的标准 Transformer（201K 参数，0.43994 MAE）。
+  \item \textbf{Gate 4（DeepMind Fan-Factory 批分解、Bit-Sliced $\mathbb{F}_2$ 与 Regev LLL）}：在 16 个 40-bit 半素数批量测试中实现 \textbf{16/16 Cogentic 确定性素因子认证}；扇宽 $W=1 \rightarrow 8$ 使单密钥平均筛法位置骤降 \textbf{4.27$\times$}（$24,576 \rightarrow 5,760$），批大小 $K=16$ 实现 \textbf{22.82\%} 摊销节时；\code{BitSlicedGF2Solver} 在 $260\times 200$ 矩阵上较稠密求解器提速 \textbf{183.66$\times$}（3.34 ms vs 613.78 ms，零浮点运算）；4 组 Regev 格约化周期恢复 4/4 精确命中（$r \in \{77, 319, 1021, 2027\}$）。
+  \item \textbf{Gate 5 \& Gate 6（8 基板一致性与 Lean 4）}：8 种基板交叉最大概率差 $\le 2.81\times 10^{-7}$；Lean 4 审计全绿。
+\end{enumerate}
+\end{highlightbox}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_qsystem_and_multisage.png}
+  \caption{核心量化实测数据面板：(A) 4-Way 混合 LLM 长度外推消融；(B) 64Q 深度-200 零点极分解漂移抑制；(C) Fan-Factory 筛位缩减与 Bit-Sliced $\mathbb{F}_2$ 加速；(D) v1.2 三贤议会 3$\times$7B 时分复用实测耗时分解。}
+  \label{fig:v08_v12}
+\end{figure}
+
+尽管 \code{qsystem} v0.8 的量化消融整体非常扎实，源码级审计仍识别出两处需要理性看待的工程现实：其一，\code{fan\_factory.py:315-328} 的实际筛法循环是在 CPU NumPy 上执行的，仅在筛选非零索引阶段拷贝至 CUDA 调用 \code{torch.nonzero}，因此尚不能算“纯 GPU 筛法内核”；其二，\code{macro\_system.py} 中的 \code{global\_parity} 虽已在工作区补丁中移除了破坏奇偶校验的 \code{f2\_bus.h(0)}（恢复真实输入翻转响应），但 \code{cumulative\_valuation\_margin()} 等辅助接口仍存在简化的定值逻辑，且 40-bit 批分解本质上是对经典二次筛与摊销结构的教学/工程原型，远非威胁 RSA-2048 密码安全的量子破解。
+
+\subsection{\texttt{rust\_live\_llm}（v0.9 $\rightarrow$ v1.3）：从高风险原型到三贤议会与 QLoRA 整改}
+
+\code{DAS-AGI/rust\_live\_llm} 是基于 HuggingFace \code{candle} 框架编写的纯 Rust + CUDA 7B 大模型实时推理与自演化服务端，历经五个快速版本跃迁：
+
+\begin{itemize}
+  \item \textbf{v0.9（实时快权重改写与动态注意力）}：真实加载 Q4\_K\_M 7B GGUF（\code{hidden\_dim=3584}）并挂载 Rank-32 低秩快权重适配器（\code{fast\_weights.json}，1.68 MB，834 行 B 矩阵）。但 HEAD 版本存在严重代码缺陷：\code{quat\_memory.rs:113} 的 \code{readout\_w} 恒为零且永不更新（死代码），\code{qwen\_dynamic.rs:463} 误将新块隐藏态（768 维）而非被逐出的 KV（764 维）喂入四元数记忆，破坏了 $260+764=1024$ 守恒。
+  \item \textbf{v1.0（24 小时自主代理）\& v1.1（DGM 元代理）}：接入了真实的 Lean 4 编译器子进程门控，但 HEAD 审计暴露出多项严重工程与叙事失真：\code{agent\_experiment.json:108,116} 存在 \code{0.0.0.0...} 死循环与长达 1,400 token 的 \code{"agent agent..."} 复读塌缩却被正文报告隐去；\code{meta\_agent.rs} 忽略 DGM 父代采样、自修复成功率为 0、仅证出 1 条平凡对合即把“1,000 条定理”里程碑 \code{G1} 标为完成；\code{main.rs} 以 \code{CorsLayer::permissive()} 无鉴权暴露写接口并支持 \code{--auto-git-publish}。
+  \item \textbf{v1.2（Multi-Sage 三贤议会，提交 \code{e6ddc6a}，评级：\gradeB）}：架构质量显著跃升。系统利用 16 GB 消费级显存，通过\textbf{显存时分复用热切换}依次调度 3 个独立 7B 量化模型——\code{Qwen2.5-Coder-7B}（提案）、\code{DeepSeek-R1-Distill-Qwen-7B}（数学审校）与 \code{Qwen2.5-7B-Instruct}（架构仲裁）。如图~\ref{fig:v08_v12}(D) 所示，实测完成 8 次 CUDA 权重热切（每次 5.72--7.71 秒，峰值显存仅约 5.5 GB，0 OOM），在 40.40 秒内联合合成并 3/3 全票通过了一条非平凡的 4 分量四元数极化恒等式 \code{council\_r1\_a0\_ex3}（经 Lean 4 编译器 3.18 秒零 \code{sorry} 认证，且负对照拒绝机制生效）。不足之处在于：7 条新 Lean 证明仍属控制流壳，\code{multi\_sage.rs:118} 硬编码了 \code{D:\textbackslash manhua\textbackslash models\textbackslash sages} 绝对路径，且零遗忘检测仅依赖单一算术题 \code{"17+25=42"}。
+  \item \textbf{v1.3 工作区实时整改与 28 层 CUDA QLoRA（未提交，评级：\gradeBminus）}：工作区最新落地了 \code{audit\_remediation.json}（\code{PASS\_ALL\_P0\_AUDIT\_REMEDIATIONS\_V13}）与 \code{auto\_qlora\_finetune.py} / \code{weight\_trainer.rs}，逐项修复了前述绝大多数 P0 缺陷，并完成了全模型 28 层 196 个线性层的真实 4-bit NF4 QLoRA 训练（4,037 万可训参数，峰值显存 7.65 GB，耗时 207.94 秒），导出 SHA-256 校验的 77.05 MB PEFT \code{adapter\_model.safetensors} 与 5.10 MB 快权重 \code{hyperworld\_fast\_architect.safetensors}。但第 6 章的零信任复核仍检出两项新缺陷（快权重范数裁剪超限与小样本过拟合）。
+\end{itemize}
+
+\FloatBarrier
+
+% ==============================================================================
+% 第 4 章：Apple Silicon M4 专属底层工程群
+% ==============================================================================
+\section{Apple Silicon M4 专属底层工程群（\texttt{btec} / \texttt{dasmind} / \texttt{native}）}
+
+在 \code{DAS-AGI} 内部，\code{btec}、\code{dasmind}、\code{native} 与 \code{native\_aot} 构成了一套极具特色的\textbf{Apple Silicon M4（ARM64）原生底层加速子栈}，整体评级为 \gradeBplus（受限于硬件平台而非代码质量）。其核心设计目标是在单机统一内存（Unified Memory）下突破极低比特推理、近内存检索与矩阵加速瓶颈：
+
+\begin{itemize}
+  \item \textbf{\code{btec}（Bit-Sliced / Metal 推理与共享内存打包器）}：实现了面向 macOS/Metal 的低比特张量布局与共享内存 IPC（\code{shm.py}）。此前在 Windows 上导入 \code{shm.py:32} 会因调用 Unix 专属 \code{os.sysconf("SC\_PAGE\_SIZE")} 崩溃；工作区 v1.3 补丁已优雅增加 \code{hasattr(os, "sysconf")} 回退至 4096 字节，但底层 Metal / POSIX 共享内存执行体仍专属 macOS。
+  \item \textbf{\code{dasmind}（ARM64 I8MM 检索与记忆存储）}：包含面向 ARM64 \code{I8MM} 指令集的 C++20 向量内核与纯 Python 回退层 \code{Store}。在本机 Windows 上调用 \code{build\_kernel()} 会\textbf{非常诚实地抛出 \code{RuntimeError}}，明确告知需要 ARM64 I8MM 硬件（绝不静默伪造加速）；实测纯 Python \code{Store} 在字面一致查询下召回得分 \textbf{0.503}，在同义改写查询下自然回落至 \textbf{0.148}，符合词袋/哈希检索的真实物理规律。
+  \item \textbf{\code{native} 与 \code{native\_aot}（C++20 / NEON / SME2 编译内核）}：包含真实编写的 ARM64 NEON 与 Apple M4 SME2 矩阵微内核源码。在 Windows 上运行 \code{native/test\_btec.py} 全部 8 项报错 \code{FileNotFoundError}（缺少编译产出的 \code{libbtec.so}），属预期内的跨平台架构锁死。
+\end{itemize}
+
+\begin{highlightbox}[全工作空间最值得称赞的“工程诚实度”标杆]
+与其他部分上层 AI 代理报告倾向于报喜不报忧不同，\code{btec}、\code{dasmind} 与 \code{native} 子目录内的实验报告在全工作空间中\textbf{诚实度最高（9.6/10）}：它们如实记录了带宽受限、缓存未命中、同义改写召回衰减与跨平台限制，没有任何“虚空性能神话”。若在 Apple M4 macOS 设备上复现，该子栈具备极高的底层工程参考价值。
+\end{highlightbox}
+
+% ==============================================================================
+% 第 5 章：独立项目深度解析：H2Q-Transformer 与 hyperssm_massive_qsim
+% ==============================================================================
+\section{独立项目深度解析：\texttt{H2Q-Transformer} 与 \texttt{hyperssm\_massive\_qsim}}
+
+除旗舰仓 \code{DAS-AGI} 外，\code{d:\textbackslash manhua} 根目录还包含两个完全独立的实验工程，分别代表早期架构探索与中后期大规模量子仿真原型。
+
+\subsection{\texttt{H2Q-Transformer}：字节级四元数注意力原型（评级：\gradeCminus）}
+
+\code{H2Q-Transformer}（单一核心文件 \code{main.py}，369 行，参数量 \textbf{1,127,968 / 1.13M}）尝试以 256 字节词表、可逆残差块（\code{HolographicReversibleBlock}）、共享波结构库（\code{WaveStructureBank}）与四元数注意力（\code{QuaternionAttention}）构建轻量级语言模型，并在本地保存了完整的 WikiText-2 原始语料（\code{data\_wikitext/}）。
+
+通过对比其 Git 提交 \code{2cb6ed2}（2025-12-18）与当前工作区实测状态，我们观察到了清晰的\textbf{“部分修复 + 三大残留硬伤”}现状：
+\begin{itemize}
+  \item \textbf{工作区已修复的 2 项致命缺陷}：原始提交因 \code{QuaternionAttention} 缺失 \code{.transpose(1,2)} 将 128 字节上下文硬生生割裂为 8 个互不通信的 16 字节孤岛（跨块敏感度 \code{0.000e+00}），且 \code{ord(c)<256} 截断导致中文 UTF-8 字符串 \code{"你好世界Hello"} 退化为 \code{[0,0,0,0,72,101,108,108,111]}。当前工作区 \code{main.py} 已改用 \code{list(text.encode('utf-8'))} 并在 \code{q/k/v} 与输出端补齐 \code{.transpose(1,2)}，本机实时 128$\times$128 扰动探测（图~\ref{fig:forensics}(A)）已证实\textbf{128 字节因果下三角感受野恢复连续}。
+  \item \textbf{本机实测仍存在的 3 项结构硬伤}：
+    \begin{enumerate}
+      \item \textbf{序列长度硬锁死崩溃}：\code{pos\_emb} 为固定长度参数 \code{(1, 128, 768)}，输入 $T=256$ 时立即抛出 \code{RuntimeError: The size of tensor a (256) must match the size of tensor b (128)}。
+      \item \textbf{宣称低秩（Rank-8）实测满秩（384）}：对 \code{BalancedHamiltonLayer}（$384\times 384$）构造单位阵前向提取等价权重矩阵，实测奇异值范围 $[0.0193, 4.3109]$、\textbf{矩阵秩为 384/384}——因其采用的是 Kronecker 分块求和而非真正的全局秩-8 分解，文档中的低秩压缩叙事与代数事实不符。
+      \item \textbf{纯虚分量塌缩门控}：\code{main.py:202-203} 执行 \code{y = y / norm * r}，将四元数全部 4 个分量整体乘以其实部比率 $r / \|y\|$；当注意力输出趋近纯虚四元数（$r \approx 0$）时，整个旋转向量会被压成零向量，破坏四元数几何保范性。
+    \end{enumerate}
+\end{itemize}
+
+\subsection{\texttt{hyperssm\_massive\_qsim}：独立大规模量子仿真基准（评级：\gradeB）}
+
+\code{hyperssm\_massive\_qsim} 是一个结构清晰的 6 模块独立研究工程（总基准运行耗时 173.2 秒），也是 \code{DAS-AGI/\allowbreak hyperworld/\allowbreak qsystem} v0.8 的学术前身，涵盖四项核心实验：
+\begin{enumerate}
+  \item \textbf{Exp 1（单比特门集层析 GST 与 $L=1000$ 长度外推）}：四元数并行扫描误差 $1.67\times 10^{-15}$；在 $L=1000$ 门序列上，\code{HyperSSM-H4} 中位误差仅 \textbf{0.000385$^\circ$}，而复数对角 3 层基线与理想无校准模拟器均发散至 $\sim 89^\circ$。
+  \item \textbf{Exp 2（1,024Q $SO(2n)$ 自由费米子/匹配门演化）}：10Q 全对 $\langle Z\rangle/\langle ZZ\rangle$ 与精确态矢量误差 $\le 1.33\times 10^{-15}$；1,024Q 深度-50 仅耗时 \textbf{19.15 ms}、显存 \textbf{80.68 MB}。
+  \item \textbf{Exp 3（127Q 稀疏耦合 Pauli 传播与 50Q 魔术悬崖）}：独立 8Q 随机线路交叉核验确认 \code{SV vs PP = 3.89e-15}，核心海森堡反传代数完全正确。
+  \item \textbf{Exp 4（神经代数混合 LLM 长度外推）}：37.1K 参数混合架构在 $L=160$ 取得 \textbf{0.02304 MAE}（对比 201K Transformer 的 \textbf{0.40083 MAE}）。
+\end{enumerate}
+
+\begin{warningbox}[代码补丁已生效，但磁盘基准产物尚未同步重跑]
+在早期 01:59 运行的 \code{results/benchmark\_summary.json} 中，本审计曾定位三项科学严谨性漏洞：（1）Exp 2B 在 $|0\rangle^{\otimes 1024}$ 初始态上施加对角 $R_z$ 激发仅产生不可观测全局相位，导致所谓“1,024Q Lieb-Robinson 光锥”退化为 4 条水平直线（$\sigma \sim 10^{-8}$）；（2）Exp 3B 的 127Q 拓扑含 15 个度数为 4 的顶点（非严格 Heavy-Hex）；（3）Exp 3C 噪声态（$\gamma=0.05$）看似 \code{disc\_L2=0.0315} 很小，实因噪声使总 L2 质量大幅衰减，相对剩余质量 \code{kept\_L2=0.0010} 实际丢弃了 \textbf{96.90\%}。\\
+\textbf{最新核验}：05:53 的源码补丁已在 \code{lie\_algebra\_hyperssm.py:311} 改用非对角 $R_{xx}(\pi/2)$ 局域淬火（本机实测确已出现真实波前传播！）并在 \code{pauli\_propagation\_engine.py:430} 强制 \code{deg < 3}；但 \code{results/benchmark\_summary.json} 与 \code{fig1}--\code{fig4} 仍停留在 01:59 旧版，亟待重跑刷新。
+\end{warningbox}
+
+% ==============================================================================
+% 第 6 章：独立对抗性交叉验证实证专题
+% ==============================================================================
+\section{独立对抗性交叉验证实证专题：从 HEAD 取证到 v1.3 复核}
+
+为了彻底杜绝“只看 README 与通过日志就轻信结论”的审计盲区，我们对全工作空间实施了\textbf{零信任对抗性探针测试}——直接构造边界输入、读取原始实验 JSON 逐字段比对、并实机对比 HEAD 提交与工作区 v1.3 补丁的真实行为差异。图~\ref{fig:forensics} 浓缩了最具代表性的四组现场取证结果。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_adversarial_forensics.png}
+  \caption{独立对抗性交叉验证四象限实证：(A) \code{H2Q-Transformer} 工作区补丁后的 128$\times$128 连续因果感受野与三项残留硬伤；(B) \code{hyperssm} Exp 2B 磁盘旧平线 JSON 与 05:53 补丁后实时真光锥的同图对照；(C) Clifford 3D 旋转、KV 守恒、四元数记忆与快权重裁剪修复前后对照；(D) v1.3 28 层 CUDA QLoRA 训练与验证损失曲线暴露出的 Epoch 3 后过拟合反弹。}
+  \label{fig:forensics}
+\end{figure}
+
+\begin{forensicbox}[v1.3 实时复核新检出的两项隐蔽缺陷（首次披露）]
+即使在刚刚通过自检的 v1.3 工作区产物中，独立零信任核验仍捕捉到两处尚未被现有门控拦截的隐蔽问题：
+\begin{enumerate}
+  \item \textbf{快权重范数裁剪名实不符（\code{audit\_remediation.json:45}）}：字段键名明确宣称 \code{"fast\_weight\_norm\_\allowbreak clamped\_le\_10"}，但紧随其后的实测数值却是 \textbf{\code{16.605091}}（超出上限 66\%），说明在线快权重裁剪条件在全量重写路径上并未按预期强制生效（图~\ref{fig:forensics}(C) 底栏）。
+  \item \textbf{28 层 QLoRA 小样本过拟合与宽松回忆判定（\code{finetune\_eval\_report.json:30-83}）}：微调仅使用 \textbf{21 条训练样本 + 4 条留出验证样本}训练 5 个 Epoch。如图~\ref{fig:forensics}(D) 所示，验证集损失在 \textbf{Epoch 3 达到最优（1.771）}后于 Epoch 4 反弹至 \textbf{2.2414}（Epoch 5 为 1.9649）。受过拟合影响，微调后模型回忆 v1.2 议会结果时输出了畸变实体 \code{"(HyperRogue, Reasoner, Reasoner) ... council\_r1\_a0\_ex3\_ex3"}（正确实体应为 \code{Coder, Reasoner, Architect} 与 \code{council\_r1\_a0\_ex3}），而评测门控因采用宽松子串包含判定仍给出了 \code{"internalized\_recall\_ok": true}。
+\end{enumerate}
+\end{forensicbox}
+
+表~\ref{tab:forensic_ledger} 提供了全部 8 项核心对抗探针的“HEAD 基线实测 $\rightarrow$ 工作区 v1.3 复核”完整台账，供团队逐条闭环验收。
+
+\begin{table}[htbp]
+\centering
+\caption{八大零信任对抗性交叉验证探针台账（HEAD 基线 vs 2026-12-04 工作区实时态）}
+\label{tab:forensic_ledger}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.7cm}L{3.5cm}L{3.8cm}Y@{}}
+\toprule
+\rowcolor{Navy}
+\textcolor{white}{\textbf{探针与定位}} &
+\textcolor{white}{\textbf{HEAD 基线实测}} &
+\textcolor{white}{\textbf{工作区 v1.3 实时复核}} &
+\textcolor{white}{\textbf{当前验收结论}} \\
+\midrule
+Clifford 3D 旋转 \code{clifford.py:304} & $R_{xy}(90^\circ)e_3 \mapsto [0,0,0]$，误差 \code{1.0}，自报 \code{conf=0.9999} & 改为 $R v R^\dagger$ 后输出 $[0,0,1]$，实测误差 \textbf{\code{0.0}} & \textcolor{Emerald}{\textbf{已彻底修复}}（待提交） \\
+\rowcolor{SoftBg}
+代码沙盒安全 \code{code\_sandbox.py} & 同进程裸 \code{exec()}，无导入/系统调用隔离 & AST 禁止表 + \code{python -I} 子进程 + 白名单内置 + 超时 & \textcolor{Emerald}{\textbf{已显著加固}}（待提交） \\
+KV 驱逐与四元数 \code{qwen\_dynamic.rs} & $260+768\ne 1024$；\code{readout\_w} 恒零死代码 & 精准守恒 \textbf{$260+764=1024$}；\code{readout\_norm=0.050} & \textcolor{Emerald}{\textbf{已修复}}；但快权重范数 \textcolor{Crimson}{\textbf{16.61>10}} \\
+\rowcolor{SoftBg}
+代理防复读与鉴权 \code{main.rs} & 1,400 词复读未披露；\code{CORS} 全放行无鉴权 & \code{X-HyperWorld-Token} 鉴权；306 词 \code{3-gram=0.9607} & \textcolor{Emerald}{\textbf{已修复}}（需统一提交与默认禁推） \\
+元代理里程碑 \code{meta\_agent.rs} & 证 1 条对合即标 \code{G1}(1000条) 完成；忽略父代 & 按正则解析目标计数校验 \code{achieved>=required}；父代变异 & \textcolor{Emerald}{\textbf{已修复}}（需补充长期运行验证） \\
+\rowcolor{SoftBg}
+\code{H2Q-Transformer} \code{main.py} & 缺转置致 8 个 16B 孤岛；中文 UTF-8 变全 0 & 转置与 UTF-8 已修，128B 因果三角恢复连续 & \textcolor{Amber}{\textbf{部分修复}}；\textcolor{Crimson}{$T=256$ 崩、满秩 384} \\
+\code{hyperssm} 1024Q 光锥与 127Q & 4 条平线($\sigma\sim 10^{-8}$)；15 个 4 度点；96.9\% L2 丢弃 & 05:53 代码改 $R_{xx}(\pi/2)$ 实测真波前 + \code{max\_deg$\le$3} & \textcolor{Amber}{\textbf{代码已修}}；\textcolor{Crimson}{磁盘 JSON/图未重跑} \\
+\rowcolor{SoftBg}
+28 层 QLoRA 实训 \code{weights/...lora\_v13} & 无持久化权重训练 & 实训 196 层导出 77.05 MB \code{safetensors}（7.65GB 显存） & \textcolor{Amber}{\textbf{工程跑通}}；\textcolor{Crimson}{n=21 过拟合、实体漂移} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ==============================================================================
+% 第 7 章：资产清单、跨平台兼容性与可复现验证方法论
+% ==============================================================================
+\section{资产清单、跨平台兼容性与五层可复现验证手册}
+
+\subsection{本地大模型权重与数据集资产盘点}
+
+表~\ref{tab:assets} 完整列出了 \code{d:\textbackslash manhua} 及联动路径下的全部持久化模型权重与本地语料文件（总占用约 10.6 GB 磁盘空间）。其中 \code{data\_wikitext103\_full} 目录中存在一个与正式分片字节数完全一致（156,987,808 B）的残留下载临时文件 \code{train-00000-of-00002.part}，建议直接清理以回收约 150 MiB 空间。
+
+\begin{table}[htbp]
+\centering
+\caption{\code{d:\textbackslash manhua} 关联模型权重与本地数据集全量资产清单}
+\label{tab:assets}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{4.7cm}L{2.3cm}r Y@{}}
+\toprule
+\rowcolor{Navy}
+\textcolor{white}{\textbf{路径与核心文件}} &
+\textcolor{white}{\textbf{资产类型}} &
+\textcolor{white}{\textbf{磁盘占用}} &
+\textcolor{white}{\textbf{用途与核验备注}} \\
+\midrule
+\code{models\textbackslash sages\textbackslash}\newline\texttt{\scriptsize\color{Navy}qwen2.5-coder-7b...q4\_k\_m.gguf} & Q4\_K\_M 权重 & 4.36 GB & v1.2 Sage Coder 提案模型 + \code{coder\_tokenizer.json}（6.71 MB）。 \\
+\rowcolor{SoftBg}
+\code{models\textbackslash sages\textbackslash}\newline\texttt{\scriptsize\color{Navy}DeepSeek-R1-Distill-Qwen-7B...gguf} & Q4\_K\_M 权重 & 4.36 GB & v1.2 Sage Reasoner 审校模型 + \code{reasoner\_tokenizer.json}（6.71 MB）。 \\
+\code{D:\textbackslash JZDSLx\textbackslash ollama\_models\textbackslash}\newline\texttt{\scriptsize\color{Navy}blobs\textbackslash sha256-7376371b...} & Q4\_K\_M 权重 & 4.36 GB & v0.9--v1.2 Sage Architect（\code{Qwen2.5-7B-Instruct}，外部绝对路径引用）。 \\
+\rowcolor{SoftBg}
+\code{DAS-AGI\textbackslash weights\textbackslash ...lora\_v13\textbackslash}\newline\texttt{\scriptsize\color{Navy}adapter\_model.safetensors} & PEFT 权重 & 77.05 MB & v1.3 实训 28 层 QLoRA（392 张量，含 \code{SHA256SUMS.txt} 与评测报告）。 \\
+\code{DAS-AGI\textbackslash weights\textbackslash fast\_adapters\textbackslash}\newline\texttt{\scriptsize\color{Navy}hyperworld\_fast\_architect.safetensors} & Fast 权重 & 4.87 MB & v1.3 导出在线快权重（422 活跃 token，含 SHA-256 清单）。 \\
+\rowcolor{SoftBg}
+\code{data\_wikitext103\_full\textbackslash *} & Parquet + \code{.u8} & $\sim$967 MB & 完整 WikiText-103（含 538.3 MB \code{wt103\_train.u8} 及冗余 157 MB \code{.part}）。 \\
+\code{data\_wikitext103\textbackslash}\newline\texttt{\scriptsize\color{Navy}train-00000-of-00002.parquet} & Parquet 子集 & 3.78 MB & 截断/早停单分片样本，仅适合快速冒烟测试。 \\
+\rowcolor{SoftBg}
+\code{H2Q-Transformer\textbackslash data\_wikitext\textbackslash *} & WikiText-2 & 20.1 MB & \code{wiki.\{train,valid,test\}.raw}（10.9/1.14/1.29 MB）及对应 Parquet。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{跨平台兼容性边界与整改优先级视图}
+
+整个工作空间天然横跨 \textbf{Windows x86\_64 + NVIDIA CUDA（RTX 4070 Ti SUPER）} 与 \textbf{Apple Silicon M4（ARM64 + Metal/SME2/I8MM）} 两大异构生态。图~\ref{fig:platform} 直观呈现了全部 11 个代码子系统在两套硬件上的实际运行状态，以及后续分级工程整改路线。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_platform_and_remediation.png}
+  \caption{(A) 11 个代码子系统在 Windows CUDA 实测平台与 Apple Silicon M4 目标平台上的兼容性矩阵；(B) 工作区 v1.3 已完成项验收及后续 P1/P2 工程整改优先级路线图。}
+  \label{fig:platform}
+\end{figure}
+\FloatBarrier
+
+\subsection{五层一键可复现验证命令手册}
+
+为确保本报告全部结论可被第三方在 5 分钟内独立复验，以下给出分层的标准验证命令（PowerShell 环境）：
+
+\begin{lstlisting}[language=bash, caption={五层零信任可复现验证命令集（可直接复制执行）}]
+# [层 1] DAS-AGI Python 核心回归测试 (预期: 131/131 PASS, ~69s)
+Push-Location d:\manhua\DAS-AGI
+python -m unittest discover -s tests -v
+
+# [层 2] DAS-AGI 纯 Rust 内核与 CLI 校验 (预期: 47/47 + 30/30 + 10/10 PASS)
+Push-Location d:\manhua\DAS-AGI\rust
+cargo test --release
+.\target\release\hw.exe verify
+.\target\release\hw.exe h2q-verify
+
+# [层 3] Lean 4.36.0 形式化公理审计 (预期: 131+7 定理, sorryAx = 0)
+Push-Location d:\manhua\DAS-AGI\hyperworld_lean
+lake build
+lake env lean HyperWorld/Axioms.lean
+
+# [层 4] Q8 非交换秩序审计 & qsystem v0.8 六大门控复跑
+Push-Location d:\manhua\DAS-AGI
+python -m das_agi.order_audit
+python run_unified_v08_audit.py
+
+# [层 5] 跨仓工作区变更审计 & hyperssm 刷新基准产物
+git -C d:\manhua\DAS-AGI status -s
+git -C d:\manhua\H2Q-Transformer diff main.py
+python d:\manhua\hyperssm_massive_qsim\run_all_experiments.py
+\end{lstlisting}
+
+\clearpage
+
+% ==============================================================================
+% 第 8 章：分级工程整改路线图与综合结论
+% ==============================================================================
+\section{分级工程整改路线图与综合结论}
+
+基于图~\ref{fig:platform}(B) 与第 6 章的现场取证，建议按以下三个阶段完成全目录工程闭环，使所有子系统均达到可公开开源发布的最高学术与工程标准：
+
+\begin{table}[htbp]
+\centering
+\caption{\code{d:\textbackslash manhua} 工程整改执行清单（按优先级与预期可信度跃升排序）}
+\label{tab:roadmap}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c L{3.2cm} Y L{2.8cm}@{}}
+\toprule
+\rowcolor{Navy}
+\textcolor{white}{\textbf{级别}} &
+\textcolor{white}{\textbf{目标模块}} &
+\textcolor{white}{\textbf{具体整改措施与验收判据}} &
+\textcolor{white}{\textbf{预期收益}} \\
+\midrule
+\rowcolor{SoftMint}
+\textbf{立即} & 跨仓工作区治理（18 处修改） & 逐文件审查当前未提交的 15 处 \code{DAS-AGI}、1 处 \code{H2Q} 与 2 处 \code{hyperssm} 补丁，附实测日志分批次 \code{git commit}，避免 HEAD 与本地状态长期漂移。 & 消除版本漂移与审计落差 \\
+\textbf{P1} & \code{rust\_live\_llm} v1.3 裁剪 & 排查 \code{fast\_weight\_norm\_clamped\_le\_10 = 16.61} 成因，在每次权重写入后强制执行 L2 投影裁剪，使日志与断言严格满足 $\|W_{\text{fast}}\|_2 \le 10$。 & 修复名实不符的数值约束 \\
+\rowcolor{SoftBg}
+\textbf{P1} & 28 层 QLoRA 训练流水线 & 将训练集从 21 条扩充至 $\ge 200$ 条多样化验证对，引入 Epoch 级验证早停（如 Ep3）与严格实体精确匹配门控，杜绝 \code{HyperRogue}/\code{ex3\_ex3} 畸变过关。 & 消除小样本过拟合与假阳性 \\
+\textbf{P1} & \code{hyperssm\_massive\_qsim} & 重跑 \code{run\_all\_experiments.py} 刷新磁盘旧 JSON 与四张配图，并在 README 显式标注噪声态 96.9\% 剩余 L2 质量截断占比。 & 实现代码与产物 100\% 同步 \\
+\rowcolor{SoftBg}
+\textbf{P1} & \code{H2Q-Transformer} & 将固定 \code{pos\_emb} 替换为 RoPE/插值编码解除 $T=128$ 崩溃；修正文档中 Rank-8 与实测秩 384 的表述矛盾；将 \code{y/norm*r} 改为保范四元数激活。 & 评级由 \code{C-} 跃升至 \code{B} \\
+\textbf{P2} & Lean 4 $\leftrightarrow$ Rust 契约与去硬编码 & 消除 \code{AgentAutoVerified.lean:67} 冗余 \code{Mul.mul} 警告；通过属性测试将第二层 28 条控制流定理映射到 Rust 运行时断言；将 \code{D:\textbackslash manhua} 路径抽离为环境变量。 & 实现可移植与形式化闭环 \\
+\rowcolor{SoftBg}
+\textbf{P2} & 筛法内核与存储卫生 & 为 \code{fan\_factory.py} 补齐真实 CUDA 筛法内核或显式标注“CPU 筛法”；删除 \code{data\_wikitext103\_full} 冗余 157 MB \code{.part} 文件。 & 消除性能表述歧义与垃圾文件 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\begin{summarybox}[综合审计结论]
+纵观整个 \code{d:\textbackslash manhua} 工作空间，它呈现出一个极具生命力、同时又处于高速前沿探索期的典型科研工程图景：\textbf{底层数学与纯工程内核异常扎实}（纯 Rust、CUDA \code{sm\_89}、103+7 条硬核 Lean 4 定理、\code{qsystem} v0.8 六大门控、Apple M4 原生汇编与 v1.2 消费级显存三模型时分复用均经本机实证为真），具备极强的继续迭代与学术发表潜力；而上层快速堆叠的 AI 代理、旧版原型与实验报告曾出现过度包装与细节疏漏，但团队在最新的 \textbf{v1.3 工作区实时整改} 中已展现出极强的自我纠错能力。\\
+只要按第 8 章的 \textbf{P1/P2 清单}完成剩余 5 项精准收尾——特别是修复快权重裁剪超限、消除 QLoRA 小样本过拟合、重跑同步 \code{hyperssm} 磁盘产物、收口 \code{H2Q-Transformer} 残留硬伤并规范化提交当前工作区变更——整个项目集群即可从“高潜力研究原型群”正式迈向\textbf{可对外公开经受同行严苛检验的可信开源科学工程}。
+\end{summarybox}
+
+\end{document}

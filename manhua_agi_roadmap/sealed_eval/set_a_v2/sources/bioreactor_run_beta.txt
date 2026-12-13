@@ -1,0 +1,4 @@
+Bioreactor Batch Beta Telemetry
+dissolved_o2_mg_l: 5.29
+ph_level: 7.15
+agitation_rpm: 180

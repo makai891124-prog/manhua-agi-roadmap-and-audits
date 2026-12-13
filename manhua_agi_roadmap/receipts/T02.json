@@ -1,0 +1,46 @@
+{
+  "id": "T02",
+  "status": "DONE",
+  "base_revision": "1b3e4e2-dirty + T01",
+  "changed_paths": [
+    "das_agi/unified/adapters/artifact_comparison_adapter.py",
+    "das_agi/unified/adapters/__init__.py",
+    "das_agi/unified/contracts.py",
+    "das_agi/unified/decode_comparison.py",
+    "das_agi/unified/router.py",
+    "das_agi/unified/__init__.py",
+    "tests/test_decode_comparison.py",
+    "tests/test_unified_runtime.py",
+    "INTEGRATION_CONTRACT.md"
+  ],
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_decode_comparison.py -v",
+    "python -B -m unittest tests.test_unified_runtime -k test_02 -k test_03 -k test_04 -k test_05 -k test_08 -k test_10 -v",
+    "python -B -m unittest tests.test_unified_runtime -k test_01 -v",
+    "python -B .\\run_das_unified.py --store-dir <TEMP>\\store vertical-chain --seeds 1 --out <TEMP>\\chain.json",
+    "isolated auditor: 116 adversarial black-box checks + AST audit + real archive Decimal check"
+  ],
+  "observed": [
+    "test_decode_comparison.py: 16 passed, 0 failed",
+    "test_unified_runtime subset (02,03,04,05,08,10 + 01): 7 passed, 0 failed",
+    "CPU vertical-chain baseline: 6 ledger records (4 passed, 2 expected falsified)",
+    "isolated auditor verdict: PASS (116/116 adversarial checks passed; 40+ error runs produced 0 passing records and 100% L0 error records; single bounded read verified)"
+  ],
+  "counterexample": "Unbound source_id, unknown acceptance_id, direct path smuggling, SHA-256 mismatch, oversize file (>max_input_bytes), NTFS directory junction reparse point escape, duplicate JSON keys, and NaN/Infinity JSON constants all fail loudly with status='error', verification_status='error', and evidence_level='L0'.",
+  "evidence_paths": [
+    "D:\\manhua\\DAS-AGI\\das_agi\\unified\\adapters\\artifact_comparison_adapter.py",
+    "D:\\manhua\\DAS-AGI\\tests\\test_decode_comparison.py",
+    "D:\\manhua\\DAS-AGI\\INTEGRATION_CONTRACT.md"
+  ],
+  "limitations": [
+    "Adapter level only; no CLI `agent run` entrypoint, mission manifest loader, result.json/answer.md renderer, or independent final-state mission verifier yet (deferred to T03).",
+    "Seven minor hardening items noted by auditor (input_schema key allowlist, RFC 6901 pointer escaping, parse_float overflow guard, deepcopy parameters, budget max_input_bytes min-cap, fspath TypeError conversion, participating-only field pointers) scheduled to be folded into T03."
+  ],
+  "next_ready": [
+    "T03"
+  ],
+  "audit": {
+    "auditor": "isolated-subagent (f13127c9-c479-4e21-8965-114096fd8eac)",
+    "verdict": "PASS"
+  }
+}
