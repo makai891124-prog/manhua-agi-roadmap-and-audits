@@ -1,0 +1,23 @@
+goal [('DAS-AGI', 86), ('qwen4-hyperstream', 86), ('manhua-agi-roadmap-and-audits', 83)]
+science [('das-distinction-foundations', 85), ('das-quantum-advantage', 84), ('DAS-AGI', 83), ('qwen4-hyperstream', 83)]
+delivery [('DAS-AGI', 86), ('qwen4-hyperstream', 86), ('manhua-agi-roadmap-and-audits', 82)]
+Changed outcomes [('ts_02', 19)]
+simplest_baseline 8 48 22256 94.432 calls/pass 6.0 tokens/pass 2782.0
+  numeric_boundary_parser [5, 24, 10867]
+  tabular_schedule_reducer [3, 24, 11389]
+current_best 8 33 13942 63.228 calls/pass 4.125 tokens/pass 1742.75
+  numeric_boundary_parser [5, 20, 8816]
+  tabular_schedule_reducer [3, 13, 5126]
+treatment 9 38 16975 74.749 calls/pass 4.222 tokens/pass 1886.11
+  numeric_boundary_parser [5, 22, 10313]
+  tabular_schedule_reducer [4, 16, 6662]
+posthoc_table_only 9 36 15478 68.611 calls/pass 4.0 tokens/pass 1719.78
+  numeric_boundary_parser [5, 20, 8816]
+  tabular_schedule_reducer [4, 16, 6662]
+DS-quiet 16 per pass at 70% 0.02286
+DS-peak 32 per pass at 70% 0.04571
+Qwen 24.0 per pass at 70% 0.03429
+local 60 s 2.5 22.22 per pass at 70% 0.03532
+local 300 s 12.5 111.11 per pass at 70% 0.17659
+human 2000.0000000000002
+break-even seconds [38.83, 77.66, 58.25]
