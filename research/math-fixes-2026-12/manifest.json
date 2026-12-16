@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-17",
+  "owner": "makai891124-prog",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "projects": [
+    {
+      "repo": "das-tensegrity-os",
+      "base": "89fe526ee37e5940a46bbd302a4688aeb90c6174",
+      "commit": "2e6d38d71e6b62deea61ee579286ff5fed522048",
+      "sha256": {
+        "README.md": "6b39eb0df14861d851758f52d69b85b127b12fcccbdae52f547beeb9947979ef",
+        "python/tensegrity_lm.py": "26c0e197b005fcf1e00ba509a1c1c761847e1e1c2dcc6a83a004b878b5b2a575",
+        "research/math-fixes-2026-12/Proof.lean": "20edc2f6c38da5171837c646fb85e6739ea859d4664d0e43418f34cbf4fb9668",
+        "research/math-fixes-2026-12/REPORT.md": "06c18010cb0c9c820cdc6442f5c2b5db3a747822babfc17f0637b6bca4857783",
+        "tests/test_causality.py": "b1ca20bbf2d38c56578fcf32fae2ca1f3a5b5d0dd133ae88ab447126560ebc93"
+      },
+      "theorems": 5,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 6,
+      "suite_command": "python -X utf8 -B -m unittest discover -s tests -v"
+    },
+    {
+      "repo": "das-autoevolve-agi",
+      "base": "20243bed0d5d38cafc0210b676f35fca1658fe18",
+      "commit": "6f2983fad55ae6f3fdfa364961ff86295685a1f6",
+      "sha256": {
+        "README.md": "03e9bc220be7297a0063d4eeb78f764ec2b999e83890e74b6bc28576f0f61053",
+        "das_autoevolve/evolvable_core.py": "ec92c197829bfc7d2584bc4b3a6bb7d750c664dcc4ebfab31a167f1edd692ab0",
+        "das_autoevolve/heldout_v2.py": "36d39e8abe7e92f2351f599474c6e103c85f5f80db6153965cc8efed0bf9b64a",
+        "research/math-fixes-2026-12/Proof.lean": "ba3f8d8c5e8306d6f06096675e206af73f2ad54d6be2b7fb86ae7eef241b4bdb",
+        "research/math-fixes-2026-12/REPORT.md": "d90f1afb2b7fcd3e349f50ad2efc8db35c3aa522662ac63fbcd219a1630c486f",
+        "tests/test_causal_core.py": "18bb4b2ed9627f86021dafb93315993fb094b9e4ee02becd0ac7f1661ae0bed8"
+      },
+      "theorems": 6,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 10,
+      "suite_command": "python -X utf8 -B -m unittest discover -s tests -v"
+    },
+    {
+      "repo": "das-unified-ql-agi",
+      "base": "8cf82c6d8a5513e3730a9763baa9368a022cda22",
+      "commit": "1448992b0c0e0465dedb5d41799966252a474a7c",
+      "sha256": {
+        "README.md": "ff0c61f1ae5c04d19fc27e3fc1f2ef092a3761c12294d6ba8c86815a4fa668c9",
+        "das_ql_agi/cli.py": "70adb98fef843fab60bc461e89f7801f4f587f2fb52eb3bbcad819f364db2eb8",
+        "das_ql_agi/evolution/slow_hlora_evolution.py": "cdb5d361c517a2f34b1302989eba54dd2fcebdba3cd6489f2aca7744e421b131",
+        "das_ql_agi/quantum_core/pauli_budget.py": "2cac820688d061793e65807073a00074263262d84e2185c0d06a493453c13969",
+        "das_ql_agi/quantum_core/quantum_compute.py": "65a6107074fe7cb12b0ab5ea2a2cffc560d459f78b4f8ae43062018ce4301c0a",
+        "das_ql_agi/runtime/verifiers.py": "9e36b5e0224749dc65e88a32d8a31a19a12e67c459f23839d8e0b8e60fbf2588",
+        "experiments/build_monograph.py": "a8dd94546122cd0e202ec1db365cf6e613cec9f4eaaf2a5a513cd71e721dc616",
+        "experiments/generate_figures.py": "3ab7564fbd9402c843bdf4269b1623683f0065a41eb6738ec0b8e9ff19814f13",
+        "experiments/run_full_verification.py": "ee156caa2a9a26bca8c10447fa05f7e74dcca2ed1f5aa71d1c6b45ca8f478ae7",
+        "research/math-fixes-2026-12/Proof.lean": "9708bebfb8bdf2201210c26bc14f20f6fc9199c57d5f1e38add3228c225ef2bb",
+        "research/math-fixes-2026-12/REPORT.md": "115efa97b0dbccb6b2422524c8c0a724c9712df581e5d3c045f74c65982eb67a",
+        "tests/test_pauli_budget.py": "41346def94b2ee3e18a0192fd459b77d89cf12d8882447abc995e0b8835388cc"
+      },
+      "theorems": 4,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 16,
+      "suite_command": "python -X utf8 -B -m unittest discover -s tests -v"
+    },
+    {
+      "repo": "hyperssm-massive-qsim",
+      "base": "b7f190571f65a4a84c03512d8fb98d2df1e4bf25",
+      "commit": "fb1a2f63cd669322a2f891a1d89ad27521f9a91b",
+      "sha256": {
+        "README.md": "c88dc09a856f0c8d974eab3a3bfd5079a0e5f5741208df8399e39ed8f649ea37",
+        "pauli_budget.py": "2cac820688d061793e65807073a00074263262d84e2185c0d06a493453c13969",
+        "pauli_propagation_engine.py": "96ff5d0910b08e32c8b180dfcdf2ed2fee1b7e1b5e3e4d82c9e2ea57e3e42f2d",
+        "research/math-fixes-2026-12/Proof.lean": "00cb657b92ad10b6bc8b01f403650008d99298e48a5d216cc366ca26064c3862",
+        "research/math-fixes-2026-12/REPORT.md": "77e6ec045218434bead2162c6dc6e101804b48ab1af03d7f5e5a23146c3eba16",
+        "run_all_experiments.py": "8223ca2a3104779a99dd8419767febddbfdc77df2de863844c7fc8638e13e2c5",
+        "test_pauli_budget.py": "5655eeaffba3e589648a18b7e0f41f7e6f547f7baa8ab185db8360e6a135deef"
+      },
+      "theorems": 4,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 6,
+      "suite_command": "python -X utf8 -B -m unittest -v test_pauli_budget"
+    },
+    {
+      "repo": "QRLM-CUDA",
+      "base": "19456d9c221abb35fe1c4498549cc522108c81fb",
+      "commit": "69548375176141e1444ccbec8920a6d5386be2d7",
+      "sha256": {
+        "README.md": "4707676fd2a9c6e994dcc0e1a9d963ad7e034e65484d1460e5b61c8fb94cd0ee",
+        "qrlm_cuda_trainV1.0.py": "d333f67b4fefaf5e58b8600616becddabce206b53a0d8d07dbff9fad1036df76",
+        "research/math-fixes-2026-12/Proof.lean": "afeffb35b0ba88f99ad6d229b9b6cc511fb9b9a398f8197cdb6a81f8909a32cb",
+        "research/math-fixes-2026-12/REPORT.md": "ed641a8cae581990cd2a79397b7f7ec06f8fad97f4809899a3ae70ca363aebd4",
+        "tests/test_rank_growth.py": "339cc6bcf03fcdaa94918653dcaf2b04dba5e7ca5fb770b3d6fe4f5bc3a0af1e"
+      },
+      "theorems": 5,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 5,
+      "suite_command": "python -X utf8 -B -m unittest discover -s tests -v"
+    },
+    {
+      "repo": "DAS-AGI",
+      "base": "dbbb01638ff0f03ea92ab651be623713b4a18253",
+      "commit": "2fd602ec4f1fba43ca4d799bfa5b7fbc285f3948",
+      "sha256": {
+        "README.md": "1bd8a43e72c78e17f04c68059dd2dbe5e5e49416de950e5b9d730acbe80495ea",
+        "das_agi/clifford.py": "f61babab2cf45b259a769a055307624a433843dce9fab672e1d7ab89a4157e0a",
+        "research/math-fixes-2026-12/Proof.lean": "e818685e8a7ccd7c9d989aa9deae375de6bec479718c26e405c670ea2ff11bdd",
+        "research/math-fixes-2026-12/REPORT.md": "9d06eda92211dfe4c9fd987a48620a65c4b711f40a1cde42c66bc27b3fda7f22",
+        "tests/test_analogy_rotor.py": "29799184dd3f1f488099e967fd59202426b5472d0ff1e5421ea61f449af97823"
+      },
+      "theorems": 5,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 79,
+      "suite_command": "python -X utf8 -B -m unittest discover -s tests -v"
+    },
+    {
+      "repo": "qwen4-hyperstream",
+      "base": "f8d63c2dcb07825bf2c34bc51310d25d9bef7a79",
+      "commit": "723df42a874419e94cfb525a60aee5dc8c8350b5",
+      "sha256": {
+        "README.md": "b10e1f13871853231a2f71d3873b80d315cf94cb8f0c1ee3cd4cfff95ba79858",
+        "research/math-fixes-2026-12/Proof.lean": "64ea316faddba323b68e9d6ef5036ef567cc367493d8da6871cae3e2099e56da",
+        "research/math-fixes-2026-12/REPORT.md": "7540cfa21e349bc0b8272fa2fd8b54ba1c82fb8b007dbd71f77f63b300e61891",
+        "research/math-fixes-2026-12/check.py": "5a249374f68b8772c20d63f2434ae9f31ea29ad96bb063df0116a6ca2b5f7635",
+        "research/math-fixes-2026-12/cuda_greedy.json": "b22b5635e1b945c8024be7823059b9015f73b4bf32a08632b58992e61d3600cf",
+        "research/math-fixes-2026-12/replay.py": "0593b426faa5769590157a1de48d4f5cfbc481f2b8c1ecc885c3766c6f724a35",
+        "scripts/verify_qwen4_quantum_upgrade_v2.py": "42c127e0f7c59713996dd070e40313f96ad8cfdc10879349ba4fac550e9cb371",
+        "src/decode.rs": "97520240e41a26922ee0774c9d48b390152e808d0e504120e69500bc61c3ddd3",
+        "src/main.rs": "7ecfc7240d411dffc4ddac85c41df1ada9d4ba68ed91e0a04117a5a00bfa9a16",
+        "src/mtp_cache_tests.rs": "2b8cd17ffb74e67db15431b7e91f22ac4817556f19623b53b72d19d862f6fc74",
+        "src/qwen4_model.rs": "c47b54aa947f718f6b8055f89489affb15c243081f9adb682c71cb8abcca2270",
+        "src/tier_store.rs": "177449fce564016a257c1752981618999116b22418f9ce1748b4114db5481bb5"
+      },
+      "theorems": 4,
+      "report": "research/math-fixes-2026-12/REPORT.md",
+      "suite_tests": 17,
+      "suite_command": "cargo test --locked --offline --no-default-features -j 4"
+    }
+  ]
+}

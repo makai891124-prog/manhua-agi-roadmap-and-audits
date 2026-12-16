@@ -4,6 +4,11 @@
 
 This repository open-sources the previously unpublished engineering roadmap, adversarial verification receipts (`T01`–`T22`), transfer/commercial feasibility review, cross-validation audits, and offline local resource index for the `D:\manhua` research ecosystem.
 
+## 数学审计与修复
+
+- [五项优先修复与交叉复核](research/math-fixes-2026-12/INDEX.md) · 2026-12-17 · 七个实现仓库、Lean 4 证明、真实权重回放与逐项复现入口
+- [初审及研究方向](research/math-audit-2026-12-16/INDEX.md) · 2026-12-16 · 25 个仓库的修复前快照
+
 ## Contents
 
 | Path | Description |
