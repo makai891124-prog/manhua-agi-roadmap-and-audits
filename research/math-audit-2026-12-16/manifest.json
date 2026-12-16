@@ -1,0 +1,269 @@
+{
+  "DAS-AGI": {
+    "baseline": "3f1c73599a4b175ad73ee3e057d279ee54353d3a",
+    "audit_commit": "dbbb01638ff0f03ea92ab651be623713b4a18253",
+    "report": "https://github.com/makai891124-prog/DAS-AGI/blob/dbbb01638ff0f03ea92ab651be623713b4a18253/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "24c835090c739c1fde2fb3b8e402f3514796507379c5dbe5e87c461404f292e9",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-distinction-foundations": {
+    "baseline": "93240c1377cfa727a40f3684057287d828ec9a70",
+    "audit_commit": "83dc66f68072ac3293dd6c72ab621de7d8373044",
+    "report": "https://github.com/makai891124-prog/das-distinction-foundations/blob/83dc66f68072ac3293dd6c72ab621de7d8373044/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "d169687dd5b988daddeb04d9c926a537bc48a2621eeaef506fc3d85ea0f83f84",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": [
+      "lake +leanprover/lean4:v4.36.0 build",
+      "lake +leanprover/lean4:v4.36.0 env leanchecker --fresh AuditAll"
+    ]
+  },
+  "das-hypercomplex-matrix-agi": {
+    "baseline": "b5f31f6d9df405145bb8e0ebb69bc36b3711ba53",
+    "audit_commit": "4921e4f139b7c7c5484b279b60f450f528d9e07b",
+    "report": "https://github.com/makai891124-prog/das-hypercomplex-matrix-agi/blob/4921e4f139b7c7c5484b279b60f450f528d9e07b/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "dd890e8d0a2d0f6718d103bf4696d045e9bf5da2dd43421f146ae17a135cb7ec",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py",
+      "python -B research/math-audit-2026-12-16/sharp.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "finite-simple-group-obstruction-forcing": {
+    "baseline": "c34dbb09ab52f979a1b224dbda7c8ecba680c4cc",
+    "audit_commit": "997ff6cedcf9d061b3c3f32edf6c616a3306e87a",
+    "report": "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing/blob/997ff6cedcf9d061b3c3f32edf6c616a3306e87a/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "242eba785f2edfc1d98d7e19ba2fb731b9159c9ff4ae10dfbea437ab818afe1d",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": [
+      "lake +leanprover/lean4:v4.36.0 build",
+      "lake +leanprover/lean4:v4.36.0 env leanchecker --fresh AuditAll"
+    ]
+  },
+  "das-mathpy-universal-toolkit": {
+    "baseline": "51add48b520272073fe0c66a058ef968d7eabecd",
+    "audit_commit": "cb1ad00cd976dac629cfd09565cfacb7cc8a77f1",
+    "report": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/cb1ad00cd976dac629cfd09565cfacb7cc8a77f1/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "b1e8081f5a22f66d4321ed4e2f403209d28a8042cf0fbfeeb8ccd00345db9103",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": [
+      "lake +leanprover/lean4:v4.36.0 build",
+      "lake +leanprover/lean4:v4.36.0 env leanchecker --fresh M08_UnifiedMetaAudit",
+      "lake +leanprover/lean4:v4.36.0 env leanchecker --fresh M19_UnifiedFullMetaAudit"
+    ]
+  },
+  "mathpy": {
+    "baseline": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "audit_commit": "eeea77e048669beec288e19728f15686a17872ba",
+    "report": "https://github.com/makai891124-prog/mathpy/blob/eeea77e048669beec288e19728f15686a17872ba/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "9bf9ad9983f4a4f8bb3dcdfe8b8d97bc5f18842cf83903b99d83f032d2ea96f4",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py --repo . --output ledger-new.tsv",
+      "python -B research/math-audit-2026-12-16/triage.py . regenerated"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-self-evolving-orchestrator": {
+    "baseline": "1aaf85a2ea8250871f8e6a8ffc3064b70cbf9c73",
+    "audit_commit": "8be29f488923bef3f72b290d1fe249c66521f8b2",
+    "report": "https://github.com/makai891124-prog/das-self-evolving-orchestrator/blob/8be29f488923bef3f72b290d1fe249c66521f8b2/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "c47f2e31f8a609897e0b75835caee1b0553612be7fc4f3441d1be8bd0a94460c",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "gr-qc": {
+    "baseline": "ad2dfac21ff0d0735e86244d8119b10f15cfb947",
+    "audit_commit": "47e1687a1cd08757fc80e2c81fe171a6dd86ecf9",
+    "report": "https://github.com/makai891124-prog/gr-qc/blob/47e1687a1cd08757fc80e2c81fe171a6dd86ecf9/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "df7609caf1fd11e1c709945e434778175efcd5b6103b1755b42398100803d571",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py",
+      "python -B research/math-audit-2026-12-16/sharp.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-mobius-forcing-confinement": {
+    "baseline": "0a9041553d988c5d05a6e25e36c1e01602680d3f",
+    "audit_commit": "f4c521d729116766c60d1c4bafe41a51141a6493",
+    "report": "https://github.com/makai891124-prog/das-mobius-forcing-confinement/blob/f4c521d729116766c60d1c4bafe41a51141a6493/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "4d260b51d9195f002acd414a1c70599655f5c04b1f721f2dee3e6e1ed60a588f",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py ."
+    ],
+    "lean_in_lean_subdir": [
+      "lake +leanprover/lean4:v4.36.0 build",
+      "lake +leanprover/lean4:v4.36.0 env leanchecker --fresh AuditMobiusConfinement"
+    ]
+  },
+  "das-quantum-advantage": {
+    "baseline": "b83ff036e74304e1009f39c870b40c804a1d01ed",
+    "audit_commit": "59b73e2620a9fd5e4edf99ea4677310ffc665f6f",
+    "report": "https://github.com/makai891124-prog/das-quantum-advantage/blob/59b73e2620a9fd5e4edf99ea4677310ffc665f6f/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "ac40e193aab117a2f8e8a8a8c7f1ccc40e476fbd39bb5fbd0833a63b2cf79e08",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py --rust rust_qsim/src/main.rs"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-unified-ql-agi": {
+    "baseline": "1d0dc0fd07e265e4be579ceef65ea5d1442bfc38",
+    "audit_commit": "8cf82c6d8a5513e3730a9763baa9368a022cda22",
+    "report": "https://github.com/makai891124-prog/das-unified-ql-agi/blob/8cf82c6d8a5513e3730a9763baa9368a022cda22/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "d110d81d1d2cbf998c15b9b451ca88c11538029eec66bd3c5c5f5fa1eebdd14b",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "hyperssm-massive-qsim": {
+    "baseline": "13428a166153f22db736d436c6929a80d3128bad",
+    "audit_commit": "b7f190571f65a4a84c03512d8fb98d2df1e4bf25",
+    "report": "https://github.com/makai891124-prog/hyperssm-massive-qsim/blob/b7f190571f65a4a84c03512d8fb98d2df1e4bf25/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "9da88fed89de6dd228cc17016175af1cf691b8e2b4670dc5046eb5f2b85645e1",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py --source ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "quat-qec-sim": {
+    "baseline": "eaa33fc4cb987528f292ce5691c789cd12480ae0",
+    "audit_commit": "9bccf595766a1dbb4ede3db9ce51ab611e5e0e87",
+    "report": "https://github.com/makai891124-prog/quat-qec-sim/blob/9bccf595766a1dbb4ede3db9ce51ab611e5e0e87/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "06764d46bd27c1b683e5f9584bc52459778ec90b38e50f79f522d0145b44eb03",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py results/e4_longrun.json"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "quat-qft-sim": {
+    "baseline": "1c777f7d309377102780efa5eab8c846abcab84d",
+    "audit_commit": "c225559f257cbb6562d5622e87a5d079a6baf4bb",
+    "report": "https://github.com/makai891124-prog/quat-qft-sim/blob/c225559f257cbb6562d5622e87a5d079a6baf4bb/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "d493bda89ccd4b8e82c0985f327ffcfd8f46cb438e5835f62e0d59ecae375316",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py",
+      "python -B research/math-audit-2026-12-16/hilbert.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "HyperSSM": {
+    "baseline": "787fe108b411413b92fbb8022d659dac95ec1de6",
+    "audit_commit": "63a59398fc15516e5105d38b59f26a6133f0b98a",
+    "report": "https://github.com/makai891124-prog/HyperSSM/blob/63a59398fc15516e5105d38b59f26a6133f0b98a/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "c1f43e417bda662f8b8f6d6185cde7c443e2efbbf0f08f33321c528c63211c0c",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py --source ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "H2Q-Transformer": {
+    "baseline": "f71da28125abb7db7a335608c09014de2281917e",
+    "audit_commit": "80f599ce63934f59798230aa5e8ec69771b1a3ee",
+    "report": "https://github.com/makai891124-prog/H2Q-Transformer/blob/80f599ce63934f59798230aa5e8ec69771b1a3ee/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "e7cedffd0018d2c419808cbb14877b3e9c2c6e3b09225cc02267a5799135e3da",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "H2Q-MicroStream": {
+    "baseline": "f5be5467a435065b5006f5e3dabc487702a2a908",
+    "audit_commit": "f24638780babca8b01b22c1a0b1b7ea207fdbdd7",
+    "report": "https://github.com/makai891124-prog/H2Q-MicroStream/blob/f24638780babca8b01b22c1a0b1b7ea207fdbdd7/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "3acca1dab575f3ad8b203d268529417f65df2a7ab0f6c64dd6a4ca8316b49e54",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "H2Q-Evo": {
+    "baseline": "0c15c8e81fe562dad86fd67b652aac6e56149fcb",
+    "audit_commit": "7fe4a5c444804297d90c445f756f1464afed34ac",
+    "report": "https://github.com/makai891124-prog/H2Q-Evo/blob/7fe4a5c444804297d90c445f756f1464afed34ac/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "b5e886fe9779b60531475107ee49475e4c76ff7dd58b259b9228605327ef8d0b",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "QRLM-CUDA": {
+    "baseline": "57ca729e306acd6e64023a9855f9447106215da8",
+    "audit_commit": "19456d9c221abb35fe1c4498549cc522108c81fb",
+    "report": "https://github.com/makai891124-prog/QRLM-CUDA/blob/19456d9c221abb35fe1c4498549cc522108c81fb/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "ece9fcc3bfc44b00fc7d71f118a4567acfc243f4fc3d66b951d089c24d635097",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "qwen4-hyperstream": {
+    "baseline": "31821feac30cdbf8fddb0c64b3780037743a67fc",
+    "audit_commit": "f8d63c2dcb07825bf2c34bc51310d25d9bef7a79",
+    "report": "https://github.com/makai891124-prog/qwen4-hyperstream/blob/f8d63c2dcb07825bf2c34bc51310d25d9bef7a79/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "3137f73fa66d35572bbf77dbd2a111980f398c533034bbf77cc2324e82726b42",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py ."
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-tensegrity-os": {
+    "baseline": "0d88c9b9fa94240b89a9b249d025d8e9ed2f1b48",
+    "audit_commit": "89fe526ee37e5940a46bbd302a4688aeb90c6174",
+    "report": "https://github.com/makai891124-prog/das-tensegrity-os/blob/89fe526ee37e5940a46bbd302a4688aeb90c6174/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "61a1e0ca5930b20b2a02758c527258d20b19b3c9da04d69b51497117ee417e14",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-autoevolve-agi": {
+    "baseline": "7913b6089e1e3185ba7cbd5dae9d34df8a03f15a",
+    "audit_commit": "20243bed0d5d38cafc0210b676f35fca1658fe18",
+    "report": "https://github.com/makai891124-prog/das-autoevolve-agi/blob/20243bed0d5d38cafc0210b676f35fca1658fe18/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "8e7abad9af62046b76be543477baca3b008145cfd9f332a39deffd4a0304c469",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py . --moe"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "das-vital-agi": {
+    "baseline": "0bb320c1bfae9479bd766c2ab78f3646dd41bd98",
+    "audit_commit": "3fdfb49c4cad4fb041fa509c479e2a8702645704",
+    "report": "https://github.com/makai891124-prog/das-vital-agi/blob/3fdfb49c4cad4fb041fa509c479e2a8702645704/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "1213fc210137eee90108026bd9379c4156d92d950964719a90fd5b0e2d1f93de",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "rlm": {
+    "baseline": "95bff825c11909bde7fb9d1257606f44886df869",
+    "audit_commit": "4c04f1006ac6bf2116cf204e14a4d1a52e729e00",
+    "report": "https://github.com/makai891124-prog/rlm/blob/4c04f1006ac6bf2116cf204e14a4d1a52e729e00/research/math-audit-2026-12-16/REPORT.md",
+    "check_py_sha256_lf": "96d6e5e7e92564b62205f145e923e4d8a1fb33394eb05e6ff6a1523a1d7402a8",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  },
+  "manhua-agi-roadmap-and-audits": {
+    "baseline": "d6a9521becd32b6cb1a2ac40e2d1673991ea8c02",
+    "audit_commit": null,
+    "report": "REPORT.md",
+    "check_py_sha256_lf": "28d6a68ba198d9aef8aabe7f3552fbe8c5b7c7daafd54e78a4f748cec706e1a3",
+    "commands": [
+      "python -B research/math-audit-2026-12-16/check.py"
+    ],
+    "lean_in_lean_subdir": []
+  }
+}
